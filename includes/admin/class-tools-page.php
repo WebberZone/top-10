@@ -98,6 +98,7 @@ class Tools_Page {
 	 */
 	public function admin_enqueue_scripts( $hook ) {
 		if ( $hook === $this->parent_id ) {
+			Dialog::enqueue_assets();
 			wp_enqueue_script( 'top-ten-admin-js' );
 			wp_enqueue_style( 'top-ten-admin-css' );
 			wp_enqueue_style( 'wp-spinner' );
@@ -109,10 +110,18 @@ class Tools_Page {
 					'security' => wp_create_nonce( 'tptn-admin' ),
 					'strings'  => array(
 						'confirm_message'         => esc_html__( 'Are you sure you want to clear the cache?', 'top-10' ),
+						'confirm_title'           => esc_html__( 'Clear the cache?', 'top-10' ),
+						'confirm_label'           => esc_html__( 'Clear cache', 'top-10' ),
+						'cancel_label'            => esc_html__( 'Cancel', 'top-10' ),
 						'network_confirm_message' => esc_html__( 'Are you sure you want to clear the Top 10 cache across all active sites?', 'top-10' ),
 						'clearing_text'           => esc_html__( 'Clearing...', 'top-10' ),
 						'fail_message'            => esc_html__( 'Failed to clear cache. Please try again.', 'top-10' ),
 						'request_fail_message'    => esc_html__( 'Request failed: ', 'top-10' ),
+						'result_title'            => esc_html__( 'Cache clear complete', 'top-10' ),
+						'error_title'             => esc_html__( 'The action could not be completed', 'top-10' ),
+						'close_label'             => esc_html__( 'Close', 'top-10' ),
+						'continue_label'          => esc_html__( 'Continue', 'top-10' ),
+						'delete_label'            => esc_html__( 'Delete', 'top-10' ),
 					),
 				)
 			);
@@ -369,18 +378,20 @@ class Tools_Page {
 						<p>
 							<?php
 							printf(
-								'<button name="tptn_reset_overall" type="submit" id="tptn_reset_overall" class="button button-secondary" style="color:#fff;background-color: #a00;border-color: #900;" onclick="if (!confirm(\'%s\')) return false;">%s</button>',
+								'<button name="tptn_reset_overall" type="submit" id="tptn_reset_overall" class="button button-secondary" style="color:#fff;background-color: #a00;border-color: #900;" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true">%2$s</button>',
 								esc_attr__( $network_wide ? 'Are you sure you want to reset popular posts across the network?' : 'Are you sure you want to reset the popular posts for this site?', 'top-10' ),
-								esc_attr__( $network_wide ? 'Reset Popular Posts Across Network' : 'Reset Popular Posts', 'top-10' )
+								esc_attr__( $network_wide ? 'Reset Popular Posts Across Network' : 'Reset Popular Posts', 'top-10' ),
+								esc_attr__( 'Cancel', 'top-10' )
 							);
 							?>
 						</p>
 						<p>
 							<?php
 							printf(
-								'<button name="tptn_reset_daily" type="submit" id="tptn_reset_daily" class="button button-secondary" style="color:#fff;background-color: #a00;border-color: #900;" onclick="if (!confirm(\'%s\')) return false;">%s</button>',
+								'<button name="tptn_reset_daily" type="submit" id="tptn_reset_daily" class="button button-secondary" style="color:#fff;background-color: #a00;border-color: #900;" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true">%2$s</button>',
 								esc_attr__( $network_wide ? 'Are you sure you want to reset daily popular posts across the network?' : 'Are you sure you want to reset the daily popular posts for this site?', 'top-10' ),
-								esc_attr__( $network_wide ? 'Reset Daily Popular Posts Across Network' : 'Reset Daily Popular Posts', 'top-10' )
+								esc_attr__( $network_wide ? 'Reset Daily Popular Posts Across Network' : 'Reset Daily Popular Posts', 'top-10' ),
+								esc_attr__( 'Cancel', 'top-10' )
 							);
 							?>
 						</p>
@@ -395,7 +406,7 @@ class Tools_Page {
 								<?php esc_html_e( 'Only click the button below after performing a full backup of the database. You can use any of the popular backup plugins or phpMyAdmin to achieve this. The authors of this plugin do not guarantee that everything will go smoothly as it depends on your site environment and volume of data. If you are not comfortable, please do not proceed.', 'top-10' ); ?>
 							</p>
 							<p>
-								<button name="tptn_recreate_tables" type="submit" id="tptn_recreate_tables" style="color:#fff;background-color: #a00;border-color: #900;" onclick="if (!confirm('<?php esc_attr_e( 'Hit Cancel if you have not backed up your database', 'top-10' ); ?>')) return false;" class="button button-secondary"><?php esc_attr_e( 'Recreate Database Tables', 'top-10' ); ?></button>
+				<button name="tptn_recreate_tables" type="submit" id="tptn_recreate_tables" style="color:#fff;background-color: #a00;border-color: #900;" data-wz-confirm="<?php esc_attr_e( 'Hit Cancel if you have not backed up your database.', 'top-10' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Recreate the database tables?', 'top-10' ); ?>" data-wz-confirm-label="<?php esc_attr_e( 'Recreate tables', 'top-10' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'top-10' ); ?>" data-wz-confirm-destructive="true" class="button button-secondary"><?php esc_attr_e( 'Recreate Database Tables', 'top-10' ); ?></button>
 							</p>
 						</div>
 					</div>

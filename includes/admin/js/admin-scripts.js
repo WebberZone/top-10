@@ -1,4 +1,32 @@
 jQuery(document).ready(function ($) {
+	function showDialogMessage(title, message, returnFocusTo) {
+		if (!window.wzDialogV1 || !window.wzDialogV1.message) {
+			console.error(message);
+			return;
+		}
+		window.wzDialogV1.message({
+			title: title,
+			message: message,
+			closeLabel: top_ten_admin_data.strings.close_label,
+			returnFocusTo: returnFocusTo
+		}).catch(function (error) {
+			console.error(error);
+		});
+	}
+
+	function confirmAction(title, message, confirmLabel, returnFocusTo, destructive) {
+		if (!window.wzDialogV1 || !window.wzDialogV1.confirm) {
+			return Promise.resolve(false);
+		}
+		return window.wzDialogV1.confirm({
+			title: title,
+			message: message,
+			confirmLabel: confirmLabel,
+			cancelLabel: top_ten_admin_data.strings.cancel_label,
+			destructive: destructive,
+			returnFocusTo: returnFocusTo
+		});
+	}
 
 	$('button[name="tptn_cache_clear"]').on('click', function () {
 		var $button = $(this);
@@ -7,12 +35,19 @@ jQuery(document).ready(function ($) {
 			? top_ten_admin_data.strings.network_confirm_message
 			: top_ten_admin_data.strings.confirm_message;
 
-		if (confirm(confirmMessage)) {
+		confirmAction(
+			top_ten_admin_data.strings.confirm_title,
+			confirmMessage,
+			top_ten_admin_data.strings.confirm_label,
+			$button[0],
+			true
+		).then(function (confirmed) {
+			if (!confirmed) return;
 			var originalText = $button.text();
 			var clearingText = top_ten_admin_data.strings.clearing_text ? top_ten_admin_data.strings.clearing_text : 'Clearing...';
 			$button.prop('disabled', true).text(clearingText).append(' <span class="spinner is-active"></span>');
 			clearCache($button, originalText, networkWide);
-		}
+		});
 	});
 
 	// Function to clear the cache.
@@ -23,12 +58,12 @@ jQuery(document).ready(function ($) {
 			network_wide: networkWide ? '1' : '0'
 		}, function (response) {
 			if (response.success) {
-				alert(response.data.message);
+				showDialogMessage(top_ten_admin_data.strings.result_title, response.data.message, $button[0]);
 			} else {
-				alert(top_ten_admin_data.strings.fail_message);
+				showDialogMessage(top_ten_admin_data.strings.error_title, top_ten_admin_data.strings.fail_message, $button[0]);
 			}
 		}).fail(function (jqXHR, textStatus) {
-			alert(top_ten_admin_data.strings.request_fail_message + textStatus);
+			showDialogMessage(top_ten_admin_data.strings.error_title, top_ten_admin_data.strings.request_fail_message + textStatus, $button[0]);
 		}).always(function () {
 			if ($button && $button.length) {
 				$button.prop('disabled', false).text(originalText).find('.spinner').remove();
@@ -167,7 +202,7 @@ jQuery(document).ready(function ($) {
 		}
 
 		if (data.message) {
-			alert(data.message);
+			showDialogMessage(top_ten_admin_data.strings.result_title, data.message, $button[0]);
 		}
 	}
 
@@ -226,18 +261,30 @@ jQuery(document).ready(function ($) {
 
 	// Handle fast config generation button click.
 	$('body').on('click', '.tptn-generate-fast-config', function () {
-		var confirmMessage = $(this).data('confirm');
-		if (confirm(confirmMessage)) {
-			generateFastConfig(this);
-		}
+		var button = this;
+		confirmAction(
+			top_ten_admin_data.strings.confirm_title,
+			$(button).data('confirm'),
+			top_ten_admin_data.strings.continue_label,
+			button,
+			false
+		).then(function (confirmed) {
+			if (confirmed) generateFastConfig(button);
+		});
 	});
 
 	// Handle fast config deletion button click.
 	$('body').on('click', '.tptn-delete-fast-config', function () {
-		var confirmMessage = $(this).data('confirm');
-		if (confirm(confirmMessage)) {
-			deleteFastConfig(this);
-		}
+		var button = this;
+		confirmAction(
+			top_ten_admin_data.strings.confirm_title,
+			$(button).data('confirm'),
+			top_ten_admin_data.strings.delete_label,
+			button,
+			true
+		).then(function (confirmed) {
+			if (confirmed) deleteFastConfig(button);
+		});
 	});
 
 	$(function () {

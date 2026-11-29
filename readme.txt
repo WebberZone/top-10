@@ -150,6 +150,13 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 == Changelog ==
 
+= 4.7.2-beta1 =
+
+**Changed**
+
+* [Pro] The Fast and High-traffic trackers return distinct HTTP statuses for queued views, direct writes, skipped requests, blocked bots, and write failures.
+* Admin confirmations and operation results now use accessible dialogs.
+
 = 4.7.1 =
 
 Release date: 21 November 2026

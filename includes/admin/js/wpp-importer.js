@@ -28,16 +28,25 @@ jQuery(document).ready(function ($) {
     $('#top-ten-wpp-import-form').on('submit', function (e) {
         e.preventDefault();
 
-        // Confirm before proceeding.
-        if (!confirm(topTenWPPImporter.strings.confirm)) {
-            return;
-        }
-
         var $form = $(this);
         var $submit = $('#top-ten-wpp-import-submit');
         var $progress = $('#top-ten-wpp-import-progress');
         var $results = $('#top-ten-wpp-import-results');
+        if (!window.wzDialogV1 || !window.wzDialogV1.confirm) return;
 
+        window.wzDialogV1.confirm({
+            title: topTenWPPImporter.strings.confirm_title,
+            message: topTenWPPImporter.strings.confirm,
+            confirmLabel: topTenWPPImporter.strings.confirm_label,
+            cancelLabel: topTenWPPImporter.strings.cancel_label,
+            destructive: true,
+            returnFocusTo: $submit[0]
+        }).then(function (confirmed) {
+            if (confirmed) beginImport($form, $submit, $progress, $results);
+        });
+    });
+
+    function beginImport($form, $submit, $progress, $results) {
         // Create cancel button if it doesn't exist
         var $cancelBtn = $('#top-ten-wpp-import-cancel');
         if ($cancelBtn.length === 0) {
@@ -50,15 +59,25 @@ jQuery(document).ready(function ($) {
 
             // Add click handler to cancel button
             $cancelBtn.on('click', function () {
-                if (confirm(topTenWPPImporter.strings.cancel_confirm)) {
+                var button = this;
+                if (!window.wzDialogV1 || !window.wzDialogV1.confirm) return false;
+                window.wzDialogV1.confirm({
+                    title: topTenWPPImporter.strings.cancel_title,
+                    message: topTenWPPImporter.strings.cancel_confirm,
+                    confirmLabel: topTenWPPImporter.strings.cancel_label,
+                    cancelLabel: topTenWPPImporter.strings.continue_label,
+                    destructive: true,
+                    returnFocusTo: button
+                }).then(function (confirmed) {
+                    if (!confirmed) return;
                     importCancelled = true;
                     $progress
                         .removeClass('notice-info notice-success')
                         .addClass('notice-error')
                         .html('<strong>' + topTenWPPImporter.strings.import_cancelled + '</strong>');
                     $submit.prop('disabled', false);
-                    $(this).hide();
-                }
+                    $(button).hide();
+                });
                 return false;
             });
         }
@@ -133,7 +152,7 @@ jQuery(document).ready(function ($) {
 
         // Start the batch process
         processBatch(importParams, $progress, $results, $submit);
-    });
+    }
 
     /**
      * Update the progress bar with current percentage
