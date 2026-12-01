@@ -378,7 +378,7 @@ class Tools_Page {
 						<p>
 							<?php
 							printf(
-								'<button name="tptn_reset_overall" type="submit" id="tptn_reset_overall" class="button button-secondary" style="color:#fff;background-color: #a00;border-color: #900;" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );">%2$s</button>',
+								'<button name="tptn_reset_overall" type="submit" id="tptn_reset_overall" class="button button-secondary" style="color:#fff;background-color: #a00;border-color: #900;" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );" disabled data-wz-enable-with-js>%2$s</button>',
 								esc_attr__( $network_wide ? 'Are you sure you want to reset popular posts across the network?' : 'Are you sure you want to reset the popular posts for this site?', 'top-10' ),
 								esc_attr__( $network_wide ? 'Reset Popular Posts Across Network' : 'Reset Popular Posts', 'top-10' ),
 								esc_attr__( 'Cancel', 'top-10' )
@@ -388,7 +388,7 @@ class Tools_Page {
 						<p>
 							<?php
 							printf(
-								'<button name="tptn_reset_daily" type="submit" id="tptn_reset_daily" class="button button-secondary" style="color:#fff;background-color: #a00;border-color: #900;" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );">%2$s</button>',
+								'<button name="tptn_reset_daily" type="submit" id="tptn_reset_daily" class="button button-secondary" style="color:#fff;background-color: #a00;border-color: #900;" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );" disabled data-wz-enable-with-js>%2$s</button>',
 								esc_attr__( $network_wide ? 'Are you sure you want to reset daily popular posts across the network?' : 'Are you sure you want to reset the daily popular posts for this site?', 'top-10' ),
 								esc_attr__( $network_wide ? 'Reset Daily Popular Posts Across Network' : 'Reset Daily Popular Posts', 'top-10' ),
 								esc_attr__( 'Cancel', 'top-10' )
@@ -406,7 +406,7 @@ class Tools_Page {
 								<?php esc_html_e( 'Only click the button below after performing a full backup of the database. You can use any of the popular backup plugins or phpMyAdmin to achieve this. The authors of this plugin do not guarantee that everything will go smoothly as it depends on your site environment and volume of data. If you are not comfortable, please do not proceed.', 'top-10' ); ?>
 							</p>
 							<p>
-				<button name="tptn_recreate_tables" type="submit" id="tptn_recreate_tables" style="color:#fff;background-color: #a00;border-color: #900;" data-wz-confirm="<?php esc_attr_e( 'Hit Cancel if you have not backed up your database.', 'top-10' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Recreate the database tables?', 'top-10' ); ?>" data-wz-confirm-label="<?php esc_attr_e( 'Recreate tables', 'top-10' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'top-10' ); ?>" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( 'data-wz-confirm' ) );" class="button button-secondary"><?php esc_attr_e( 'Recreate Database Tables', 'top-10' ); ?></button>
+				<button name="tptn_recreate_tables" type="submit" id="tptn_recreate_tables" style="color:#fff;background-color: #a00;border-color: #900;" data-wz-confirm="<?php esc_attr_e( 'Hit Cancel if you have not backed up your database.', 'top-10' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Recreate the database tables?', 'top-10' ); ?>" data-wz-confirm-label="<?php esc_attr_e( 'Recreate tables', 'top-10' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'top-10' ); ?>" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( 'data-wz-confirm' ) );" disabled data-wz-enable-with-js class="button button-secondary"><?php esc_attr_e( 'Recreate Database Tables', 'top-10' ); ?></button>
 							</p>
 						</div>
 					</div>
