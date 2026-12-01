@@ -36,6 +36,26 @@ The tracker can be set in the Top 10 > Settings > Counter/Tracker. Scroll down t
 - **Fast Tracker (Pro only):** A lightweight standalone PHP endpoint (`fast-tracker-js.php`) that handles tracking requests with a minimal WordPress bootstrap: no themes, widgets, or most plugins are loaded. This significantly reduces server overhead per tracked visit. If your hosting or a security plugin blocks access to the file, whitelist `/wp-content/plugins/top-10-pro/includes/pro/fast-tracker-js.php`.
 - **High-traffic Tracker (Pro only):** Bypasses WordPress entirely. Tracking requests are handled by `high-traffic-tracker-js.php`, which reads a pre-generated config file (`top-10-fast-config.php`) containing hardcoded database credentials. To keep it out of reach of the web, Top 10 never saves it inside the WordPress directory or the document root: it goes next to `wp-config.php` when that sits outside the web root, otherwise one or two levels above it. You must generate this config file from **Top 10 > Settings** before the tracker will work, and regenerate it whenever your database credentials, table prefix, **Tracking method** or **Do not track bots** setting changes.
 
+## Read tracker responses
+
+In Top 10 Pro 4.7.2, the **Fast Tracker** and **High-traffic Tracker** return distinct HTTP status codes for tracking outcomes.
+
+| Status | What it means |
+| --- | --- |
+| `200` | Legacy tracking wrote the requested counts directly. |
+| `202` | Funnel tracking queued the view. The dashboard reflects it after aggregation. |
+| `204` | The tracker skipped the request, for example because it was a prefetch. |
+| `400` | Required tracking parameters were missing or invalid. |
+| `403` | The tracker refused the request because it detected a bot. |
+| `405` | The endpoint expects a POST request. |
+| `500` | The tracker could not complete the operation. Some requested counts may already have been written. |
+
+With **Debug mode** off, the **REST API**, **Query Variable**, and **Ajaxurl** trackers can return `204` for both processed and skipped web tracking requests. For these trackers, that status alone cannot confirm a write.
+
+In your browser's developer tools, open **Network**, load a post, and inspect the tracker request. If you use a CDN, compare its edge and origin statuses. An edge `403` with no origin response means the request was blocked before it reached the tracker. An origin `403` comes from your server. Check the origin logs if another server rule could have returned it.
+
+The High-traffic Tracker can fall back to the Fast Tracker, for example if its config file is missing or it cannot connect to the database. The `X-TPTN-Fallback-Reason` response header explains why it fell back. The HTTP status reflects the Fast Tracker's outcome. Once a count write has been attempted, the High-traffic Tracker avoids replaying the request through the Fast Tracker because it could count a view twice.
+
 ## How Tracking Works
 
 Understanding the full tracking flow helps you diagnose issues and explains why counts may appear with a short delay. This section describes **Funnel** tracking, the default **Tracking method**. See [Legacy tracking](#legacy-tracking) for how views are recorded when Legacy is selected.
@@ -127,7 +147,7 @@ If you run Koko Analytics, the **Koko Analytics only** data source switches off 
 
 - **Test and monitor:** Experiment with different tracking methods to determine the best performance for your website.
 - **Regularly review and update:** Stay up to date with the latest Top 10 version and best practices.
-- **Debug mode:** Enable **Debug mode** in Counter/Tracker settings to have the tracker output a response in the browser console, which is helpful when troubleshooting why counts are not updating.
+- **Debug mode:** Enable **Debug mode** under **Counter/Tracker**, then inspect the tracker request in the browser’s **Network** panel for any response details. Some debug responses use a different status to include a response body.
 
 By understanding the different tracking methods available in Top 10, you can make an informed decision and ensure accurate and efficient post view tracking on your WordPress website.
 

@@ -123,8 +123,8 @@ If you disable this then non-admins won't see the above columns or browse the P
 
 ### Do not track bots
 
-Enable this if you want Top 10 to attempt to stop tracking bots. The plugin includes a comprehensive set of known bot user agents but in some cases this might not be enough to stop tracking bots.
+Enable this to exclude requests Top 10 identifies as bots. Detection uses the browser identification sent with the request and can miss bots that imitate a browser. In 4.7.2, the Fast and High-traffic trackers return `403` when the bot filter rejects a tracking request. See [Trackers in Top 10](https://webberzone.com/support/knowledgebase/trackers-in-top-10/#read-tracker-responses).
 
 ### Debug mode
 
-Setting this to true will force the tracker to display an output in the browser. This is useful if you are having issues and are seeking support.
+Enable this while troubleshooting to include response details where the tracker provides them. Open your browser’s developer tools, load a post, and inspect the tracker request in the **Network** panel. Turn off **Debug mode** when you finish testing.

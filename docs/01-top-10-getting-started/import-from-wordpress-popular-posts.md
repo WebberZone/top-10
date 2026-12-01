@@ -24,7 +24,10 @@ Keep WPP active until the import finishes. You can deactivate it afterward.
 2. Scroll to **Migrate WordPress Popular Posts Data to Top 10**.
 3. Choose the options below.
 4. Leave **Enable Dry Run** ticked and select **Run Import** to preview the result.
-5. Untick **Enable Dry Run** and select **Run Import** again to write the data. Confirm the prompt.
+5. Clear **Enable Dry Run** and select **Run Import** again.
+6. In the confirmation dialog, select **Start import**.
+
+To stop a running import, select **Cancel Import** in the progress section. In the dialog, select **Cancel import** to stop or **Continue importing** to keep it running.
 
 ## Options
 

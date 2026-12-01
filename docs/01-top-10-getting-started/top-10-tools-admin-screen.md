@@ -38,7 +38,7 @@ Top 10 uses a two-stage tracking pipeline: every page view is written as a singl
 
 Use **Sync Funnel Now** when you need counts to reflect immediately: for example after importing data, during testing, or if you suspect the aggregation cron is not running. It is equivalent to running the aggregation cron job on demand. If the funnel is empty, a lock from a concurrent run is detected, or a database error occurs, a distinct error message is shown rather than a silent no-op.
 
-See [Trackers in Top 10](https://webberzone.com/support/knowledgebase/trackers-in-top-10/) for a full explanation of the tracking pipeline and database tables.
+If the Fast or High-traffic Tracker returns `202` during a test, the view is queued. Use **Sync Funnel Now** to check the count without waiting for scheduled aggregation. [Trackers in Top 10](https://webberzone.com/support/knowledgebase/trackers-in-top-10/)
 
 ### Enable Feed View Counts
 
@@ -52,7 +52,7 @@ Deletes and reinitializes the primary key in the database tables. If you encount
 
 ### Reset Database
 
-Resets the Top 10 tables. For multisite installs, it resets the popular posts for the current site. On the Network Admin screen, it resets the popular posts across all sites. **This action cannot be reversed, so ensure your database is backed up before proceeding.**
+Resets the Top 10 tables. For multisite installs, it resets the popular posts for the current site. On the Network Admin screen, it resets the popular posts across all sites. **This action cannot be reversed. Back up your database before proceeding.** Review the scope in the confirmation dialog, then select the reset action to continue or **Cancel** to leave without resetting counts.
 
 ### Reduce Daily Table Size *(Pro only)*
 
@@ -67,7 +67,7 @@ This is a one-way reduction of older hourly detail: back up your database first 
 
 Recreates all four Top 10 database tables (`wp_top_ten`, `wp_top_ten_daily`, `wp_top_ten_visits_funnel`, and `wp_top_ten_visits_log`). Each table's data is preserved by copying it to a temporary table before the drop and restoring it afterwards.
 
-Perform a full backup of the database before proceeding. Use any popular backup plugins or phpMyAdmin for this task. This could cause an issue if you have a huge set of tables with the tracked post data.
+Back up the database before proceeding. In the confirmation dialog, select **Recreate tables** to continue or **Cancel** to return to Tools. Large tables can take longer to recreate.
 
 ### Other Tools
 
