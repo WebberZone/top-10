@@ -57,7 +57,32 @@ class Statistics {
 		if ( $hook === $this->parent_id ) {
 			wp_enqueue_script( 'top-ten-admin-js' );
 			wp_enqueue_style( 'top-ten-admin-css' );
+			self::localize_delete_strings();
 		}
+	}
+
+	/**
+	 * Pass the delete-count confirmation strings to the admin script.
+	 *
+	 * @since 4.7.2
+	 */
+	public static function localize_delete_strings() {
+		wp_localize_script(
+			'top-ten-admin-js',
+			'top_ten_admin_data',
+			array(
+				'strings' => array(
+					'cancel_label'         => esc_html__( 'Cancel', 'top-10' ),
+					'close_label'          => esc_html__( 'Close', 'top-10' ),
+					'delete_count_title'   => esc_html__( 'Delete the view counts for this post?', 'top-10' ),
+					'delete_count_message' => esc_html__( 'This permanently deletes the total and daily view counts for this post. It cannot be undone.', 'top-10' ),
+					'delete_count_label'   => esc_html__( 'Delete counts', 'top-10' ),
+					'bulk_delete_title'    => esc_html__( 'Delete view counts for the selected posts?', 'top-10' ),
+					/* translators: %d: number of selected posts. */
+					'bulk_delete_message'  => esc_html__( 'This permanently deletes the total and daily view counts for %d selected post(s). It cannot be undone.', 'top-10' ),
+				),
+			)
+		);
 	}
 
 	/**

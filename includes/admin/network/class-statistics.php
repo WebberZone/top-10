@@ -56,6 +56,7 @@ class Statistics {
 		if ( $hook === $this->parent_id ) {
 			wp_enqueue_script( 'top-ten-admin-js' );
 			wp_enqueue_style( 'top-ten-admin-css' );
+			\WebberZone\Top_Ten\Admin\Statistics::localize_delete_strings();
 		}
 	}
 

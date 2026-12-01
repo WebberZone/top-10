@@ -349,7 +349,7 @@ class Tools_Page {
 						<h2><span><?php esc_html_e( 'Recreate Primary Key', 'top-10' ); ?></span></h2>
 						<div class="inside">
 							<p>
-								<button name="tptn_recreate_primary_key" type="submit" id="tptn_recreate_primary_key" class="button button-secondary"><?php esc_attr_e( 'Recreate Primary Key', 'top-10' ); ?></button>
+								<button name="tptn_recreate_primary_key" type="submit" id="tptn_recreate_primary_key" class="button button-secondary" data-wz-confirm="<?php esc_attr_e( 'This deletes and rebuilds the primary key on the shared Top 10 tables. Hit Cancel if you have not backed up your database.', 'top-10' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Recreate the primary key?', 'top-10' ); ?>" data-wz-confirm-label="<?php esc_attr_e( 'Recreate primary key', 'top-10' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'top-10' ); ?>" data-wz-confirm-destructive="true" disabled data-wz-enable-with-js><?php esc_attr_e( 'Recreate Primary Key', 'top-10' ); ?></button>
 							</p>
 							<p class="description">
 								<?php esc_html_e( 'Deletes and reinitializes the primary key in the shared database tables. Run this from Network Admin on multisite installations. Remember to back up your database first!', 'top-10' ); ?>

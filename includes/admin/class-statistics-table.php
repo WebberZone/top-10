@@ -597,7 +597,7 @@ class Statistics_Table extends \WP_List_Table {
 			'view'   => sprintf( '<a href="%s" target="_blank">' . __( 'View', 'top-10' ) . '</a>', get_permalink( $item['ID'] ) ),
 			'edit'   => sprintf( '<a href="%s">' . __( 'Edit', 'top-10' ) . '</a>', get_edit_post_link( $item['ID'] ) ),
 			'delete' => sprintf(
-				'<a href="?page=%1$s&action=%2$s&post=%3$s&blog_id=%4$s&_wpnonce=%5$s">' . __( 'Delete', 'top-10' ) . '</a>',
+				'<a href="?page=%1$s&action=%2$s&post=%3$s&blog_id=%4$s&_wpnonce=%5$s" class="tptn-delete-count">' . __( 'Delete', 'top-10' ) . '</a>',
 				esc_attr( $page ),
 				'delete',
 				absint( $item['ID'] ),

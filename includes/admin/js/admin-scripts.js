@@ -16,7 +16,7 @@ jQuery(document).ready(function ($) {
 
 	function confirmAction(title, message, confirmLabel, returnFocusTo, destructive) {
 		if (!window.wzDialogV1 || !window.wzDialogV1.confirm) {
-			return Promise.resolve(false);
+			return Promise.resolve(window.confirm(message));
 		}
 		return window.wzDialogV1.confirm({
 			title: title,
@@ -27,6 +27,38 @@ jQuery(document).ready(function ($) {
 			returnFocusTo: returnFocusTo
 		});
 	}
+
+	$(document).on('click', 'a.tptn-delete-count', function (event) {
+		var link = this;
+		var strings = top_ten_admin_data.strings;
+		event.preventDefault();
+		confirmAction(strings.delete_count_title, strings.delete_count_message, strings.delete_count_label, link, true).then(function (confirmed) {
+			if (confirmed) window.location.href = link.href;
+		});
+	});
+
+	$('input[name="bulk-delete[]"]').closest('form').on('submit', function (event) {
+		var form = this;
+		var $form = $(form);
+		var selected = $form.find('input[name="bulk-delete[]"]:checked').length;
+		var bulkDelete = 'bulk-delete' === $form.find('select[name="action"]').val() || 'bulk-delete' === $form.find('select[name="action2"]').val();
+		var submitter = event.originalEvent && event.originalEvent.submitter;
+		var strings = top_ten_admin_data.strings;
+		if (form.tptnBulkDeleteConfirmed || !bulkDelete || !selected) {
+			form.tptnBulkDeleteConfirmed = false;
+			return;
+		}
+		event.preventDefault();
+		confirmAction(strings.bulk_delete_title, strings.bulk_delete_message.replace('%d', selected), strings.delete_count_label, submitter || form, true).then(function (confirmed) {
+			if (!confirmed) return;
+			form.tptnBulkDeleteConfirmed = true;
+			if (submitter && 'function' === typeof form.requestSubmit) {
+				form.requestSubmit(submitter);
+			} else {
+				form.submit();
+			}
+		});
+	});
 
 	$('button[name="tptn_cache_clear"]').on('click', function () {
 		var $button = $(this);
