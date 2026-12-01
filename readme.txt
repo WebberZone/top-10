@@ -150,7 +150,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 == Changelog ==
 
-= 4.7.2-beta1 =
+= 4.7.2 =
 
 **Changed**
 

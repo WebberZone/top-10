@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Registers the shared modal dialog assets.
  *
- * @since 4.7.2-beta1
+ * @since 4.7.2
  */
 class Dialog {
 
