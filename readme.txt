@@ -158,6 +158,10 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 * Admin confirmations and operation results now use accessible dialogs. Recreating the primary key and deleting post counts from the Popular Posts screen now ask for confirmation.
 * Updated the bot detection list to CrawlerDetect 1.4.3.
 
+**Fixed**
+
+* The data mode, unique visitor tracking, and referrer tracking settings had no registered defaults.
+
 = 4.7.1 =
 
 Release date: 21 November 2026
