@@ -408,7 +408,7 @@ class WPP_Importer {
 					'importing'         => esc_html__( 'Importing data...', 'top-10' ),
 					'import_complete'   => esc_html__( 'Import completed successfully!', 'top-10' ),
 					'import_error'      => esc_html__( 'An error occurred during import:', 'top-10' ),
-					'cancel_confirm'    => esc_html__( 'Are you sure you want to cancel the import? All progress will be lost.', 'top-10' ),
+					'cancel_confirm'    => esc_html__( 'Cancel the import? No further batches will run, but counts already imported, including any batch in progress, are kept. Running the import again in Merge mode adds those counts a second time.', 'top-10' ),
 					'cancel_title'      => esc_html__( 'Cancel the import?', 'top-10' ),
 					'cancel_button'     => esc_html__( 'Cancel Import', 'top-10' ),
 					'import_cancelled'  => esc_html__( 'Import cancelled by user.', 'top-10' ),
