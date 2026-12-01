@@ -171,7 +171,7 @@ jQuery(document).ready(function ($) {
 
 	tptnHandleThumbnailStyleChange();
 
-	function updateFastConfigUI($button, data) {
+	function updateFastConfigUI($button, data, isError) {
 		if (!data) {
 			return;
 		}
@@ -202,7 +202,7 @@ jQuery(document).ready(function ($) {
 		}
 
 		if (data.message) {
-			showDialogMessage(top_ten_admin_data.strings.result_title, data.message, $button[0]);
+			showDialogMessage(isError ? top_ten_admin_data.strings.error_title : top_ten_admin_data.strings.fast_config_result_title, data.message, $button[0]);
 		}
 	}
 
@@ -220,11 +220,14 @@ jQuery(document).ready(function ($) {
 				if (response.data.nonce) {
 					$button.data('nonce', response.data.nonce);
 				}
-				updateFastConfigUI($button, response.data);
+				updateFastConfigUI($button, response.data, !response.success);
 			}
 		}).fail(function (jqXHR, textStatus) {
-			if (window.console && window.console.error) {
-				window.console.error(top_ten_admin_data.strings.request_fail_message + textStatus);
+			var errorData = jqXHR.responseJSON && jqXHR.responseJSON.data ? jqXHR.responseJSON.data : null;
+			if (errorData && errorData.message) {
+				updateFastConfigUI($button, errorData, true);
+			} else {
+				showDialogMessage(top_ten_admin_data.strings.error_title, top_ten_admin_data.strings.request_fail_message + textStatus, $button[0]);
 			}
 		}).always(function () {
 			$button.prop('disabled', false).text(originalText);
@@ -245,11 +248,14 @@ jQuery(document).ready(function ($) {
 				if (response.data.nonce) {
 					$button.data('nonce', response.data.nonce);
 				}
-				updateFastConfigUI($button, response.data);
+				updateFastConfigUI($button, response.data, !response.success);
 			}
 		}).fail(function (jqXHR, textStatus) {
-			if (window.console && window.console.error) {
-				window.console.error(top_ten_admin_data.strings.request_fail_message + textStatus);
+			var errorData = jqXHR.responseJSON && jqXHR.responseJSON.data ? jqXHR.responseJSON.data : null;
+			if (errorData && errorData.message) {
+				updateFastConfigUI($button, errorData, true);
+			} else {
+				showDialogMessage(top_ten_admin_data.strings.error_title, top_ten_admin_data.strings.request_fail_message + textStatus, $button[0]);
 			}
 		}).always(function () {
 			$button.text(originalText);
@@ -263,7 +269,7 @@ jQuery(document).ready(function ($) {
 	$('body').on('click', '.tptn-generate-fast-config', function () {
 		var button = this;
 		confirmAction(
-			top_ten_admin_data.strings.confirm_title,
+			top_ten_admin_data.strings.fast_config_generate_title,
 			$(button).data('confirm'),
 			top_ten_admin_data.strings.continue_label,
 			button,
@@ -277,7 +283,7 @@ jQuery(document).ready(function ($) {
 	$('body').on('click', '.tptn-delete-fast-config', function () {
 		var button = this;
 		confirmAction(
-			top_ten_admin_data.strings.confirm_title,
+			top_ten_admin_data.strings.fast_config_delete_title,
 			$(button).data('confirm'),
 			top_ten_admin_data.strings.delete_label,
 			button,
