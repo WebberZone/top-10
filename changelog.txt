@@ -1,5 +1,82 @@
 This file holds the archive of changelog entries
 
+= 4.6.3 =
+
+Release date: 8 November 2026
+
+**Security**
+
+* [Pro] Restricted saving site-wide Popular Posts block defaults to users with the `manage_options` capability.
+
+= 4.6.2 =
+
+Release date: 3 November 2026
+
+**Security**
+
+* Hardened thumbnail and settings field handling.
+* [Pro] Hardened the featured image REST endpoint, page builder attributes and network-wide lists.
+
+= 4.6.1 =
+
+Release date: 1 November 2026
+
+**Security**
+
+* Hardened popular posts lists so they no longer show attachments of private, draft or other unpublished posts.
+* Hardened the `post_status` and `post_type` attributes of the `[tptn_list]` shortcode, which now accept only published content and viewable post types.
+
+**Fixed**
+
+* On attachment pages, and in search results that included an attachment, posts without a featured image used that attachment as their thumbnail.
+* [Pro] Lazy loaded popular posts lists on cached pages used the global custom period instead of the list's own after the global setting changed.
+* [Pro] Lazy loaded lists that failed signature verification showed the site's default list instead of being removed.
+
+= 4.6.0 =
+
+Release date: 15 October 2026
+Release post: https://webberzone.com/announcements/top-10-v4-6/
+
+**Added**
+
+* Koko Analytics as an optional data source for popular posts, including a mode that switches off Top 10 tracking.
+* [Pro] Koko Analytics data in popular posts lists that span network sites.
+* WordPress Abilities API support for popular posts and view counts on WordPress 6.9+.
+* [Pro] Abilities for editing view counts and clearing the cache.
+* [Pro] Advanced Popular Posts block with editable cards and six layout patterns.
+* [Pro] Feed vs web tab on the Top 10 dashboard, reporting feed and web views and the posts most read via feed.
+* Feed Visits column in count exports, restored on import.
+
+**Changed**
+
+* Popular posts lists spanning multiple network sites are now Pro only.
+* Cached popular posts lists refresh when view counts or posts change, instead of waiting for the cache to expire.
+* Daily popular posts queries add up view counts before loading posts, reducing query time on large sites.
+
+**Security**
+
+* Prevented password-unlocked excerpts from being shared with other visitors through cached popular posts lists.
+* Prevented thumbnails from exposing images inside or attached to password-protected posts before the password was entered.
+* Hardened thumbnail URLs to reject unsafe protocols.
+* Restricted the popular posts REST endpoint to its documented parameters (`limit`, `post_types`, `daily` and `context`), preventing unbounded queries and probing of hidden post meta. `limit` is capped at 100 and `post_types` accepts only public post types.
+* Prevented the view count REST endpoint from returning counts for posts the visitor cannot read, such as drafts.
+
+**Fixed**
+
+* Malformed custom thumbnail dimensions caused PHP errors during image-size selection.
+* The popular posts query cache was never reused because its key changed every second.
+* With Do not track bots enabled, views were not counted on cached pages that a bot had generated.
+* Custom date ranges, such as those on the Top 10 dashboard, were rounded to midnight or the hour instead of using the exact start and end times.
+* Every database upgrade re-altered the visits log and funnel table columns.
+* The popular posts REST endpoint and `get_tptn_posts()` returned no posts, or raised a PHP warning, when called without a `limit`.
+* [Pro] Network-wide popular posts lists failed with a database error.
+* [Pro] Cached network-wide lists loaded posts from the current site instead of each post's own site.
+* [Pro] Network-wide lists dropped posts that shared an ID with a post on another site, and looked up translations on the wrong site.
+* [Pro] Blocks added with the retired Popular Authors plugin stopped rendering once that plugin was removed. They now render and can be converted to the Top 10 Pro blocks.
+* [Pro] Popular Authors widgets set to Overall in the retired Popular Authors plugin showed daily counts.
+* [Pro] Themes calling `wzpa_list_popular_authors_args()` failed with a fatal error once the retired Popular Authors plugin was removed.
+* [Pro] Running the retired Popular Authors plugin alongside Top 10 Pro registered the Popular Authors widget twice. Top 10 Pro now shows a notice asking you to deactivate it.
+
 = 4.5.3 =
 
 Release date: 15 October 2026

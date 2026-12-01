@@ -2,7 +2,7 @@
 Tags: popular posts, post views, page views, most viewed posts, popular posts widget
 Contributors: webberzone, ajay
 Donate link: https://wzn.io/donate-wz
-Stable tag: 4.7.1
+Stable tag: 4.7.2
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -192,85 +192,11 @@ Release post: https://webberzone.com/announcements/top-10-v4-7/
 * Settings import from a partial file deleted keys missing from the file.
 * Backslashes in Custom CSS, such as icon font codes, were removed on the front end and on settings import.
 
-= 4.6.3 =
-
-Release date: 8 November 2026
-
-**Security**
-
-* [Pro] Restricted saving site-wide Popular Posts block defaults to users with the `manage_options` capability.
-
-= 4.6.2 =
-
-Release date: 3 November 2026
-
-**Security**
-
-* Hardened thumbnail and settings field handling.
-* [Pro] Hardened the featured image REST endpoint, page builder attributes and network-wide lists.
-
-= 4.6.1 =
-
-Release date: 1 November 2026
-
-**Security**
-
-* Hardened popular posts lists so they no longer show attachments of private, draft or other unpublished posts.
-* Hardened the `post_status` and `post_type` attributes of the `[tptn_list]` shortcode, which now accept only published content and viewable post types.
-
-**Fixed**
-
-* On attachment pages, and in search results that included an attachment, posts without a featured image used that attachment as their thumbnail.
-
-= 4.6.0 =
-
-Release date: 15 October 2026
-Release post: https://webberzone.com/announcements/top-10-v4-6/
-
-**Added**
-
-* Koko Analytics as an optional data source for popular posts, including a mode that switches off Top 10 tracking.
-* [Pro] Koko Analytics data in popular posts lists that span network sites.
-* WordPress Abilities API support for popular posts and view counts on WordPress 6.9+.
-* [Pro] Abilities for editing view counts and clearing the cache.
-* [Pro] Advanced Popular Posts block with editable cards and six layout patterns.
-* [Pro] Feed vs web tab on the Top 10 dashboard, reporting feed and web views and the posts most read via feed.
-* Feed Visits column in count exports, restored on import.
-
-**Changed**
-
-* Popular posts lists spanning multiple network sites are now Pro only.
-* Cached popular posts lists refresh when view counts or posts change, instead of waiting for the cache to expire.
-* Daily popular posts queries add up view counts before loading posts, reducing query time on large sites.
-
-**Security**
-
-* Prevented password-unlocked excerpts from being shared with other visitors through cached popular posts lists.
-* Prevented thumbnails from exposing images inside or attached to password-protected posts before the password was entered.
-* Hardened thumbnail URLs to reject unsafe protocols.
-* Restricted the popular posts REST endpoint to its documented parameters (`limit`, `post_types`, `daily` and `context`), preventing unbounded queries and probing of hidden post meta. `limit` is capped at 100 and `post_types` accepts only public post types.
-* Prevented the view count REST endpoint from returning counts for posts the visitor cannot read, such as drafts.
-
-**Fixed**
-
-* Malformed custom thumbnail dimensions caused PHP errors during image-size selection.
-* The popular posts query cache was never reused because its key changed every second.
-* With Do not track bots enabled, views were not counted on cached pages that a bot had generated.
-* Custom date ranges, such as those on the Top 10 dashboard, were rounded to midnight or the hour instead of using the exact start and end times.
-* Every database upgrade re-altered the visits log and funnel table columns.
-* The popular posts REST endpoint and `get_tptn_posts()` returned no posts, or raised a PHP warning, when called without a `limit`.
-
 = Earlier versions =
 
 For the changelog of earlier versions, please refer to the [releases page on GitHub](https://github.com/WebberZone/top-10/releases).
 
 == Upgrade Notice ==
 
-= 4.7.1 =
-Security hardening for the Pro image blocks and the post count block. Update recommended.
-
-= 4.7.0 =
-Hardens multisite WordPress Popular Posts import permissions. Cross-site imports now require network-level capabilities.
-
-= 4.6.3 =
-Hardens who can change site-wide Popular Posts block defaults. Update recommended.
+= 4.7.2 =
+Update for accessible admin dialogs and clearer tracking results in Pro.
