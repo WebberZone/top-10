@@ -736,7 +736,7 @@ class Statistics_Table extends \WP_List_Table {
 		}
 		$output = Helpers::number_format_i18n( absint( $item['total_visitors'] ) );
 		if ( 'partial' === $coverage ) {
-			$output .= ' (' . __( 'partial', 'top-10' ) . ')';
+			$output .= Helpers::get_partial_label( (int) $item['blog_id'] );
 		}
 		return $output;
 	}
@@ -758,7 +758,7 @@ class Statistics_Table extends \WP_List_Table {
 		}
 		$output = Helpers::number_format_i18n( absint( $item['daily_visitors'] ) );
 		if ( 'partial' === $coverage ) {
-			$output .= ' (' . __( 'partial', 'top-10' ) . ')';
+			$output .= Helpers::get_partial_label( (int) ( $item['blog_id'] ?? get_current_blog_id() ) );
 		}
 		return $output;
 	}

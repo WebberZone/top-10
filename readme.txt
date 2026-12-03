@@ -156,17 +156,9 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 * Expiration dates and dismissal scopes for admin notices.
 
-= 4.7.4 =
+**Changed**
 
-**Security**
-
-* Prevented dynamic view counters from fetching arbitrary URLs or rendering returned markup.
-
-= 4.7.3 =
-
-**Fixed**
-
-* Post views could go uncounted on cached pages when WP Rocket delayed the tracker until visitor interaction.
+* Hovering "(partial)" next to a unique visitor count now shows the date counting started.
 
 = 4.7.2 =
 
