@@ -56,6 +56,7 @@ class Admin_Notices {
 						'type'        => 'success',
 						'dismissible' => true,
 						'capability'  => 'manage_options',
+						'network'     => true,
 					)
 				);
 			} elseif ( 'failed' === $status ) {
@@ -66,13 +67,13 @@ class Admin_Notices {
 						'type'        => 'error',
 						'dismissible' => true,
 						'capability'  => 'manage_options',
+						'network'     => true,
 					)
 				);
 			}
 		}
 
-		// The data source is a per-site setting, so it has no meaning on network screens.
-		if ( ! is_network_admin() && Koko_Analytics::MODE_TOP10 !== Koko_Analytics::get_mode() && ! Koko_Analytics::is_available() ) {
+		if ( Koko_Analytics::MODE_TOP10 !== Koko_Analytics::get_mode() && ! Koko_Analytics::is_available() ) {
 			$admin_notices_api->register_notice(
 				array(
 					'id'          => 'tptn_koko_unavailable',
@@ -99,6 +100,7 @@ class Admin_Notices {
 					'type'        => 'warning',
 					'dismissible' => true,
 					'capability'  => is_multisite() ? 'manage_network_options' : 'manage_options',
+					'network'     => true,
 				)
 			);
 		}
@@ -115,6 +117,7 @@ class Admin_Notices {
 				'type'        => 'warning',
 				'dismissible' => false,
 				'capability'  => 'manage_options',
+				'network'     => true,
 			)
 		);
 	}
