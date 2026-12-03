@@ -158,7 +158,9 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 **Changed**
 
+* Admin notices can now appear on network admin screens.
 * Hovering "(partial)" next to a unique visitor count now shows the date counting started.
+
 
 = 4.7.2 =
 
