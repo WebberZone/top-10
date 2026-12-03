@@ -150,6 +150,12 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 == Changelog ==
 
+= 4.8.0 =
+
+**Added**
+
+* Expiration dates and dismissal scopes for admin notices.
+
 = 4.7.2 =
 
 **Changed**
