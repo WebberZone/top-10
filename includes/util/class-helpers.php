@@ -92,6 +92,37 @@ class Helpers {
 
 
 	/**
+	 * Get the "(partial)" suffix for unique visitor counts, with an explanatory tooltip.
+	 *
+	 * @since 4.8.0
+	 *
+	 * @param int $blog_id Optional. Site ID. Default current site.
+	 * @return string HTML suffix.
+	 */
+	public static function get_partial_label( $blog_id = 0 ) {
+		static $titles = array();
+
+		$blog_id = $blog_id ? (int) $blog_id : get_current_blog_id();
+		if ( ! isset( $titles[ $blog_id ] ) ) {
+			$start = get_current_blog_id() === $blog_id ? get_option( 'tptn_unique_visitor_coverage_start' ) : get_blog_option( $blog_id, 'tptn_unique_visitor_coverage_start' );
+
+			$titles[ $blog_id ] = empty( $start['started_at'] )
+				? __( 'Some days in this period were not counted, so the real number may be higher.', 'top-10' )
+				: sprintf(
+					/* translators: %s: Date unique visitor counting started. */
+					__( 'Unique visitors are counted from %s. Earlier visits, and days when counting was off, are not included.', 'top-10' ),
+					mysql2date( get_option( 'date_format' ), $start['started_at'] )
+				);
+		}
+
+		return sprintf(
+			' <span title="%1$s" style="cursor:help">(%2$s)</span>',
+			esc_attr( $titles[ $blog_id ] ),
+			esc_html__( 'partial', 'top-10' )
+		);
+	}
+
+	/**
 	 * Convert float number to format based on the locale if number_format_count is true.
 	 *
 	 * @since 2.6.0

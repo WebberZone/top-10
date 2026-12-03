@@ -156,6 +156,10 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 * Expiration dates and dismissal scopes for admin notices.
 
+**Changed**
+
+* Hovering "(partial)" next to a unique visitor count now shows the date counting started.
+
 = 4.7.2 =
 
 **Changed**
