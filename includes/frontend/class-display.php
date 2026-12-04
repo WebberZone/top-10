@@ -132,21 +132,25 @@ class Display {
 
 		// Check if the cache is enabled and if the output exists. If so, return the output.
 		if ( $args['cache'] ) {
-			$cache_name = \WebberZone\Top_Ten\Util\Cache::get_key( array_merge( $args, array( '_tptn_output_version' => 2 ) ) );
+			$cache_name = self::get_output_cache_name( $args );
 
-			$output = get_transient( $cache_name );
+			if ( false === $cache_name ) {
+				$args['cache'] = false;
+			} else {
+				$output = get_transient( $cache_name );
 
-			if ( false !== $output ) {
+				if ( false !== $output ) {
 
-				/**
-				 * Filter the output
-				 *
-				 * @since   1.9.8.5
-				 *
-				 * @param   string  $output Formatted list of top posts
-				 * @param   array   $args   Array of arguments
-				 */
-				return apply_filters( 'tptn_pop_posts', $output, $args );
+					/**
+					 * Filter the output
+					 *
+					 * @since   1.9.8.5
+					 *
+					 * @param   string  $output Formatted list of top posts
+					 * @param   array   $args   Array of arguments
+					 */
+					return apply_filters( 'tptn_pop_posts', $output, $args );
+				}
 			}
 		}
 
@@ -311,6 +315,41 @@ class Display {
 		 * Filter already documented in top-10.php
 		 */
 		return apply_filters( 'tptn_pop_posts', $output, $args );
+	}
+
+	/**
+	 * Get the cache name for rendered popular posts.
+	 *
+	 * @since 4.8.0
+	 *
+	 * @param array $args Display arguments.
+	 * @return string|false Cache name, or false when arguments cannot be encoded.
+	 */
+	private static function get_output_cache_name( array $args ) {
+		$cache_context = array(
+			'exclude_current_post_id' => ! empty( $args['exclude_current_post'] ) ? (int) get_the_ID() : 0,
+		);
+		$cache_context = apply_filters( 'tptn_pop_posts_cache_context', $cache_context, $args );
+		$cache_payload = wp_json_encode(
+			array(
+				'args'    => $args,
+				'context' => $cache_context,
+			)
+		);
+
+		if ( false === $cache_payload ) {
+			return false;
+		}
+
+		return \WebberZone\Top_Ten\Util\Cache::get_key(
+			array_merge(
+				$args,
+				array(
+					'_tptn_output_version' => 3,
+					'_tptn_output_args'    => md5( $cache_payload ),
+				)
+			)
+		);
 	}
 
 

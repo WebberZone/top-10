@@ -152,18 +152,15 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 = 4.8.0 =
 
-**Added**
-
-* Expiration dates and dismissal scopes for admin notices.
-
 **Changed**
 
-* Admin notices can now appear on network admin screens.
-* Hovering "(partial)" next to a unique visitor count now shows the date counting started.
+* Selected admin notices can now appear on network admin screens.
+* Hovering "(partial)" on unique visitor counts explains when coverage started and why counts may be incomplete.
 
 **Fixed**
 
 * Cron schedule labels no longer trigger translations before the `init` action.
+* Cached popular post lists could display another list's title, styling, or context-specific results.
 
 = 4.7.2 =
 
