@@ -162,6 +162,12 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 * Cron schedule labels no longer trigger translations before the `init` action.
 * Cached popular post lists could display another list's title, styling, or context-specific results.
 
+= 4.7.3 =
+
+**Fixed**
+
+* Post views could go uncounted on cached pages when WP Rocket delayed the tracker until visitor interaction.
+
 = 4.7.2 =
 
 **Changed**
