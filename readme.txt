@@ -150,6 +150,12 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 == Changelog ==
 
+= 4.7.3 =
+
+**Fixed**
+
+* Post views could go uncounted on cached pages when WP Rocket delayed the tracker until visitor interaction.
+
 = 4.7.2 =
 
 **Changed**
