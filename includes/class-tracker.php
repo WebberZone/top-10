@@ -155,6 +155,8 @@ class Tracker {
 					'activate_counter'         => $activate_counter,
 					'top_ten_debug'            => $top_ten_debug,
 					'tracker_type'             => $tracker_type,
+					'track_engagement'         => (bool) \tptn_get_option( 'track_engagement', false ),
+					'engagement_dwell_time'    => min( 60, max( 0, (int) \tptn_get_option( 'engagement_dwell_time', 3 ) ) ),
 					'tptn_rnd'                 => wp_rand( 1, time() ),
 				);
 

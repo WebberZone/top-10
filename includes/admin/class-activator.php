@@ -77,6 +77,7 @@ class Activator {
 	 */
 	public static function activation_hook( $network_wide ) {
 		Database::clear_table_installation_cache();
+		$is_new_installation = ! get_site_option( 'tptn_db_version' );
 
 		if ( is_multisite() && $network_wide ) {
 			$sites = get_sites(
@@ -89,14 +90,14 @@ class Activator {
 
 			foreach ( $sites as $site ) {
 				switch_to_blog( (int) $site->blog_id );
-				self::single_activate();
+				self::single_activate( $is_new_installation );
 			}
 
 			// Switch back to the current blog.
 			restore_current_blog();
 
 		} else {
-			self::single_activate();
+			self::single_activate( $is_new_installation );
 		}
 	}
 
@@ -104,9 +105,16 @@ class Activator {
 	 * Fired for each blog when the plugin is activated.
 	 *
 	 * @since 2.0.0
+	 *
+	 * @param bool $is_new_installation Whether to enable engagement tracking by default.
 	 */
-	public static function single_activate() {
+	public static function single_activate( $is_new_installation = false ) {
 		global $wpdb, $tptn_db_version;
+
+		$settings = get_option( 'tptn_settings', null );
+		if ( null === $settings && ( $is_new_installation || ! get_site_option( 'tptn_db_version' ) ) ) {
+			update_option( 'tptn_settings', array( 'track_engagement' => 1 ), false );
+		}
 
 		$table_name       = $wpdb->base_prefix . self::$table_name;
 		$table_name_daily = $wpdb->base_prefix . self::$table_name_daily;
@@ -296,7 +304,7 @@ class Activator {
 
 		switch_to_blog( $blog );
 		Database::clear_table_installation_cache();
-		self::single_activate();
+		self::single_activate( true );
 		restore_current_blog();
 	}
 
