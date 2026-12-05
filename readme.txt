@@ -152,11 +152,14 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 = 4.8.0 =
 
+**Added**
+
+* New installations count post views after a trusted interaction or three cumulative visible seconds by default. Existing installations can opt in under Counter/Tracker.
+
 **Changed**
 
 * Selected admin notices can now appear on network admin screens.
 * Hovering "(partial)" on unique visitor counts explains when coverage started and why counts may be incomplete.
-* New installations count post views after a trusted interaction or three cumulative visible seconds by default. Existing installations can opt in under Counter/Tracker.
 
 **Fixed**
 
@@ -222,8 +225,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.4 =
-Security release. Prevents stored XSS through the dynamic view counter. Dynamic counter formats now render as text; custom counter URLs must use the site's origin and must not redirect. Update promptly.
-
-= 4.7.2 =
-Update for accessible admin dialogs and clearer tracking results in Pro.
+= 4.8.0 =
+Existing sites stay opted out until engagement tracking is enabled under Counter/Tracker; new installations enable it by default.
