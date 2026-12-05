@@ -156,6 +156,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 * Selected admin notices can now appear on network admin screens.
 * Hovering "(partial)" on unique visitor counts explains when coverage started and why counts may be incomplete.
+* New installations count post views after a trusted interaction or three cumulative visible seconds by default. Existing installations can opt in under Counter/Tracker.
 
 **Fixed**
 
