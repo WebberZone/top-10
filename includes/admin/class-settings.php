@@ -277,6 +277,8 @@ class Settings {
 			'tracker_header'                 => '',
 			'trackers'                       => 'overall,daily',
 			'tracker_type'                   => 'query_based',
+			'track_engagement'               => 0,
+			'engagement_dwell_time'          => 3,
 			'tracking_method'                => 'funnel',
 			'tracker_all_pages'              => 0,
 			'track_sitewide'                 => 0,
@@ -541,13 +543,13 @@ class Settings {
 	 */
 	public static function settings_counter() {
 		$settings = array(
-			'counter_header'       => array(
+			'counter_header'        => array(
 				'id'   => 'counter_header',
 				'name' => '<h3>' . esc_html__( 'Counter settings', 'top-10' ) . '</h3>',
 				'desc' => '',
 				'type' => 'header',
 			),
-			'add_to'               => array(
+			'add_to'                => array(
 				'id'      => 'add_to',
 				'name'    => esc_html__( 'Display number of views on', 'top-10' ) . ':',
 				/* translators: 1: Code. */
@@ -564,7 +566,7 @@ class Settings {
 					'other_archives'    => esc_html__( 'Other archives', 'top-10' ),
 				),
 			),
-			'count_disp_form'      => array(
+			'count_disp_form'       => array(
 				'id'      => 'count_disp_form',
 				'name'    => esc_html__( 'Format to display the post views', 'top-10' ),
 				/* translators: 1: Opening a tag, 2: Closing a tag, 3: Opening code tage, 4. Closing code tag. */
@@ -572,21 +574,21 @@ class Settings {
 				'type'    => 'textarea',
 				'default' => 'Visited %totalcount% times, %dailycount% visit(s) today',
 			),
-			'count_disp_form_zero' => array(
+			'count_disp_form_zero'  => array(
 				'id'      => 'count_disp_form_zero',
 				'name'    => esc_html__( 'No visits text', 'top-10' ),
 				'desc'    => esc_html__( "This text is displayed when there are no hits for the post and it isn't a single page. For example, if you display post views on the Homepage or Archives, this text will be used. To override this, simply enter the same text as the above option.", 'top-10' ),
 				'type'    => 'textarea',
 				'default' => 'No visits yet',
 			),
-			'number_format_count'  => array(
+			'number_format_count'   => array(
 				'id'      => 'number_format_count',
 				'name'    => esc_html__( 'Number format post count', 'top-10' ),
 				'desc'    => esc_html__( 'Activating this option will convert the post counts into a number format based on the locale', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'number_format_style'  => array(
+			'number_format_style'   => array(
 				'id'      => 'number_format_style',
 				'name'    => esc_html__( 'Number format style', 'top-10' ),
 				'desc'    => esc_html__( 'Select Abbreviated to display large view counts in a compact form, e.g. 1.2k or 3.4M, wherever counts are displayed. Full displays the complete number.', 'top-10' ),
@@ -597,20 +599,20 @@ class Settings {
 					'abbreviated' => esc_html__( 'Abbreviated (1.2k, 3.4M)', 'top-10' ),
 				),
 			),
-			'daily_midnight'       => array(
+			'daily_midnight'        => array(
 				'id'      => 'daily_midnight',
 				'name'    => esc_html__( 'Start daily counts at midnight', 'top-10' ),
 				'desc'    => esc_html__( 'The daily counter displays visits starting at midnight. This option is enabled by default, similar to most standard counters. If you disable this option, you can use the hourly setting in the next option.', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'range_desc'           => array(
+			'range_desc'            => array(
 				'id'   => 'range_desc',
 				'name' => esc_html__( 'Default custom period range', 'top-10' ),
 				'desc' => esc_html__( 'The following two options let you set the default range for the custom period. This can be overridden in the widget settings.', 'top-10' ),
 				'type' => 'descriptive_text',
 			),
-			'daily_range'          => array(
+			'daily_range'           => array(
 				'id'      => 'daily_range',
 				'name'    => esc_html__( 'Day(s)', 'top-10' ),
 				'desc'    => '',
@@ -619,7 +621,7 @@ class Settings {
 				'min'     => '0',
 				'size'    => 'small',
 			),
-			'hour_range'           => array(
+			'hour_range'            => array(
 				'id'      => 'hour_range',
 				'name'    => esc_html__( 'Hour(s)', 'top-10' ),
 				'desc'    => '',
@@ -629,21 +631,21 @@ class Settings {
 				'max'     => '23',
 				'size'    => 'small',
 			),
-			'dynamic_post_count'   => array(
+			'dynamic_post_count'    => array(
 				'id'      => 'dynamic_post_count',
 				'name'    => esc_html__( 'Always display latest post count', 'top-10' ),
 				'desc'    => esc_html__( 'This option uses JavaScript and will increase your page load time. Turn this off if you are not using caching plugins or are OK with displaying older cached counts.', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => false,
 			),
-			'exclude_on_post_ids'  => array(
+			'exclude_on_post_ids'   => array(
 				'id'      => 'exclude_on_post_ids',
 				'name'    => esc_html__( 'Exclude display on these post IDs', 'top-10' ),
 				'desc'    => esc_html__( 'Comma-separated list of post or page IDs to exclude displaying the top posts on. e.g. 188,320,500', 'top-10' ),
 				'type'    => 'numbercsv',
 				'default' => '',
 			),
-			'data_mode'            => array(
+			'data_mode'             => array(
 				'id'      => 'data_mode',
 				'name'    => esc_html__( 'Data source', 'top-10' ),
 				'desc'    => self::get_data_mode_description(),
@@ -651,13 +653,13 @@ class Settings {
 				'default' => Koko_Analytics::MODE_TOP10,
 				'options' => self::get_data_modes(),
 			),
-			'tracker_header'       => array(
+			'tracker_header'        => array(
 				'id'   => 'tracker_header',
 				'name' => '<h3>' . esc_html__( 'Tracker settings', 'top-10' ) . '</h3>',
 				'desc' => '',
 				'type' => 'header',
 			),
-			'trackers'             => array(
+			'trackers'              => array(
 				'id'      => 'trackers',
 				'name'    => esc_html__( 'Enable trackers', 'top-10' ),
 				/* translators: 1: Code. */
@@ -669,7 +671,7 @@ class Settings {
 					'daily'   => esc_html__( 'Daily range', 'top-10' ),
 				),
 			),
-			'tracker_type'         => array(
+			'tracker_type'          => array(
 				'id'      => 'tracker_type',
 				'name'    => esc_html__( 'Tracker type', 'top-10' ),
 				'desc'    => '',
@@ -677,7 +679,24 @@ class Settings {
 				'default' => 'query_based',
 				'options' => self::get_tracker_types(),
 			),
-			'tracking_method'      => array(
+			'track_engagement'      => array(
+				'id'      => 'track_engagement',
+				'name'    => esc_html__( 'Count a view only after engagement', 'top-10' ),
+				'desc'    => esc_html__( 'Wait for a trusted interaction or visible time before counting a view. Very short visits and link scanners may not be counted.', 'top-10' ),
+				'type'    => 'checkbox',
+				'default' => false,
+			),
+			'engagement_dwell_time' => array(
+				'id'      => 'engagement_dwell_time',
+				'name'    => esc_html__( 'Visible time before counting a view', 'top-10' ),
+				'desc'    => esc_html__( 'Seconds the page must stay visible before counting a view. Set to 0 to count as soon as the page is visible. Trusted pointer, touch, keyboard, and wheel interactions count immediately.', 'top-10' ),
+				'type'    => 'number',
+				'default' => 3,
+				'min'     => 0,
+				'max'     => 60,
+				'step'    => 1,
+			),
+			'tracking_method'       => array(
 				'id'      => 'tracking_method',
 				'name'    => esc_html__( 'Tracking method', 'top-10' ),
 				'desc'    => esc_html__( 'Funnel tracking buffers views in a staging table that is merged into the count tables by a background job every few minutes and is recommended for most sites. Switch to Legacy tracking if view counts are not updating on your site, e.g. when WP-Cron is disabled or unreliable. Legacy tracking does not populate the visits log table.', 'top-10' ),
@@ -685,14 +704,14 @@ class Settings {
 				'default' => 'funnel',
 				'options' => self::get_tracking_methods(),
 			),
-			'tracker_all_pages'    => array(
+			'tracker_all_pages'     => array(
 				'id'      => 'tracker_all_pages',
 				'name'    => esc_html__( 'Load tracker on all pages', 'top-10' ),
 				'desc'    => esc_html__( 'This will load the tracker js on all pages. Helpful if you are running minification/concatenation plugins.', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => false,
 			),
-			'track_sitewide'       => array(
+			'track_sitewide'        => array(
 				'id'      => 'track_sitewide',
 				'name'    => esc_html__( 'Track site-wide views', 'top-10' ),
 				'desc'    => esc_html__( 'Track views for the front page, posts page, archives, and search results in addition to individual posts and pages. Site-wide contexts use fixed reserved IDs in the shared Top 10 tables: front page = PHP_INT_MAX; home page = PHP_INT_MAX - 1; search = PHP_INT_MAX - 2; category = PHP_INT_MAX - 4; tag = PHP_INT_MAX - 5; taxonomy = PHP_INT_MAX - 6; author = PHP_INT_MAX - 7; post type archive = PHP_INT_MAX - 8; date archive = PHP_INT_MAX - 9; archive = PHP_INT_MAX - 10; other = PHP_INT_MAX - 11. These IDs are the same on every site and counts remain separate by site (blog ID).', 'top-10' ),
@@ -700,7 +719,7 @@ class Settings {
 				'default' => false,
 				'pro'     => true,
 			),
-			'track_feed_views'     => array(
+			'track_feed_views'      => array(
 				'id'      => 'track_feed_views',
 				'name'    => esc_html__( 'Track feed views', 'top-10' ),
 				'desc'    => esc_html__( 'Count post views from RSS/Atom feed readers via a tracking pixel. Views are added to the post\'s regular view count and also reported separately in the Feed vs web tab of the Top 10 dashboard. Note: some feed readers block remote images by default; views are only counted when the reader loads images.', 'top-10' ),
@@ -708,7 +727,7 @@ class Settings {
 				'default' => false,
 				'pro'     => true,
 			),
-			'track_users'          => array(
+			'track_users'           => array(
 				'id'      => 'track_users',
 				'name'    => esc_html__( 'Track user groups', 'top-10' ) . ':',
 				'desc'    => esc_html__( 'Uncheck above to disable tracking if the current user falls into any one of these groups.', 'top-10' ),
@@ -720,21 +739,21 @@ class Settings {
 					'admins'  => esc_html__( 'Admins', 'top-10' ),
 				),
 			),
-			'logged_in'            => array(
+			'logged_in'             => array(
 				'id'      => 'logged_in',
 				'name'    => esc_html__( 'Track logged-in users', 'top-10' ),
 				'desc'    => esc_html__( 'Uncheck to stop tracking logged in users. Only logged out visitors will be tracked if this is disabled. Unchecking this will override the above setting.', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'no_bots'              => array(
+			'no_bots'               => array(
 				'id'      => 'no_bots',
 				'name'    => esc_html__( 'Do not track bots', 'top-10' ),
 				'desc'    => esc_html__( 'Enable this if you want Top 10 to attempt to stop tracking bots. The plugin includes a comprehensive set of known bot user agents but in some cases this might not be enough to stop tracking bots.', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => false,
 			),
-			'debug_mode'           => array(
+			'debug_mode'            => array(
 				'id'      => 'debug_mode',
 				'name'    => esc_html__( 'Debug mode', 'top-10' ),
 				'desc'    => esc_html__( 'Setting this to true will force the tracker to display an output in the browser. This is useful if you are having issues and are seeking support.', 'top-10' ),
@@ -1981,6 +2000,7 @@ class Settings {
 		Settings_Sanitize::sanitize_tax_slugs( $settings, 'exclude_cat_slugs', 'exclude_categories' );
 		Settings_Sanitize::sanitize_tax_slugs( $settings, 'exclude_on_cat_slugs', 'exclude_on_categories' );
 		Settings_Sanitize::sanitize_tax_slugs( $settings, 'feed_category_slugs', 'feed_categories' );
+		$settings['engagement_dwell_time'] = min( 60, max( 0, (int) ( $settings['engagement_dwell_time'] ?? 3 ) ) );
 
 		// Save cron settings.
 		$settings['cron_hour'] = min( 23, absint( $settings['cron_hour'] ) );
