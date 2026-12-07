@@ -1,7 +1,7 @@
 === WebberZone Top 10 — Popular Posts ===
 Tags: popular posts, post views, page views, most viewed posts, popular posts widget
 Contributors: webberzone, ajay
-Donate link: https://wzn.io/donate-wz
+Donate link: https://webberzone.com/go/donate-wz
 Stable tag: 4.7.4
 Requires at least: 6.8
 Tested up to: 7.2
