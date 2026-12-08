@@ -166,6 +166,12 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 * Cron schedule labels no longer trigger translations before the `init` action.
 * Cached popular post lists could display another list's title, styling, or context-specific results.
 
+= 4.7.4 =
+
+**Security**
+
+* Prevented dynamic view counters from fetching arbitrary URLs or rendering returned markup.
+
 = 4.7.3 =
 
 **Fixed**
