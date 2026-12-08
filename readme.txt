@@ -2,7 +2,7 @@
 Tags: popular posts, post views, page views, most viewed posts, popular posts widget
 Contributors: webberzone, ajay
 Donate link: https://wzn.io/donate-wz
-Stable tag: 4.7.2
+Stable tag: 4.7.3
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -150,6 +150,12 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 == Changelog ==
 
+= 4.7.4 =
+
+**Security**
+
+* Prevented dynamic view counters from fetching arbitrary URLs or rendering returned markup.
+
 = 4.7.3 =
 
 **Fixed**
@@ -208,6 +214,9 @@ Release post: https://webberzone.com/announcements/top-10-v4-7/
 For the changelog of earlier versions, please refer to the [releases page on GitHub](https://github.com/WebberZone/top-10/releases).
 
 == Upgrade Notice ==
+
+= 4.7.4 =
+Security release. Prevents stored XSS through the dynamic view counter. Dynamic counter formats now render as text; custom counter URLs must use the site's origin and must not redirect. Update promptly.
 
 = 4.7.2 =
 Update for accessible admin dialogs and clearer tracking results in Pro.
