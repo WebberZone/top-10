@@ -137,7 +137,7 @@ class Counter {
 			$nonce_action = 'tptn-nonce-' . $id;
 			$nonce        = wp_create_nonce( $nonce_action );
 
-			$fetch_url = add_query_arg(
+			$fetch_url         = add_query_arg(
 				array(
 					'top_ten_id'   => $id,
 					'view_counter' => 1,
@@ -145,6 +145,7 @@ class Counter {
 				),
 				$home_url
 			);
+			$counter_data_name = 'tptnCounter_' . $id . '_' . $nonce;
 
 			wp_enqueue_script(
 				'tptn-counter',
@@ -152,6 +153,14 @@ class Counter {
 				array(),
 				TOP_TEN_VERSION,
 				true
+			);
+			wp_localize_script(
+				'tptn-counter',
+				$counter_data_name,
+				array(
+					'postId' => $id,
+					'url'    => esc_url_raw( $fetch_url ),
+				)
 			);
 
 			$output = sprintf(
