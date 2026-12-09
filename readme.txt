@@ -150,6 +150,12 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 == Changelog ==
 
+= 4.7.5 =
+
+**Fixed**
+
+* Top 10 could report that the visit aggregation job was repaired even when WordPress failed to save the schedule.
+
 = 4.7.4 =
 
 **Security**
