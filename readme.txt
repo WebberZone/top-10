@@ -155,6 +155,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 **Added**
 
 * New installations count post views after a trusted interaction or three cumulative visible seconds by default. Existing installations can opt in under Counter/Tracker.
+* [Pro] Multisite WP-CLI commands accept `--site-url` to target a site by its URL.
 
 **Changed**
 
