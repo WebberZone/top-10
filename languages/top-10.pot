@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T09:48:03+00:00\n"
-"Project-Id-Version: WebberZone Top 10 4.7.4\n"
+"POT-Creation-Date: 2026-12-12T20:36:53+00:00\n"
+"Project-Id-Version: WebberZone Top 10 4.7.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/top-10\n"
 "X-Domain: top-10\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -150,23 +150,33 @@ msgstr ""
 msgid "Unique Visitors"
 msgstr ""
 
-#: includes/admin/class-columns.php:172
+#: includes/admin/class-columns.php:174
 #: includes/admin/class-dashboard-widgets.php:278
 #: includes/admin/class-statistics-table.php:739
 #: includes/admin/class-statistics-table.php:761
 msgid "partial"
 msgstr ""
 
-#: includes/admin/class-cron.php:246
+#: includes/admin/class-cron.php:209
+msgid "WordPress did not save a recurring aggregation job at the expected interval."
+msgstr ""
+
+#. translators: %s: WordPress cron error message.
+#: includes/admin/class-cron.php:290
+#, php-format
+msgid "Top 10 could not restore the visit aggregation schedule: %s. Check Fix Cron Schedules on the Top 10 Tools page."
+msgstr ""
+
+#: includes/admin/class-cron.php:301
 msgid "Top 10: The visit aggregation cron job (tptn_aggregation_cron_hook) has been rescheduled to match the updated interval."
 msgstr ""
 
-#: includes/admin/class-cron.php:254
+#: includes/admin/class-cron.php:309
 msgid "Top 10: The visit aggregation cron job (tptn_aggregation_cron_hook) was missing and has been rescheduled automatically."
 msgstr ""
 
 #. translators: 1: Hook name, 2: Error message, 3: Human-readable time difference.
-#: includes/admin/class-cron.php:271
+#: includes/admin/class-cron.php:329
 #, php-format
 msgid "Top 10: WP-Cron reported an error rescheduling %1$s: %2$s (%3$s ago). Use the \"Fix Cron Schedules\" tool on the Top 10 Tools page if the job stops running."
 msgstr ""
