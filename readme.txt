@@ -152,6 +152,8 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 = 4.7.5 =
 
+Release date: 12 December 2026
+
 **Fixed**
 
 * The admin notice could report a successful aggregation schedule repair when WordPress failed to save it.
