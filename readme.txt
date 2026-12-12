@@ -154,7 +154,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 **Fixed**
 
-* Top 10 could report that the visit aggregation job was repaired even when WordPress failed to save the schedule.
+* The admin notice could report a successful aggregation schedule repair when WordPress failed to save it.
 
 = 4.7.4 =
 
@@ -221,8 +221,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.4 =
-Security release. Prevents stored XSS through the dynamic view counter. Dynamic counter formats now render as text; custom counter URLs must use the site's origin and must not redirect. Update promptly.
-
-= 4.7.2 =
-Update for accessible admin dialogs and clearer tracking results in Pro.
+= 4.7.5 =
+Update for accurate visit aggregation repair notices and, in Pro, correct unique visitor labels for newly published posts.
