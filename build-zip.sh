@@ -57,7 +57,7 @@ ABILITIES-CLI-MAPPING.md
 EOF
 
 # Copy runtime Composer dependencies and generated autoloader.
-# The vendor dirs are derived from composer.lock's non-dev packages, so adding a
+# The package paths are derived from composer.lock's non-dev packages, so adding a
 # runtime dependency to composer.json ships it automatically — no edit here.
 echo "Copying vendor dependencies..."
 if [ ! -f "vendor/autoload.php" ] || [ ! -d "vendor/composer" ]; then
@@ -65,28 +65,42 @@ if [ ! -f "vendor/autoload.php" ] || [ ! -d "vendor/composer" ]; then
     exit 1
 fi
 
-VENDOR_DIRS=$(php -r '$lock = json_decode( (string) @file_get_contents( "composer.lock" ), true ); if ( empty( $lock["packages"] ) ) { exit( 1 ); } $dirs = array(); foreach ( $lock["packages"] as $package ) { $dirs[ explode( "/", $package["name"] )[0] ] = 1; } echo implode( " ", array_keys( $dirs ) );') || {
-    echo "Error: could not derive runtime vendor dirs from composer.lock." >&2
+VENDOR_PACKAGES=$(php -r '
+    $lock = json_decode( file_get_contents( "composer.lock" ), true );
+    if ( empty( $lock["packages"] ) || ! is_array( $lock["packages"] ) ) {
+        exit( 1 );
+    }
+    foreach ( $lock["packages"] as $package ) {
+        $name = $package["name"] ?? "";
+        if ( ! preg_match( "~^[a-z0-9][a-z0-9_.-]*/[a-z0-9][a-z0-9_.-]*$~iD", $name ) ) {
+            exit( 1 );
+        }
+        echo $name, PHP_EOL;
+    }
+') || {
+    echo "Error: could not derive runtime packages from composer.lock." >&2
     exit 1
 }
 
-if [ -z "$VENDOR_DIRS" ]; then
-    echo "Error: no runtime vendor dirs derived from composer.lock." >&2
-    exit 1
-fi
-
-mkdir -p "$TEMP_DIR/vendor"
-for vendor_dir in $VENDOR_DIRS; do
-    if [ ! -d "vendor/$vendor_dir" ]; then
-        echo "Error: vendor/$vendor_dir not found. Run 'composer build:vendor' first." >&2
+while IFS= read -r package; do
+    if [ ! -d "vendor/$package" ]; then
+        echo "Error: vendor/$package not found. Run 'composer build:vendor' first." >&2
         exit 1
     fi
-    mkdir -p "$TEMP_DIR/vendor/$vendor_dir"
-    rsync -a --exclude='.git*' --exclude='.github' --exclude='composer.json' --exclude='composer.lock' \
-        --exclude='*.dist' --exclude='*.dist.php' --exclude='.php-cs-fixer.dist.php' --exclude='*.neon*' --exclude='phpunit.xml*' \
-        "vendor/$vendor_dir/" "$TEMP_DIR/vendor/$vendor_dir/"
-    echo "  + vendor/$vendor_dir"
-done
+    extra_excludes=()
+    case "$package" in
+        shuchkin/simplexlsxgen) extra_excludes=(--exclude='/books.png' --exclude='/styles.png' --exclude='/datatypes.png') ;;
+        jaybizzle/crawler-detect) extra_excludes=(--exclude='/raw/' --exclude='/export.php') ;;
+        matthiasmullie/minify) extra_excludes=(--exclude='/bin/') ;;
+    esac
+    mkdir -p "$TEMP_DIR/vendor/$package"
+    rsync -a --exclude='.*' --exclude='/composer.json' --exclude='/composer.lock' \
+        --exclude='/README*' --exclude='/CHANGELOG*' --exclude='/SECURITY.md' \
+        --exclude='/examples/' --exclude='/tests/' --exclude='/docs/' \
+        --exclude='/phpstan*.neon*' --exclude='/phpunit.xml*' "${extra_excludes[@]}" \
+        "vendor/$package/" "$TEMP_DIR/vendor/$package/"
+    echo "  + vendor/$package"
+done <<< "$VENDOR_PACKAGES"
 cp -r vendor/composer "$TEMP_DIR/vendor/"
 cp vendor/autoload.php "$TEMP_DIR/vendor/"
 
