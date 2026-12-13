@@ -34,6 +34,13 @@ class Cron {
 	private bool $aggregation_cron_interval_changed = false;
 
 	/**
+	 * Error from the automatic aggregation schedule repair on this request.
+	 *
+	 * @var \WP_Error|null
+	 */
+	private ?\WP_Error $aggregation_cron_error = null;
+
+	/**
 	 * Transient key prefix used to record core cron reschedule failures for our hooks.
 	 *
 	 * @since 4.4.0
@@ -187,6 +194,22 @@ class Cron {
 	}
 
 	/**
+	 * Create and verify the recurring aggregation event.
+	 *
+	 * @param string $interval WordPress schedule name.
+	 * @return true|\WP_Error Whether the recurring event was verified, or the scheduling error.
+	 */
+	private static function schedule_aggregation( $interval ) {
+		$result = wp_schedule_event( time(), $interval, 'tptn_aggregation_cron_hook', array(), true );
+
+		if ( self::has_aggregation_schedule( $interval ) ) {
+			return true;
+		}
+
+		return is_wp_error( $result ) ? $result : new \WP_Error( 'tptn_aggregation_not_scheduled', __( 'WordPress did not save a recurring aggregation job at the expected interval.', 'top-10' ) );
+	}
+
+	/**
 	 * Remove the aggregation cron.
 	 *
 	 * @since 4.3.0
@@ -204,33 +227,51 @@ class Cron {
 		/** This filter is documented in includes/admin/class-cron.php */
 		$interval = (string) apply_filters( 'tptn_aggregation_cron_interval', 'two_minutes' );
 
-		if ( ! wp_next_scheduled( 'tptn_aggregation_cron_hook' ) ) {
-			self::enable_aggregation_run();
-			$this->aggregation_cron_was_missing = true;
+		if ( self::has_aggregation_schedule( $interval ) ) {
 			return;
 		}
 
+		$was_missing = ! wp_next_scheduled( 'tptn_aggregation_cron_hook' );
+		if ( ! $was_missing ) {
+			$cleared = wp_clear_scheduled_hook( 'tptn_aggregation_cron_hook', array(), true );
+			if ( is_wp_error( $cleared ) ) {
+				$this->aggregation_cron_error = $cleared;
+				return;
+			}
+		}
+
+		$result = self::schedule_aggregation( $interval );
+		if ( is_wp_error( $result ) ) {
+			$this->aggregation_cron_error = $result;
+			return;
+		}
+
+		$this->aggregation_cron_was_missing      = $was_missing;
+		$this->aggregation_cron_interval_changed = ! $was_missing;
+	}
+
+	/**
+	 * Check for a recurring aggregation event with the expected schedule.
+	 *
+	 * @param string $interval WordPress schedule name.
+	 * @return bool Whether the recurring event exists.
+	 */
+	private static function has_aggregation_schedule( $interval ) {
 		// Look across all scheduled occurrences of the hook, not just the earliest one:
 		// a legitimate one-off catch-up event (schedule = false) can be scheduled alongside
 		// the recurring event and must not be mistaken for a wrong/missing recurring schedule.
-		$args_key               = md5( serialize( array() ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
-		$crons                  = _get_cron_array();
-		$has_correct_recurrence = false;
+		$args_key = md5( serialize( array() ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
+		$crons    = _get_cron_array();
 
 		foreach ( $crons as $events ) {
 			if ( isset( $events['tptn_aggregation_cron_hook'][ $args_key ]['schedule'] )
 				&& $interval === $events['tptn_aggregation_cron_hook'][ $args_key ]['schedule']
 			) {
-				$has_correct_recurrence = true;
-				break;
+				return true;
 			}
 		}
 
-		if ( ! $has_correct_recurrence ) {
-			wp_clear_scheduled_hook( 'tptn_aggregation_cron_hook' );
-			self::enable_aggregation_run();
-			$this->aggregation_cron_interval_changed = true;
-		}
+		return false;
 	}
 
 	/**
@@ -239,7 +280,21 @@ class Cron {
 	 * @since 4.3.0
 	 */
 	public function aggregation_cron_missing_notice() {
-		if ( $this->aggregation_cron_interval_changed ) {
+		if ( $this->aggregation_cron_error ) {
+			?>
+			<div class="notice notice-error">
+				<p>
+					<?php
+					printf(
+						/* translators: %s: WordPress cron error message. */
+						esc_html__( 'Top 10 could not restore the visit aggregation schedule: %s. Check Fix Cron Schedules on the Top 10 Tools page.', 'top-10' ),
+						esc_html( $this->aggregation_cron_error->get_error_message() )
+					);
+					?>
+				</p>
+			</div>
+			<?php
+		} elseif ( $this->aggregation_cron_interval_changed ) {
 			?>
 			<div class="notice notice-info is-dismissible">
 				<p>
@@ -258,6 +313,9 @@ class Cron {
 		}
 
 		foreach ( self::TRACKED_HOOKS as $hook ) {
+			if ( $this->aggregation_cron_error && 'tptn_aggregation_cron_hook' === $hook ) {
+				continue;
+			}
 			$error = self::get_reschedule_error( $hook );
 			if ( ! $error ) {
 				continue;
