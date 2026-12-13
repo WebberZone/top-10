@@ -111,7 +111,9 @@ class Columns {
 			$counts['daily'] = self::get_daily_count( $id, $blog_id );
 		}
 		if ( 'tptn_visitors' === $column_name && apply_filters( 'tptn_admin_unique_visitors_enabled', false ) ) {
-			$counts['visitors'] = Database::get_visitor_count( $id, $blog_id );
+			$counts['visitors']     = Database::get_visitor_count( $id, $blog_id );
+			$post                   = get_post( $id );
+			$counts['published_at'] = $post && 'publish' === $post->post_status ? $post->post_date : null;
 		}
 
 		echo wp_kses(
@@ -171,7 +173,7 @@ class Columns {
 				$output = Helpers::number_format_i18n( $counts['total'] ) . ' / ' . Helpers::number_format_i18n( $counts['daily'] );
 				break;
 			case 'tptn_visitors':
-				$coverage = class_exists( 'WebberZone\\Top_Ten\\Pro\\Unique_Visitors' ) ? \WebberZone\Top_Ten\Pro\Unique_Visitors::get_coverage_status( get_current_blog_id(), null, null, $counts['visitors'] ) : 'unavailable';
+				$coverage = class_exists( 'WebberZone\\Top_Ten\\Pro\\Unique_Visitors' ) ? \WebberZone\Top_Ten\Pro\Unique_Visitors::get_coverage_status( get_current_blog_id(), null, null, $counts['visitors'], $counts['published_at'] ?? null ) : 'unavailable';
 				if ( null === $counts['visitors'] || 'unavailable' === $coverage ) {
 					$output = '—';
 				} else {
