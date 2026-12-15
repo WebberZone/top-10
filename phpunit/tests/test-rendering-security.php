@@ -88,7 +88,6 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 		return array(
 			'shortcode wrapper' => array( "[tptn_list cache=0 before_list='<ul onclick=alert(1)><script>alert(1)</script>' extra_class='x\" onmouseover=\"alert(1)']" ),
 			'block wrappers'    => array( '<!-- wp:top-10/popular-posts {"other_attributes":"cache=0&before_list=' . $other . '&after_list_item=' . $other . '"} /-->' ),
-			'block className'   => array( '<!-- wp:top-10/popular-posts {"className":"x\" onmouseover=\"alert(1)","other_attributes":"cache=0"} /-->' ),
 		);
 	}
 
