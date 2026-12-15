@@ -58,6 +58,40 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 		return $xpath;
 	}
 
+	/**
+	 * @dataProvider contributor_payloads
+	 */
+	public function test_contributor_saved_content_is_inert( $content ) {
+		$user = self::factory()->user->create( array( 'role' => 'contributor' ) );
+		wp_set_current_user( $user );
+		kses_init();
+		$id = wp_insert_post(
+			wp_slash(
+				array(
+					'post_title'   => 'Contributor draft',
+					'post_status'  => 'draft',
+					'post_author'  => $user,
+					'post_content' => $content,
+				)
+			)
+		);
+		wp_set_current_user( 0 );
+		kses_init();
+		$html = do_shortcode( do_blocks( get_post( $id )->post_content ) );
+
+		$this->assertStringContainsString( 'Security fixture', $html );
+		$this->assertDoesNotMatchRegularExpression( '/<script|\son\w+\s*=|javascript:|<style|<iframe/i', $html );
+	}
+
+	public static function contributor_payloads() {
+		$other = rawurlencode( '<script>alert(1)</script><li onclick=alert(1)>' );
+		return array(
+			'shortcode wrapper' => array( "[tptn_list cache=0 before_list='<ul onclick=alert(1)><script>alert(1)</script>' extra_class='x\" onmouseover=\"alert(1)']" ),
+			'block wrappers'    => array( '<!-- wp:top-10/popular-posts {"other_attributes":"cache=0&before_list=' . $other . '&after_list_item=' . $other . '"} /-->' ),
+			'block className'   => array( '<!-- wp:top-10/popular-posts {"className":"x\" onmouseover=\"alert(1)","other_attributes":"cache=0"} /-->' ),
+		);
+	}
+
 	public function test_block_wrapper_classes_cannot_create_attributes() {
 		$html = $this->render_popular_block(
 			array(
