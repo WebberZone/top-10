@@ -2,6 +2,9 @@
 
 use WebberZone\Top_Ten\Frontend\Display;
 
+/**
+ * @group security
+ */
 class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 
 	private $post_id;

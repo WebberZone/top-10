@@ -2,6 +2,9 @@
 
 use WebberZone\Top_Ten\Frontend\Media_Handler;
 
+/**
+ * @group security
+ */
 class Test_TPTN_Media_Security extends WP_UnitTestCase {
 
 	public function test_locked_content_and_attachment_images_are_not_exposed() {
