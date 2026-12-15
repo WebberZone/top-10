@@ -150,6 +150,12 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 == Changelog ==
 
+= 4.7.6 =
+
+**Security**
+
+* Fixed a stored cross-site scripting vulnerability in the Post Count block.
+
 = 4.7.5 =
 
 Release date: 12 December 2026
@@ -223,5 +229,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.5 =
-Update for accurate visit aggregation repair notices and, in Pro, correct unique visitor labels for newly published posts.
+= 4.7.6 =
+Update to fix a stored cross-site scripting vulnerability in the Post Count block.
