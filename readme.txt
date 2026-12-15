@@ -152,6 +152,8 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 = 4.7.6 =
 
+Release date: 15 December 2026
+
 **Security**
 
 * Fixed a stored cross-site scripting vulnerability in the Post Count block.
