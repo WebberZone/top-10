@@ -198,4 +198,28 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 		$this->assert_safe_html( $html );
 		$this->assertStringNotContainsString( 'javascript:', $html );
 	}
+
+	public function test_post_count_preserves_text_and_restricts_svg_references() {
+		$block = (object) array( 'context' => array( 'postId' => $this->post_id ) );
+		$text  = '<a title=" xlink:href=">one"two" data-marker="text">end</a>';
+		foreach ( array( 'textAdvanced', 'textBefore', 'textAfter', 'svgCode' ) as $field ) {
+			$attributes = array(
+				'advancedMode' => 'textAdvanced' === $field,
+				$field         => $text,
+			);
+			$html       = \WebberZone\Top_Ten\Frontend\Blocks\Blocks::render_block_post_count( $attributes, '', $block );
+			$tags       = new WP_HTML_Tag_Processor( $html );
+			$this->assertTrue( $tags->next_tag( 'a' ), $field );
+			$this->assertNull( $tags->get_attribute( 'data-marker' ), $field );
+			$this->assertStringContainsString( wp_kses_post( $text ), $html, $field );
+		}
+
+		$svg  = '<svg><use xlink:href="#icon"/><image xlink:href="https://example.org/image.svg"/></svg>';
+		$html = \WebberZone\Top_Ten\Frontend\Blocks\Blocks::render_block_post_count( array( 'svgCode' => $svg ), '', $block );
+		$tags = new WP_HTML_Tag_Processor( $html );
+		$this->assertTrue( $tags->next_tag( 'use' ) );
+		$this->assertSame( '#icon', $tags->get_attribute( 'xlink:href' ) );
+		$this->assertTrue( $tags->next_tag( 'image' ) );
+		$this->assertNull( $tags->get_attribute( 'xlink:href' ) );
+	}
 }

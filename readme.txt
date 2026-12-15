@@ -162,6 +162,10 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 * Selected admin notices can now appear on network admin screens.
 * Hovering "(partial)" on unique visitor counts explains when coverage started and why counts may be incomplete.
 
+**Security**
+
+* Fixed a stored cross-site scripting vulnerability in the Post Count block.
+
 **Fixed**
 
 * Cron schedule labels no longer trigger translations before the `init` action.

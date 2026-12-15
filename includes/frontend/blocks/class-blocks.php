@@ -347,9 +347,7 @@ class Blocks {
 	 * @return string Filtered markup.
 	 */
 	private static function kses_svg( $html ) {
-		$html = wp_kses( $html, self::get_allowed_svg_tags() );
-
-		return (string) preg_replace( '/\sxlink:href\s*=\s*(["\'])(?!\s*#).*?\1/is', '', $html );
+		return (string) wp_kses( $html, self::get_allowed_svg_tags() );
 	}
 
 	/**
@@ -361,6 +359,12 @@ class Blocks {
 	 */
 	private static function get_allowed_svg_tags() {
 		$allowed_tags = wp_kses_allowed_html( 'post' );
+
+		$fragment_only = array(
+			'value_callback' => static function ( $value ) {
+				return is_string( $value ) && 1 === preg_match( '/^#[^\s]+$/D', $value );
+			},
+		);
 
 		$svg_tags = array(
 			'svg'           => array(
@@ -461,7 +465,7 @@ class Blocks {
 			),
 			'use'           => array(
 				'class'      => true,
-				'xlink:href' => true,
+				'xlink:href' => $fragment_only,
 			),
 			'text'          => array(
 				'class'       => true,
@@ -495,7 +499,7 @@ class Blocks {
 				'y'          => true,
 				'width'      => true,
 				'height'     => true,
-				'xlink:href' => true,
+				'xlink:href' => $fragment_only,
 			),
 			'foreignObject' => array(
 				'x'      => true,
