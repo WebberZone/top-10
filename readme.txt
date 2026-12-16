@@ -172,6 +172,22 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 * Cron schedule labels no longer trigger translations before the `init` action.
 * Cached popular post lists could display another list's title, styling, or context-specific results.
 
+= 4.7.6 =
+
+Release date: 15 December 2026
+
+**Security**
+
+* Fixed a stored cross-site scripting vulnerability in the Post Count block.
+
+= 4.7.5 =
+
+Release date: 12 December 2026
+
+**Fixed**
+
+* The admin notice could report a successful aggregation schedule repair when WordPress failed to save it.
+
 = 4.7.4 =
 
 **Security**
