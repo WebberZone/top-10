@@ -139,7 +139,8 @@ class Blocks {
 		$arguments = wp_parse_args( $attributes, $defaults );
 
 		if ( isset( $attributes['other_attributes'] ) ) {
-			$arguments = wp_parse_args( $attributes['other_attributes'], $arguments );
+			// Saving without unfiltered_html turns each & into &amp;, which would hide every parameter after the first.
+			$arguments = wp_parse_args( is_string( $attributes['other_attributes'] ) ? str_replace( '&amp;', '&', $attributes['other_attributes'] ) : $attributes['other_attributes'], $arguments );
 		}
 
 		/**

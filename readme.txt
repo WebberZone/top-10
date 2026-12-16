@@ -168,6 +168,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 **Fixed**
 
+* Block `other_attributes` no longer lose every parameter after the first when the post was saved by a user without the `unfiltered_html` capability.
 * Cron schedule labels no longer trigger translations before the `init` action.
 * Cached popular post lists could display another list's title, styling, or context-specific results.
 
