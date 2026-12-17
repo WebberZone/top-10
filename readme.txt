@@ -162,10 +162,6 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 * Selected admin notices can now appear on network admin screens.
 * Hovering "(partial)" on unique visitor counts explains when coverage started and why counts may be incomplete.
 
-**Security**
-
-* Fixed a stored cross-site scripting vulnerability in the Post Count block.
-
 **Fixed**
 
 * Block `other_attributes` no longer lose every parameter after the first when the post was saved by a user without the `unfiltered_html` capability.
