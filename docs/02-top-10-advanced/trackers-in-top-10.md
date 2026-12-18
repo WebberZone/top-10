@@ -44,6 +44,8 @@ Top 10 Pro can measure coarse read depth for accepted views. This feature is opt
 
 The browser reports the deepest observed milestone: 0%, 25%, 50%, 75%, or 100%. Top 10 stores these aggregated daily counts. It also creates a temporary event receipt to associate the depth report with an accepted view. Receipts become eligible for deletion after 24 hours and are removed by scheduled maintenance. Disabling the setting stops new collection.
 
+Open **Read depth** on the Top 10 dashboard to compare posts. The table shows eligible and observed views, coverage, and the percentage of observed views that reached each milestone. Select **View all read depth results** for the paginated report. On multisite, the network dashboard shows posts from across the network, with a site column. Existing results remain visible when measurement is turned off.
+
 ## Read tracker responses
 
 In Top 10 Pro 4.7.2, the **Fast Tracker** and **High-traffic Tracker** return distinct HTTP status codes for tracking outcomes.

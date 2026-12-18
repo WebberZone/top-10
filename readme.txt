@@ -158,7 +158,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 **Added**
 
 * Opt in under Counter/Tracker to count post views after a trusted interaction or three cumulative visible seconds, helping filter some automated and very short visits.
-* [Pro] Opt-in read depth reporting records the deepest point reached on eligible posts when the page is first hidden or left, with aggregate results.
+* [Pro] Opt-in read depth reporting shows how far visitors read each post, with aggregate results on the dashboard and post editor.
 * [Pro] Multisite WP-CLI commands accept `--site-url` to target a site by its URL.
 
 **Changed**
