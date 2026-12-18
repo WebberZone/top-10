@@ -154,7 +154,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 **Added**
 
-* New installations count post views after a trusted interaction or three cumulative visible seconds by default. Existing installations can opt in under Counter/Tracker.
+* Opt in under Counter/Tracker to count post views after a trusted interaction or three cumulative visible seconds, helping filter some automated and very short visits.
 * [Pro] Multisite WP-CLI commands accept `--site-url` to target a site by its URL.
 
 **Changed**
@@ -250,4 +250,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.8.0 =
-Existing sites stay opted out until engagement tracking is enabled under Counter/Tracker; new installations enable it by default.
+Engagement-based view tracking is off by default. Enable it under Counter/Tracker to filter some automated and very short visits.

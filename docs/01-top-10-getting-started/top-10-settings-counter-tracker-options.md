@@ -81,6 +81,14 @@ All tracker types share the same underlying recording mechanism, set by **Tracki
 - **Fast Tracker**: a standalone PHP endpoint that loads a minimal WordPress environment, reducing server overhead per tracked visit.
 - **High-traffic Tracker**: bypasses WordPress entirely using a pre-generated config file. Requires generating the config from the Settings page before use.
 
+### Count a view only after engagement
+
+Enable this option to count a view after a trusted interaction or after the page has been visible for the configured time. This can reduce counts from link scanners and other automated visits. It can also exclude legitimate visits that end before either condition is met. This option is off by default for new and existing installations.
+
+### Visible time before counting a view
+
+Set the number of visible seconds required before a view is counted when **Count a view only after engagement** is enabled. The default is 3 seconds, and the allowed range is 0 to 60 seconds. Time spent in a hidden tab does not count toward the threshold. Set this to 0 to count as soon as the page is visible. A trusted pointer, touch, keyboard, or wheel interaction counts the view immediately.
+
 ### Tracking method
 
 Funnel tracking buffers views in a staging table that is merged into the count tables by a background job every few minutes and is recommended for most sites. Switch to Legacy tracking if view counts are not updating on your site, e.g. when WP-Cron is disabled or unreliable. Legacy tracking does not populate the visits log table. The Fast and High-traffic trackers respect this setting; regenerate the High-traffic config file after changing it.
