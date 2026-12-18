@@ -73,10 +73,12 @@ class Columns {
 
 		if ( ( current_user_can( 'manage_options' ) ) || ( \tptn_get_option( 'show_count_non_admins' ) ) ) {
 			if ( \tptn_get_option( 'pv_in_admin' ) ) {
-				$cols['tptn_total'] = __( 'Total Views', 'top-10' );
+				$estimated          = class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated();
+				$label              = $estimated ? ' (' . __( 'estimated', 'top-10' ) . ')' : '';
+				$cols['tptn_total'] = __( 'Total Views', 'top-10' ) . $label;
 				/* translators: %s: Custom period label (e.g. Daily, Custom (7 days)). */
-				$cols['tptn_daily'] = sprintf( __( '%s Views', 'top-10' ), Helpers::get_daily_range_label( 1 ) );
-				$cols['tptn_both']  = __( 'Views', 'top-10' );
+				$cols['tptn_daily'] = sprintf( __( '%s Views', 'top-10' ), Helpers::get_daily_range_label( 1 ) ) . $label;
+				$cols['tptn_both']  = __( 'Views', 'top-10' ) . $label;
 				if ( apply_filters( 'tptn_admin_unique_visitors_enabled', false ) ) {
 					$cols['tptn_visitors'] = __( 'Unique Visitors', 'top-10' );
 				}

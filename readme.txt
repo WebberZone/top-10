@@ -157,6 +157,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 * Opt in under Counter/Tracker to count post views after a trusted interaction or three cumulative visible seconds, helping filter some automated and very short visits.
 * [Pro] Multisite WP-CLI commands accept `--site-url` to target a site by its URL.
+* [Pro] Optional visit sampling records one in a selected number of eligible views and estimates totals across tracker types. It is off by default and pauses while unique visitor tracking is enabled.
 
 **Changed**
 

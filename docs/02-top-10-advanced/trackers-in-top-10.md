@@ -38,6 +38,8 @@ The tracker can be set in the Top 10 > Settings > Counter/Tracker. Scroll down t
 
 After upgrading to Top 10 Pro 4.8.0, clear any full-page and CDN caches on your multisite network. Cached pages generated before the upgrade can lack the site information needed by the Fast and High-traffic trackers, so their views may not be counted until the pages are refreshed.
 
+Top 10 Pro also supports optional visit sampling across tracker types and tracking methods. It is off by default. When enabled, each eligible view has the selected chance of being recorded, and recorded views are weighted to estimate the total. Sampling is paused while unique visitor tracking is enabled. Sampled totals, including feed and referrer totals, are estimates and remain labeled after sampling is turned off. See [Counter/Tracker settings](https://webberzone.com/support/knowledgebase/top-10-settings-counter-tracker-options/#sample-recorded-views-pro-only) for the available rates and details.
+
 ## Read tracker responses
 
 In Top 10 Pro 4.7.2, the **Fast Tracker** and **High-traffic Tracker** return distinct HTTP status codes for tracking outcomes.

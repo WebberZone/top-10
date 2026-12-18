@@ -81,6 +81,16 @@ All tracker types share the same underlying recording mechanism, set by **Tracki
 - **Fast Tracker**: a standalone PHP endpoint that loads a minimal WordPress environment, reducing server overhead per tracked visit.
 - **High-traffic Tracker**: bypasses WordPress entirely using a pre-generated config file. Requires generating the config from the Settings page before use.
 
+### Sample recorded views *(Pro only)*
+
+Choose how many eligible views to record. **Off** records every eligible view and is the default. At **1 in 10**, each eligible view has a one-in-ten chance of being recorded, and each recorded view is weighted to estimate the total. Available rates are 1 in 2, 1 in 5, 1 in 10, 1 in 20, 1 in 50, and 1 in 100. Sampling applies across tracker types and tracking methods.
+
+Sampling runs after the request passes Top 10's usual tracking checks, including bot and prefetch checks. Feed views are sampled too. If referrer tracking is enabled, its view totals are sampled along with post counts. The High-traffic Tracker reads the saved rate for the current site, so changing this setting does not require regenerating its config file. Sampled totals are estimates, not exact counts. Random variation means they can differ from the actual number of views, especially for posts with few views.
+
+When sampling has been used, Top 10 labels affected view counts and reports as estimated. The label remains after you turn sampling off because existing totals still include estimates. New views are then recorded without sampling.
+
+Sampling is paused while **Count unique visitors** is enabled. Unique visitor tracking needs each eligible view, so Top 10 records every eligible view during that time. On multisite, configure sampling separately for each site.
+
 ### Count a view only after engagement
 
 Enable this option to count a view after a trusted interaction or after the page has been visible for the configured time. This can reduce counts from link scanners and other automated visits. It can also exclude legitimate visits that end before either condition is met. This option is off by default for new and existing installations.

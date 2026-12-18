@@ -258,7 +258,13 @@ class Counter {
 		 *
 		 * @param string $count_display The formatted count text.
 		 */
-		return apply_filters( 'tptn_post_count', ( $is_zero_total_count && ! $is_singular ) ? $count_disp_form_zero : $count_disp_form );
+		$count_display    = apply_filters( 'tptn_post_count', ( $is_zero_total_count && ! $is_singular ) ? $count_disp_form_zero : $count_disp_form );
+		$estimate_blog_id = empty( $blog_id ) ? get_current_blog_id() : absint( $blog_id );
+		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated( $estimate_blog_id ) ) {
+			$count_display .= ' <span class="tptn-estimated-count">' . esc_html__( '(estimated)', 'top-10' ) . '</span>';
+		}
+
+		return $count_display;
 	}
 
 	/**

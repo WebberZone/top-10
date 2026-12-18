@@ -279,6 +279,7 @@ class Settings {
 			'tracker_type'                   => 'query_based',
 			'track_engagement'               => 0,
 			'engagement_dwell_time'          => 3,
+			'visit_sampling_rate'            => 1,
 			'tracking_method'                => 'funnel',
 			'tracker_all_pages'              => 0,
 			'track_sitewide'                 => 0,
@@ -695,6 +696,23 @@ class Settings {
 				'min'     => 0,
 				'max'     => 60,
 				'step'    => 1,
+			),
+			'visit_sampling_rate'   => array(
+				'id'      => 'visit_sampling_rate',
+				'name'    => esc_html__( 'Sample recorded views', 'top-10' ),
+				'desc'    => esc_html__( 'Record one in every selected number of eligible views and estimate the total. Estimated labels remain after sampling is turned off. Sampling is paused while unique visitor tracking is enabled.', 'top-10' ),
+				'type'    => 'select',
+				'default' => 1,
+				'options' => array(
+					1   => esc_html__( 'Off (record every view)', 'top-10' ),
+					2   => esc_html__( '1 in 2 views', 'top-10' ),
+					5   => esc_html__( '1 in 5 views', 'top-10' ),
+					10  => esc_html__( '1 in 10 views', 'top-10' ),
+					20  => esc_html__( '1 in 20 views', 'top-10' ),
+					50  => esc_html__( '1 in 50 views', 'top-10' ),
+					100 => esc_html__( '1 in 100 views', 'top-10' ),
+				),
+				'pro'     => true,
 			),
 			'tracking_method'       => array(
 				'id'      => 'tracking_method',
@@ -1996,6 +2014,10 @@ class Settings {
 	 * @return array Sanitized settings array.
 	 */
 	public function change_settings_on_save( $settings ) {
+		if ( isset( $settings['visit_sampling_rate'] ) ) {
+			$rate                            = absint( $settings['visit_sampling_rate'] );
+			$settings['visit_sampling_rate'] = in_array( $rate, array( 1, 2, 5, 10, 20, 50, 100 ), true ) ? $rate : 1;
+		}
 
 		Settings_Sanitize::sanitize_tax_slugs( $settings, 'exclude_cat_slugs', 'exclude_categories' );
 		Settings_Sanitize::sanitize_tax_slugs( $settings, 'exclude_on_cat_slugs', 'exclude_on_categories' );

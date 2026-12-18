@@ -152,6 +152,9 @@ class Dashboard_Widgets {
 	 * @return string At a Glance item markup.
 	 */
 	public static function get_glance_item( $views, $label, $url ) {
+		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated() ) {
+			$label .= ' (' . __( 'estimated', 'top-10' ) . ')';
+		}
 		return sprintf(
 			'<a class="tptn-glance-views" href="%1$s">%2$s</a>',
 			esc_url( $url ),
@@ -374,6 +377,9 @@ class Dashboard_Widgets {
 						$output .= '<li><a href="' . get_blog_permalink( $result['blog_id'], $result['ID'] ) . '">' . esc_html( $post->post_title ) . '</a>';
 					}
 					$output .= ' (' . Helpers::number_format_i18n( $result[ $visits ] ) . ')';
+					if ( get_blog_option( (int) $result['blog_id'], 'tptn_sampling_estimates', false ) ) {
+						$output .= ' <span class="description">' . esc_html__( '(estimated)', 'top-10' ) . '</span>';
+					}
 					$output .= self::format_visitor_count( $result, (int) $result['blog_id'], $daily, $visitor_coverage );
 					$output .= ' <span class="tptn-blog-name">- ' . esc_html( $blog_details->blogname ) . '</span>';
 					$output .= '</li>';
@@ -389,6 +395,9 @@ class Dashboard_Widgets {
 						$output .= '<li><a href="' . get_permalink( $result['ID'] ) . '">' . get_the_title( $result['ID'] ) . '</a>';
 					}
 					$output .= ' (' . Helpers::number_format_i18n( $result[ $visits ] ) . ')';
+					if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated() ) {
+						$output .= ' <span class="description">' . esc_html__( '(estimated)', 'top-10' ) . '</span>';
+					}
 					$output .= self::format_visitor_count( $result, get_current_blog_id(), $daily, $visitor_coverage );
 					$output .= '</li>';
 				}

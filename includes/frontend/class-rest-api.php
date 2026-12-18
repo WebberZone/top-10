@@ -243,8 +243,9 @@ class REST_API extends \WP_REST_Controller {
 		$data             = $posts_controller->prepare_item_for_response( $popular_post, $request );
 
 		// Add pageviews from popular_post object to response.
-		$visits               = isset( $popular_post->visits ) ? $popular_post->visits : Counter::get_post_count_only( $popular_post->ID );
-		$data->data['visits'] = absint( $visits );
+		$visits                         = isset( $popular_post->visits ) ? $popular_post->visits : Counter::get_post_count_only( $popular_post->ID );
+		$data->data['visits']           = absint( $visits );
+		$data->data['visits_estimated'] = class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated();
 
 		return $this->prepare_response_for_collection( $data );
 	}
@@ -271,10 +272,25 @@ class REST_API extends \WP_REST_Controller {
 		$top_ten_debug    = absint( $request->get_param( 'top_ten_debug' ) );
 		$referrer_input   = $request->get_param( 'top_ten_referrer_host' );
 		$referrer_host    = is_string( $referrer_input ) ? $referrer_input : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Pro validates this value before storage.
+		$weight           = 1;
+		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
+			$switched = false;
+			if ( is_multisite() && 0 < $blog_id && get_current_blog_id() !== $blog_id ) {
+				$switched = switch_to_blog( $blog_id );
+			}
+			$weight = \WebberZone\Top_Ten\Pro\Visit_Sampling::select_weight( \WebberZone\Top_Ten\Pro\Visit_Sampling::unique_tracking_requested() );
+			if ( $switched ) {
+				restore_current_blog();
+			}
+			if ( 0 === $weight ) {
+				return new \WP_REST_Response( '', 204 );
+			}
+			\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
+		}
 
-		$str = \WebberZone\Top_Ten\Tracker::update_count( $id, $blog_id, $activate_counter, 0, $referrer_host );
+		$str = \WebberZone\Top_Ten\Tracker::update_count( $id, $blog_id, $activate_counter, 0, $referrer_host, $weight );
 		if ( '' !== $sitewide_context ) {
-			$str .= \WebberZone\Top_Ten\Tracker::update_sitewide_count( $sitewide_context, $blog_id, $activate_counter );
+			$str .= \WebberZone\Top_Ten\Tracker::update_sitewide_count( $sitewide_context, $blog_id, $activate_counter, 0, $weight );
 		}
 
 		if ( 1 === $top_ten_debug ) {
@@ -336,9 +352,14 @@ class REST_API extends \WP_REST_Controller {
 			return $error;
 		}
 
-		$counter = absint( Counter::get_post_count_only( (int) $id, $counter, $blog_id, $args ) );
+		$counter   = absint( Counter::get_post_count_only( (int) $id, $counter, $blog_id, $args ) );
+		$response  = rest_ensure_response( $counter );
+		$estimated = class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated( $blog_id );
+		if ( $estimated ) {
+			$response->header( 'X-Top-10-Estimated', 'true' );
+		}
 
-		return rest_ensure_response( $counter );
+		return $response;
 	}
 
 	/**

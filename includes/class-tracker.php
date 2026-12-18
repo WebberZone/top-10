@@ -246,10 +246,24 @@ class Tracker {
 
 			$is_feed = ! empty( $wp->query_vars['tptn_feed'] );
 			$source  = $is_feed ? 1 : 0;
+			$weight  = null;
+			if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
+				$switched = false;
+				if ( is_multisite() && 0 < $blog_id && get_current_blog_id() !== $blog_id ) {
+					$switched = switch_to_blog( $blog_id );
+				}
+				$weight = \WebberZone\Top_Ten\Pro\Visit_Sampling::select_weight( \WebberZone\Top_Ten\Pro\Visit_Sampling::unique_tracking_requested() );
+				if ( $switched ) {
+					restore_current_blog();
+				}
+				if ( 0 < $weight ) {
+					\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
+				}
+			}
 
-			$str = self::update_count( $id, $blog_id, $activate_counter, $source, $referrer_host );
-			if ( '' !== $sitewide_context ) {
-				$str .= self::update_sitewide_count( $sitewide_context, $blog_id, $activate_counter, $source );
+			$str = 0 === $weight ? 'sampled_out' : self::update_count( $id, $blog_id, $activate_counter, $source, $referrer_host, $weight );
+			if ( '' !== $sitewide_context && 0 !== $weight ) {
+				$str .= self::update_sitewide_count( $sitewide_context, $blog_id, $activate_counter, $source, $weight );
 			}
 
 			if ( $is_feed ) {
@@ -382,9 +396,24 @@ class Tracker {
 		$activate_counter = isset( $_POST['activate_counter'] ) ? absint( sanitize_text_field( wp_unslash( $_POST['activate_counter'] ) ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$referrer_host    = isset( $_POST['top_ten_referrer_host'] ) && is_string( $_POST['top_ten_referrer_host'] ) ? wp_unslash( $_POST['top_ten_referrer_host'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Pro validates this value before storage.
 
-		$str = self::update_count( $id, $blog_id, $activate_counter, 0, $referrer_host );
+		$weight = 1;
+		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
+			$weight = \WebberZone\Top_Ten\Pro\Visit_Sampling::select_weight( \WebberZone\Top_Ten\Pro\Visit_Sampling::unique_tracking_requested() );
+			if ( 0 === $weight ) {
+				if ( 1 === $top_ten_debug ) {
+					echo esc_html( 'sampled' );
+					wp_die();
+				}
+				header( 'HTTP/1.0 204 No Content' );
+				header( 'Cache-Control: max-age=15, s-maxage=0' );
+				wp_die( '', '', array( 'response' => 204 ) );
+			}
+			\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
+		}
+
+		$str = self::update_count( $id, $blog_id, $activate_counter, 0, $referrer_host, $weight );
 		if ( '' !== $sitewide_context ) {
-			$str .= self::update_sitewide_count( $sitewide_context, $blog_id, $activate_counter, 0 );
+			$str .= self::update_sitewide_count( $sitewide_context, $blog_id, $activate_counter, 0, $weight );
 		}
 
 		// If the debug parameter is set then we output $str else we send a No Content header.
@@ -442,10 +471,19 @@ class Tracker {
 	 * @param int    $activate_counter Activate counter flag.
 	 * @param int    $source Traffic source: 0 = web, 1 = feed.
 	 * @param string $referrer_host External referrer origin.
+	 * @param int    $weight Sampling weight.
 	 *
 	 * @return string Response on database update.
 	 */
-	public static function update_count( $id, $blog_id, $activate_counter, $source = 0, $referrer_host = '' ) {
+	public static function update_count( $id, $blog_id, $activate_counter, $source = 0, $referrer_host = '', $weight = null ) {
+		if ( null === $weight && class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
+			$weight = \WebberZone\Top_Ten\Pro\Visit_Sampling::select_weight( \WebberZone\Top_Ten\Pro\Visit_Sampling::unique_tracking_requested() );
+			if ( 0 === $weight ) {
+				return 'sampled_out';
+			}
+			\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
+		}
+		$weight = null === $weight ? 1 : max( 1, absint( $weight ) );
 
 		$str = '';
 
@@ -463,7 +501,7 @@ class Tracker {
 		$before_update_count = apply_filters( 'tptn_before_update_count', true, $id, $blog_id, $activate_counter, $source );
 
 		if ( $id > 0 && $activate_counter > 0 && $before_update_count ) {
-			$result = Database::record_view( $id, $blog_id, $activate_counter, $source, null, $referrer_host );
+			$result = Database::record_view( $id, $blog_id, $activate_counter, $source, null, $referrer_host, $weight );
 			$str   .= ( false === $result ) ? 'loge' : 'log' . $result;
 		}
 
@@ -488,9 +526,10 @@ class Tracker {
 	 * @param int    $blog_id Blog ID.
 	 * @param int    $activate_counter Counter flag.
 	 * @param int    $source Traffic source.
+	 * @param int    $weight Estimated views represented by this event.
 	 * @return string Response on database update.
 	 */
-	public static function update_sitewide_count( $context, $blog_id, $activate_counter, $source = 0 ) {
+	public static function update_sitewide_count( $context, $blog_id, $activate_counter, $source = 0, $weight = 1 ) {
 		/**
 		 * Filters the response returned after recording a site-wide view.
 		 *
@@ -501,7 +540,8 @@ class Tracker {
 		 * @param int    $blog_id          Blog ID.
 		 * @param int    $activate_counter Which counters are active.
 		 * @param int    $source           Traffic source.
+		 * @param int    $weight           Estimated views represented by this event.
 		 */
-		return (string) apply_filters( 'tptn_tracker_sitewide_count', '', $context, $blog_id, $activate_counter, $source );
+		return (string) apply_filters( 'tptn_tracker_sitewide_count', '', $context, $blog_id, $activate_counter, $source, $weight );
 	}
 }

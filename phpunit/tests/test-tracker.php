@@ -161,4 +161,18 @@ class TopTenTrackerTest extends WP_UnitTestCase {
 		$_SERVER['HTTP_USER_AGENT'] = $original_ua;
 		update_option( 'tptn_settings', $original_settings );
 	}
+
+	/** Ensure a selected visit weight is forwarded to site-wide tracking. */
+	public function test_sitewide_tracker_receives_selected_visit_weight() {
+		$received = null;
+		$callback = static function ( $response, $context, $blog_id, $activate_counter, $source, $weight ) use ( &$received ) {
+			$received = $weight;
+			return $response;
+		};
+		add_filter( 'tptn_tracker_sitewide_count', $callback, 10, 6 );
+
+		\WebberZone\Top_Ten\Tracker::update_sitewide_count( 'home', get_current_blog_id(), 11, 0, 5 );
+
+		remove_filter( 'tptn_tracker_sitewide_count', $callback, 10 );		$this->assertSame( 5, $received );
+	}
 }

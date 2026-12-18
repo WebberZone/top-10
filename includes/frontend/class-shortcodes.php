@@ -97,6 +97,11 @@ class Shortcodes {
 		// If daily is explicitly set to 1, then pass daily, else pass count.
 		$count = $a['daily'] ? 'daily' : $a['count'];
 
-		return (string) \WebberZone\Top_Ten\Counter::get_post_count_only( $a['post_id'], $count, 0, array( 'format_number' => $a['format_number'] ) );
+		$output = (string) \WebberZone\Top_Ten\Counter::get_post_count_only( $a['post_id'], $count, 0, array( 'format_number' => $a['format_number'] ) );
+		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated() ) {
+			$output .= ' <span class="tptn-estimated-count">' . esc_html__( '(estimated)', 'top-10' ) . '</span>';
+		}
+
+		return $output;
 	}
 }
