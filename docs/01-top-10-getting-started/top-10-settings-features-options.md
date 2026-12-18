@@ -53,9 +53,9 @@ Loads the lazy-loading module and its REST endpoint. Disable this to remove lazy
 
 Adds the Fast tracker and High-traffic tracker options to the [Tracker type setting](https://webberzone.com/support/knowledgebase/top-10-settings-counter-tracker-options/). If you disable this while one of these trackers is in use, the tracker type resets to the default.
 
-## Read depth measurement *(Pro only)*
+## Scroll depth measurement *(Pro only)*
 
-Enables the read-depth measurement controls and reporting. This feature switch is enabled by default. To collect data, also enable **Measure read depth** on the [Counter/Tracker tab](https://webberzone.com/support/knowledgebase/top-10-settings-counter-tracker-options/); measurement is off by default, including after upgrading to Pro.
+Enables the scroll-depth measurement controls and reporting. This feature switch is enabled by default. To collect data, also enable **Measure scroll depth** on the [Counter/Tracker tab](https://webberzone.com/support/knowledgebase/top-10-settings-counter-tracker-options/); measurement is off by default, including after upgrading to Pro.
 
 ## Site-wide tracking *(Pro only)*
 
