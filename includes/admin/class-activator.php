@@ -76,8 +76,7 @@ class Activator {
 	 *                                    activated on an individual blog.
 	 */
 	public static function activation_hook( $network_wide ) {
-		$current_blog_id             = get_current_blog_id();
-		$current_site_has_read_depth = (bool) get_option( 'tptn_read_depth_schema' );
+		$current_blog_id = get_current_blog_id();
 		Database::clear_table_installation_cache();
 
 		if ( is_multisite() && $network_wide ) {
@@ -96,7 +95,6 @@ class Activator {
 				foreach ( $sites as $site_id ) {
 					switch_to_blog( (int) $site_id );
 					self::single_activate();
-					self::schedule_read_depth_cleanup( (int) $site_id === $current_blog_id ? $current_site_has_read_depth : (bool) get_option( 'tptn_read_depth_schema' ) );
 					restore_current_blog();
 				}
 				$site_count = count( $sites );
@@ -105,18 +103,6 @@ class Activator {
 
 		} else {
 			self::single_activate();
-			self::schedule_read_depth_cleanup( $current_site_has_read_depth );
-		}
-	}
-
-	/**
-	 * Schedule cleanup for a site with existing read-depth data.
-	 *
-	 * @param bool $has_read_depth_schema Whether the site has read-depth tables.
-	 */
-	private static function schedule_read_depth_cleanup( bool $has_read_depth_schema ): void {
-		if ( $has_read_depth_schema && function_exists( '\\WebberZone\\Top_Ten\\tptn_freemius' ) && \WebberZone\Top_Ten\tptn_freemius()->is__premium_only() && ! wp_next_scheduled( 'tptn_read_depth_cleanup' ) ) {
-			wp_schedule_event( time(), 'daily', 'tptn_read_depth_cleanup' );
 		}
 	}
 

@@ -557,10 +557,6 @@ class Database {
 		// Pro caches its verified optional schema per site; drop it so the next request re-checks.
 		delete_option( 'tptn_unique_visitor_schema' );
 		delete_option( 'tptn_referrer_schema' );
-		delete_option( 'tptn_read_depth_schema' );
-		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Read_Depth', false ) ) {
-			\WebberZone\Top_Ten\Pro\Read_Depth::clear_schema_cache();
-		}
 	}
 
 	/**

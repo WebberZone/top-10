@@ -35,7 +35,6 @@ Top 10 is free to use and packed with features right out of the box. The Pro upg
 | Fast tracker (lightweight PHP endpoint) | ❌ | ✅ |
 | High-traffic tracker (zero WordPress load) | ❌ | ✅ |
 | RSS / Atom feed view counting | ❌ | ✅ |
-| Scroll depth measurement (opt-in) | ❌ | ✅ |
 | MySQL `MAX_EXECUTION_TIME` query guard | ❌ | ✅ |
 | Configurable data retention period | ❌ | ✅ |
 | Site-wide tracking (front page, archives, search) | ❌ | ✅ |

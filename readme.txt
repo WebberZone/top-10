@@ -50,7 +50,6 @@ Top 10 also offers thumbnails with fallbacks, flexible display options and a bui
 * **Admin Tools**: [Admin bar menu, Feed vs web report, dashboard access by role and more](https://webberzone.com/support/knowledgebase/admin-enhancements-in-top-10-pro/)
 * **Multisite**: [Network-wide popular posts lists](https://webberzone.com/support/knowledgebase/top-10-multisite-network-performance/), including Koko Analytics data, and copying settings between sites
 * **Daily Unique Visitors**: Cookieless daily visitor counts and sorting in popular post lists, reports, dashboards, blocks and WP-CLI, with coverage labels for historical or capped periods
-* **[Pro] Scroll Depth**: Opt-in aggregate reporting of the deepest point reached in eligible post content when the page is first hidden or left
 * **Display Options**: Grid Thumbs style, lists restricted to taxonomy terms, and RSS feeds filtered by category or post type
 * **WP-CLI**: [`wp top10` commands](https://webberzone.com/support/knowledgebase/top-10-cli-commands/) for counts, database, cache, settings, cron and status
 * **Abilities API**: [Count editing and cache clearing](https://webberzone.com/support/knowledgebase/top-10-abilities-api/) for integrations
@@ -59,7 +58,6 @@ Top 10 also offers thumbnails with fallbacks, flexible display options and a bui
 
 Top 10 does not use tracking cookies. The Free plugin does not store IP addresses or user agents. Top 10 Pro can optionally measure daily unique visitors by hashing the request IP address and user agent with a rotating daily salt and a post-specific value. The raw IP address and user agent are used only during the request and are not stored. Pro marker storage is capped per site and day; reports identify periods with incomplete or unavailable coverage.
 
-Top 10 Pro can also optionally measure scroll depth on eligible posts. It records the deepest point reached in 25% steps when the page is first hidden or left, with results reported in aggregate. Anonymous per-view receipts expire after 24 hours and are removed by scheduled cleanup. Coverage reflects eligible views observed while scroll depth is enabled; visitors or page layouts the tracker cannot measure, blocked scripts, and interrupted requests may reduce observed coverage. Review your site's privacy information for the features you enable. This description does not determine your site's legal obligations.
 
 You are responsible for ensuring GDPR compliance on your website.
 
@@ -158,7 +156,6 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 **Added**
 
 * Opt in under Counter/Tracker to count post views after a trusted interaction or three cumulative visible seconds, helping filter some automated and very short visits.
-* [Pro] Opt-in scroll depth reporting shows how far visitors scroll through each post, with aggregate results on the dashboard and post editor.
 * [Pro] Multisite WP-CLI commands accept `--site-url` to target a site by its URL.
 
 **Changed**
