@@ -14,6 +14,39 @@
     var pagehideListening = false;
     var prerenderListening = false;
 
+    function getReadDepthContent() {
+        var selector = 'string' === typeof tracker.read_depth_selector && tracker.read_depth_selector.trim() ? tracker.read_depth_selector : '.wp-block-post-content, .entry-content';
+        try {
+            var matches = document.querySelectorAll(selector);
+            if (1 === matches.length) {
+                return matches[0];
+            }
+            if (0 === matches.length && selector !== '.wp-block-post-content, .entry-content') {
+                matches = document.querySelectorAll('.wp-block-post-content, .entry-content');
+                return 1 === matches.length ? matches[0] : null;
+            }
+        } catch (error) {
+            try {
+                var fallback = document.querySelectorAll('.wp-block-post-content, .entry-content');
+                return 1 === fallback.length ? fallback[0] : null;
+            } catch (ignored) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    function createReadDepthEventId() {
+        if (!window.crypto || !window.crypto.getRandomValues) {
+            return '';
+        }
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        return Array.prototype.map.call(bytes, function (byte) {
+            return byte.toString(16).padStart(2, '0');
+        }).join('');
+    }
+
     function getReferrerHost() {
         if (!tracker.track_referrers || !document.referrer) {
             return '';
@@ -33,7 +66,7 @@
         }
     }
 
-    function send(id, context) {
+    function send(id, context, readDepth) {
         var params = new URLSearchParams({
             action: 'tptn_tracker',
             top_ten_id: id,
@@ -44,6 +77,13 @@
 
         if (context) {
             params.append('top_ten_sitewide_context', context);
+        }
+
+        if (readDepth) {
+            if (readDepth.eventId) {
+                params.append('event_id', readDepth.eventId);
+            }
+            params.append('read_depth_measurable', readDepth.measurable ? '1' : '0');
         }
 
         var referrerHost = getReferrerHost();
@@ -57,8 +97,25 @@
         }
 
         // Keep URLSearchParams as the beacon body so WordPress parses the payload as form data.
+        var dispatched = false;
         if ('1' === tracker.top_ten_debug || !navigator.sendBeacon || !navigator.sendBeacon(url, params)) {
             fetch(url, { method: 'POST', body: params, keepalive: true }).catch(function () {});
+            dispatched = true;
+        } else {
+            dispatched = true;
+        }
+
+        if (readDepth && readDepth.measurable && dispatched) {
+            window.setTimeout(function () {
+                document.dispatchEvent(new CustomEvent('tptn:view-accepted', {
+                    detail: {
+                        eventId: readDepth.eventId,
+                        postId: id,
+                        blogId: tracker.top_ten_blog_id,
+                        endpoint: tracker.read_depth_endpoint
+                    }
+                }));
+            }, 0);
         }
     }
 
@@ -106,8 +163,15 @@
         tracked = true;
         removePendingListeners();
 
+        var readDepth = null;
+        if (true === tracker.read_depth_enabled) {
+            var eventId = createReadDepthEventId();
+            var measurable = tracker.top_ten_id > 0 && tracker.read_depth_endpoint && getReadDepthContent();
+            readDepth = { eventId: eventId, measurable: !!(measurable && eventId) };
+        }
+
         if (tracker.top_ten_id > 0) {
-            send(tracker.top_ten_id, '');
+            send(tracker.top_ten_id, '', readDepth);
         }
         if (tracker.top_ten_sitewide_context) {
             send(0, tracker.top_ten_sitewide_context);

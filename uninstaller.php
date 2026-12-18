@@ -48,6 +48,8 @@ if ( ! empty( $tptn_settings['uninstall_clean_tables'] ) ) {
 		$wpdb->base_prefix . 'top_ten_unique_visitor_salts',
 		$wpdb->base_prefix . 'top_ten_referrer_sources',
 		$wpdb->base_prefix . 'top_ten_referrer_daily',
+		$wpdb->base_prefix . 'top_ten_read_depth_receipts',
+		$wpdb->base_prefix . 'top_ten_read_depth_daily',
 	);
 	foreach ( $optional_tables as $table_name ) {
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery
