@@ -94,6 +94,9 @@ if ( is_multisite() ) {
 function tptn_delete_data() {
 	global $wpdb;
 	wp_clear_scheduled_hook( 'tptn_read_depth_cleanup' );
+	if ( ! empty( $GLOBALS['tptn_settings']['uninstall_clean_tables'] ) ) {
+		delete_option( 'tptn_read_depth_schema' );
+	}
 
 	$settings = get_option( 'tptn_settings' );
 

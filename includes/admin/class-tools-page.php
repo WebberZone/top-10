@@ -154,9 +154,22 @@ class Tools_Page {
 		/* Truncate overall posts table */
 		if ( isset( $_POST['tptn_reset_overall'] ) && check_admin_referer( 'tptn-tools-settings' ) ) {
 			if ( ! is_multisite() || $network_wide ) {
-				Database::truncate_table( Database::get_table( false ) );
+				if ( false !== Database::truncate_table( Database::get_table( false ) ) ) {
+					do_action(
+						'tptn_delete_counts',
+						array(
+							'daily'   => false,
+							'blog_id' => null,
+						)
+					);
+				}
 			} else {
-				Counter::delete_counts( array( 'daily' => false ) );
+				Counter::delete_counts(
+					array(
+						'daily'   => false,
+						'blog_id' => get_current_blog_id(),
+					)
+				);
 			}
 			Dashboard_Widgets::clear_network_dashboard_cache();
 			add_settings_error( 'tptn-notices', '', esc_html__( 'Top 10 popular posts reset', 'top-10' ), 'updated' );
@@ -165,9 +178,22 @@ class Tools_Page {
 		/* Truncate daily posts table */
 		if ( isset( $_POST['tptn_reset_daily'] ) && check_admin_referer( 'tptn-tools-settings' ) ) {
 			if ( ! is_multisite() || $network_wide ) {
-				Database::truncate_table( Database::get_table( true ) );
+				if ( false !== Database::truncate_table( Database::get_table( true ) ) ) {
+					do_action(
+						'tptn_delete_counts',
+						array(
+							'daily'   => true,
+							'blog_id' => null,
+						)
+					);
+				}
 			} else {
-				Counter::delete_counts( array( 'daily' => true ) );
+				Counter::delete_counts(
+					array(
+						'daily'   => true,
+						'blog_id' => get_current_blog_id(),
+					)
+				);
 			}
 			Dashboard_Widgets::clear_network_dashboard_cache();
 			add_settings_error( 'tptn-notices', '', esc_html__( 'Top 10 daily popular posts reset', 'top-10' ), 'updated' );
