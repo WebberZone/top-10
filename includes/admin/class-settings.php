@@ -1485,8 +1485,8 @@ class Settings {
 			),
 			'enable_read_depth'              => array(
 				'id'      => 'enable_read_depth',
-				'name'    => esc_html__( 'Read depth measurement', 'top-10' ),
-				'desc'    => esc_html__( 'Registers optional read depth tracking and reporting. Measurement remains separately opt-in under Counter/Tracker.', 'top-10' ),
+				'name'    => esc_html__( 'Scroll depth measurement', 'top-10' ),
+				'desc'    => esc_html__( 'Enables optional scroll depth tracking and reporting. Measurement remains separately opt-in under Counter/Tracker.', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => 1,
 				'pro'     => true,

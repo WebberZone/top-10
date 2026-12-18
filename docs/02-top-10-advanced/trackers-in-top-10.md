@@ -38,13 +38,13 @@ The tracker can be set in the Top 10 > Settings > Counter/Tracker. Scroll down t
 
 After upgrading to Top 10 Pro 4.8.0, clear any full-page and CDN caches on your multisite network. Cached pages generated before the upgrade can lack the site information needed by the Fast and High-traffic trackers, so their views may not be counted until the pages are refreshed.
 
-## Read depth measurement (Pro only)
+## Scroll depth measurement (Pro only)
 
-Top 10 Pro can measure coarse read depth for accepted views. This feature is opt-in and off by default, including after upgrading to Pro. Enable **Measure read depth** under **Top 10 > Settings > Counter/Tracker** to collect daily per-post totals. The content selector defaults to `.wp-block-post-content, .entry-content`; adjust **Read depth content selector** if your theme uses a different article container.
+Top 10 Pro can measure coarse scroll depth for accepted views. This feature is opt-in and off by default, including after upgrading to Pro. Enable **Measure scroll depth** under **Top 10 > Settings > Counter/Tracker** to collect daily per-post totals. The content selector defaults to `.wp-block-post-content, .entry-content`; adjust **Scroll depth content selector** if your theme uses a different article container.
 
 The browser reports the deepest observed milestone: 0%, 25%, 50%, 75%, or 100%. Top 10 stores these aggregated daily counts. It also creates a temporary event receipt to associate the depth report with an accepted view. Receipts become eligible for deletion after 24 hours and are removed by scheduled maintenance. Disabling the setting stops new collection.
 
-Open **Read depth** on the Top 10 dashboard to compare posts. The table shows eligible and observed views, coverage, and the percentage of observed views that reached each milestone. Select **View all read depth results** for the paginated report. On multisite, the network dashboard shows posts from across the network, with a site column. Existing results remain visible when measurement is turned off.
+Open **Scroll depth** on the Top 10 dashboard to compare posts. The table shows eligible and observed views, coverage, and the percentage of observed views that reached each milestone. Select **View all scroll depth results** to search posts, filter by date, and sort the paginated report. On multisite, the network dashboard shows posts from across the network, with a site column. Existing results remain visible when measurement is turned off.
 
 ## Read tracker responses
 
@@ -141,14 +141,14 @@ If you need counts to update immediately (for example after importing data or te
 | `wp_top_ten_visits_funnel` | Hot buffer: raw incoming visits waiting to be aggregated (normally empty between cron runs) |
 | `wp_top_ten_visits_log` | Cold archive: every individual visit, retained for the configured number of days |
 
-These four tables hold the core view counts and visit records. Top 10 Pro adds two more tables when you enable **Measure read depth** under **Counter/Tracker**:
+These four tables hold the core view counts and visit records. Top 10 Pro adds two more tables when you enable **Measure scroll depth** under **Counter/Tracker**:
 
 | Pro table | Purpose |
 | --- | --- |
-| `wp_top_ten_read_depth_receipts` | Temporary receipts that connect an accepted view to its read-depth report. Receipts become eligible for deletion after 24 hours and are removed by scheduled maintenance. |
+| `wp_top_ten_read_depth_receipts` | Temporary receipts that connect an accepted view to its scroll-depth report. Receipts become eligible for deletion after 24 hours and are removed by scheduled maintenance. |
 | `wp_top_ten_read_depth_daily` | Per-post daily totals for eligible and observed views and the 0%, 25%, 50%, 75%, and 100% milestones. Scheduled maintenance removes records older than the visits log retention period, which is 30 days by default. |
 
-The read-depth tables use the WordPress database base prefix, so a multisite network shares these tables across sites. Each row includes a site ID to keep the sites' data separate. The **Read depth measurement** switch on the Features tab is enabled by default. Measurement itself remains opt-in: **Measure read depth** under Counter/Tracker is off by default, including after upgrading to Pro. The controls are available only in Top 10 Pro. The read-depth tables are created when measurement is enabled; they are not listed as Tools screen tables.
+The scroll-depth tables use the WordPress database base prefix, so a multisite network shares these tables across sites. Each row includes a site ID to keep the sites' data separate. The **Scroll depth measurement** switch on the Features tab is enabled by default. Measurement itself remains opt-in: **Measure scroll depth** under Counter/Tracker is off by default, including after upgrading to Pro. The controls are available only in Top 10 Pro. The scroll-depth tables are created when measurement is enabled; they are not listed as Tools screen tables.
 
 ## Choosing the Right Tracking Method
 
