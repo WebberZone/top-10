@@ -107,6 +107,10 @@ class Feature_Manager {
 				'setting' => 'enable_daily_table_rollup',
 				'default' => true,
 			),
+			'read_depth'              => array(
+				'setting' => 'enable_read_depth',
+				'default' => true,
+			),
 		);
 
 		/**

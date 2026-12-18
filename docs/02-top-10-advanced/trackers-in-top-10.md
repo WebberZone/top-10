@@ -36,6 +36,12 @@ The tracker can be set in the Top 10 > Settings > Counter/Tracker. Scroll down t
 - **Fast Tracker (Pro only):** A lightweight standalone PHP endpoint (`fast-tracker-js.php`) that handles tracking requests with a minimal WordPress bootstrap: no themes, widgets, or most plugins are loaded. This significantly reduces server overhead per tracked visit. If your hosting or a security plugin blocks access to the file, whitelist `/wp-content/plugins/top-10-pro/includes/pro/fast-tracker-js.php`.
 - **High-traffic Tracker (Pro only):** Bypasses WordPress entirely. Tracking requests are handled by `high-traffic-tracker-js.php`, which reads a pre-generated config file (`top-10-fast-config.php`) containing hardcoded database credentials. To keep it out of reach of the web, Top 10 never saves it inside the WordPress directory or the document root: it goes next to `wp-config.php` when that sits outside the web root, otherwise one or two levels above it. You must generate this config file from **Top 10 > Settings** before the tracker will work, and regenerate it whenever your database credentials, table prefix, **Tracking method** or **Do not track bots** setting changes.
 
+## Read depth measurement (Pro only)
+
+Top 10 Pro can measure coarse read depth for accepted views. This feature is opt-in and off by default, including after upgrading to Pro. Enable **Measure read depth** under **Top 10 > Settings > Counter/Tracker** to collect daily per-post totals. The content selector defaults to `.wp-block-post-content, .entry-content`; adjust **Read depth content selector** if your theme uses a different article container.
+
+The browser reports the deepest observed milestone: 0%, 25%, 50%, 75%, or 100%. Top 10 stores these aggregated daily counts. It also creates a temporary event receipt to associate the depth report with an accepted view. Receipts become eligible for deletion after 24 hours and are removed by scheduled maintenance. Disabling the setting stops new collection.
+
 ## Read tracker responses
 
 In Top 10 Pro 4.7.2, the **Fast Tracker** and **High-traffic Tracker** return distinct HTTP status codes for tracking outcomes.
@@ -130,6 +136,15 @@ If you need counts to update immediately (for example after importing data or te
 | `wp_top_ten_daily` | Hourly view counts per post (powers the dashboard chart and custom-period popular posts lists) |
 | `wp_top_ten_visits_funnel` | Hot buffer: raw incoming visits waiting to be aggregated (normally empty between cron runs) |
 | `wp_top_ten_visits_log` | Cold archive: every individual visit, retained for the configured number of days |
+
+These four tables hold the core view counts and visit records. Top 10 Pro adds two more tables when you enable **Measure read depth** under **Counter/Tracker**:
+
+| Pro table | Purpose |
+| --- | --- |
+| `wp_top_ten_read_depth_receipts` | Temporary receipts that connect an accepted view to its read-depth report. Receipts become eligible for deletion after 24 hours and are removed by scheduled maintenance. |
+| `wp_top_ten_read_depth_daily` | Per-post daily totals for eligible and observed views and the 0%, 25%, 50%, 75%, and 100% milestones. Scheduled maintenance removes records older than the visits log retention period, which is 30 days by default. |
+
+The read-depth tables use the WordPress database base prefix, so a multisite network shares these tables across sites. Each row includes a site ID to keep the sites' data separate. The **Read depth measurement** switch on the Features tab is enabled by default. Measurement itself remains opt-in: **Measure read depth** under Counter/Tracker is off by default, including after upgrading to Pro. The controls are available only in Top 10 Pro. The read-depth tables are created when measurement is enabled; they are not listed as Tools screen tables.
 
 ## Choosing the Right Tracking Method
 

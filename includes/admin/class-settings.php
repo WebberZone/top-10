@@ -241,6 +241,7 @@ class Settings {
 			'enable_sitewide_tracking'       => 1,
 			'features_data_header'           => '',
 			'enable_daily_table_rollup'      => 1,
+			'enable_read_depth'              => 1,
 			'features_admin_header'          => '',
 			'features_api_header'            => '',
 			'enable_pro_dashboard_widgets'   => 1,
@@ -1481,6 +1482,14 @@ class Settings {
 				'name' => '<h3>' . esc_html__( 'Tracking and feeds', 'top-10' ) . '</h3>',
 				'desc' => esc_html__( 'Control how Top 10 records views and provides popular posts feeds.', 'top-10' ),
 				'type' => 'header',
+			),
+			'enable_read_depth'              => array(
+				'id'      => 'enable_read_depth',
+				'name'    => esc_html__( 'Read depth measurement', 'top-10' ),
+				'desc'    => esc_html__( 'Registers optional read depth tracking and reporting. Measurement remains separately opt-in under Counter/Tracker.', 'top-10' ),
+				'type'    => 'checkbox',
+				'default' => 1,
+				'pro'     => true,
 			),
 			'enable_feed'                    => array(
 				'id'      => 'enable_feed',

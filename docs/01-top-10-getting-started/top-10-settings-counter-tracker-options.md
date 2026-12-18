@@ -109,6 +109,14 @@ Counts each visitor once per post per day, without cookies. Only a daily salted 
 
 Stores daily counts by external host for each post. Referrer paths, query strings and credentials are discarded. Disabled by default. Counts are kept for the visits log retention period. See [Referrer tracking in Top 10 Pro](https://webberzone.com/support/knowledgebase/referrer-tracking-in-top-10/).
 
+### Measure read depth *(Pro only)*
+
+Opt in to coarse read-depth measurement for accepted views. This setting is off by default, including after upgrading to Pro, and requires **Read depth measurement** to be enabled on the Features tab. When enabled, Top 10 creates its read-depth tables and records per-post daily totals. Temporary receipts become eligible for deletion after 24 hours. Daily totals follow the visits log retention period, which is 30 days by default. See [Trackers in Top 10](https://webberzone.com/support/knowledgebase/trackers-in-top-10/) for the table names and storage details.
+
+### Read depth content selector *(Pro only)*
+
+CSS selector for the article content area measured by read depth. Defaults to `.wp-block-post-content, .entry-content`. Change it when your theme uses a different content container. Requires **Read depth measurement** and **Measure read depth** to be enabled.
+
 ### Load tracker on all pages
 
 This will load the tracker js on all pages. Helpful if you are running minification/concatenation plugins.
