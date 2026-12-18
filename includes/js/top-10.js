@@ -79,6 +79,10 @@
             params.append('top_ten_sitewide_context', context);
         }
 
+        if (tracker.top_ten_site_token) {
+            params.append('top_ten_site_token', tracker.top_ten_site_token);
+        }
+
         if (readDepth) {
             if (readDepth.eventId) {
                 params.append('event_id', readDepth.eventId);
@@ -164,7 +168,7 @@
         removePendingListeners();
 
         var readDepth = null;
-        if (true === tracker.read_depth_enabled) {
+        if (true === tracker.read_depth_enabled || '1' === tracker.read_depth_enabled) {
             var eventId = createReadDepthEventId();
             var measurable = tracker.top_ten_id > 0 && tracker.read_depth_endpoint && getReadDepthContent();
             readDepth = { eventId: eventId, measurable: !!(measurable && eventId) };
