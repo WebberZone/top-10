@@ -248,14 +248,7 @@ class Tracker {
 			$source  = $is_feed ? 1 : 0;
 			$weight  = null;
 			if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
-				$switched = false;
-				if ( is_multisite() && 0 < $blog_id && get_current_blog_id() !== $blog_id ) {
-					$switched = switch_to_blog( $blog_id );
-				}
-				$weight = \WebberZone\Top_Ten\Pro\Visit_Sampling::select_weight( \WebberZone\Top_Ten\Pro\Visit_Sampling::unique_tracking_requested() );
-				if ( $switched ) {
-					restore_current_blog();
-				}
+				$weight = self::select_visit_weight( $blog_id );
 				if ( 0 < $weight ) {
 					\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
 				}
@@ -398,7 +391,7 @@ class Tracker {
 
 		$weight = 1;
 		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
-			$weight = \WebberZone\Top_Ten\Pro\Visit_Sampling::select_weight( \WebberZone\Top_Ten\Pro\Visit_Sampling::unique_tracking_requested() );
+			$weight = self::select_visit_weight( $blog_id );
 			if ( 0 === $weight ) {
 				if ( 1 === $top_ten_debug ) {
 					echo esc_html( 'sampled' );
@@ -462,6 +455,30 @@ class Tracker {
 	}
 
 	/**
+	 * Select sampling from the target site's settings and restore the original blog.
+	 *
+	 * @param int $blog_id Target site ID.
+	 * @return int Selected sampling weight.
+	 */
+	private static function select_visit_weight( $blog_id ) {
+		if ( ! class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
+			return 1;
+		}
+
+		$switched = false;
+		if ( is_multisite() && 0 < $blog_id && get_current_blog_id() !== $blog_id && get_site( $blog_id ) ) {
+			$switched = switch_to_blog( $blog_id );
+		}
+		try {
+			return \WebberZone\Top_Ten\Pro\Visit_Sampling::select_weight( \WebberZone\Top_Ten\Pro\Visit_Sampling::unique_tracking_requested() );
+		} finally {
+			if ( $switched ) {
+				restore_current_blog();
+			}
+		}
+	}
+
+	/**
 	 * Function to update the count in the database.
 	 *
 	 * @since 2.6.0
@@ -476,8 +493,11 @@ class Tracker {
 	 * @return string Response on database update.
 	 */
 	public static function update_count( $id, $blog_id, $activate_counter, $source = 0, $referrer_host = '', $weight = null ) {
+		if ( null !== $weight && 0 === absint( $weight ) ) {
+			return 'sampled_out';
+		}
 		if ( null === $weight && class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
-			$weight = \WebberZone\Top_Ten\Pro\Visit_Sampling::select_weight( \WebberZone\Top_Ten\Pro\Visit_Sampling::unique_tracking_requested() );
+			$weight = self::select_visit_weight( $blog_id );
 			if ( 0 === $weight ) {
 				return 'sampled_out';
 			}
