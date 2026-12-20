@@ -33,7 +33,7 @@
         }
     }
 
-    function send(id, context) {
+    function send(id, context, visitWeight) {
         var params = new URLSearchParams({
             action: 'tptn_tracker',
             top_ten_id: id,
@@ -41,6 +41,10 @@
             activate_counter: tracker.activate_counter,
             top_ten_debug: tracker.top_ten_debug
         });
+
+        if (visitWeight > 1) {
+            params.append('top_ten_visit_weight', visitWeight);
+        }
 
         if (context) {
             params.append('top_ten_sitewide_context', context);
@@ -116,11 +120,16 @@
         tracked = true;
         removePendingListeners();
 
-        if (tracker.top_ten_id > 0) {
-            send(tracker.top_ten_id, '');
+        var visitWeight = 1;
+        if ((tracker.top_ten_id > 0 || tracker.top_ten_sitewide_context) && tracker.visit_sampling_rate > 1) {
+            if (Math.random() * tracker.visit_sampling_rate >= 1) {
+                return;
+            }
+            visitWeight = tracker.visit_sampling_rate;
         }
-        if (tracker.top_ten_sitewide_context) {
-            send(0, tracker.top_ten_sitewide_context);
+
+        if (tracker.top_ten_id > 0 || tracker.top_ten_sitewide_context) {
+            send(tracker.top_ten_id, tracker.top_ten_sitewide_context, visitWeight);
         }
     }
 

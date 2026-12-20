@@ -125,6 +125,8 @@ For tracker types and how to change the interval, see [Trackers in Top 10](https
 
 Yes. Views are recorded by a JavaScript tracker, so cached pages are still counted. Top 10 Pro can also lazy-load popular posts lists so cached pages show fresh lists.
 
+Top 10 Pro can optionally sample eligible views and estimate totals. Sampling is off by default and does not apply while unique visitor tracking is enabled. Purge page and CDN caches after changing the sampling rate.
+
 = Can I import views from WordPress Popular Posts? =
 
 Yes. Go to Top 10 → Import/Export and use the WordPress Popular Posts importer. The WordPress Popular Posts tables must still be in your database.
@@ -157,7 +159,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 * Opt in under Counter/Tracker to count post views after a trusted interaction or three cumulative visible seconds, helping filter some automated and very short visits.
 * [Pro] Multisite WP-CLI commands accept `--site-url` to target a site by its URL.
-* [Pro] Optional visit sampling records one in a selected number of eligible views and estimates totals across tracker types. It is off by default and pauses while unique visitor tracking is enabled.
+* [Pro] Optional visit sampling estimates browser view totals with Query, AJAX, and REST trackers. It is off by default and pauses while unique visitor tracking is enabled.
 
 **Changed**
 

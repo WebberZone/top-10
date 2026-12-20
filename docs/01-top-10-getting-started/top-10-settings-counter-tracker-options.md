@@ -83,9 +83,11 @@ All tracker types share the same underlying recording mechanism, set by **Tracki
 
 ### Sample recorded views *(Pro only)*
 
-Choose how many eligible views to record. **Off** records every eligible view and is the default. At **1 in 10**, each eligible view has a one-in-ten chance of being recorded, and each recorded view is weighted to estimate the total. Available rates are 1 in 2, 1 in 5, 1 in 10, 1 in 20, 1 in 50, and 1 in 100. Sampling applies across tracker types and tracking methods.
+Choose how many eligible browser views to record. **Off** records every eligible view and is the default. At **1 in 10**, the browser makes one independent draw after the usual eligibility checks. A selected view sends the existing tracker request and is weighted to estimate the total. A skipped view sends no tracking request. Available rates are 1 in 2, 1 in 5, 1 in 10, 1 in 20, 1 in 50, and 1 in 100. Sampling applies to the Query, AJAX, and REST trackers when Pro entitlement is active and weighted storage is verified. Fast and High-traffic trackers record every eligible view.
 
-Sampling runs after the request passes Top 10's usual tracking checks, including bot and prefetch checks. Feed views are sampled too. If referrer tracking is enabled, its view totals are sampled along with post counts. The High-traffic Tracker reads the saved rate for the current site, so changing this setting does not require regenerating its config file. Sampled totals are estimates, not exact counts. Random variation means they can differ from the actual number of views, especially for posts with few views.
+The server accepts a sampled weight only when it matches the site's configured rate. Feed and other non-browser views remain exact. If referrer tracking is enabled, its browser view totals are sampled along with post counts. Sampled totals are estimates, not exact counts. Random variation means they can differ from the actual number of views, especially for posts with few views. If Pro entitlement is inactive or weighted storage is not verified, browser views are counted exactly.
+
+Purge page and CDN caches after enabling sampling, changing its rate, or turning it off. Cached pages can contain an older rate until you purge them.
 
 When sampling has been enabled, Top 10 labels the site’s view counts and reports as estimated. The label applies to all counts, including exact counts imported from another plugin. It remains after you turn sampling off or replace counts because existing totals may still include estimates. New views are then recorded without sampling.
 

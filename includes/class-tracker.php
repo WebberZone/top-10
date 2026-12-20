@@ -107,12 +107,24 @@ class Tracker {
 			}
 			if ( $include_code ) {
 
-				$id               = $is_singular && is_object( $post ) ? absint( $post->ID ) : 0;
-				$blog_id          = get_current_blog_id();
-				$activate_counter = in_array( 'overall', $trackers, true ) ? 1 : 0;     // It's 1 if we're updating the overall count.
-				$activate_counter = $activate_counter + ( in_array( 'daily', $trackers, true ) ? 10 : 0 );  // It's 10 if we're updating the daily count.
-				$top_ten_debug    = absint( \tptn_get_option( 'debug_mode' ) );
-				$tracker_type     = \tptn_get_option( 'tracker_type' );
+				$id                  = $is_singular && is_object( $post ) ? absint( $post->ID ) : 0;
+				$blog_id             = get_current_blog_id();
+				$activate_counter    = in_array( 'overall', $trackers, true ) ? 1 : 0;     // It's 1 if we're updating the overall count.
+				$activate_counter    = $activate_counter + ( in_array( 'daily', $trackers, true ) ? 10 : 0 );  // It's 10 if we're updating the daily count.
+				$top_ten_debug       = absint( \tptn_get_option( 'debug_mode' ) );
+				$tracker_type        = \tptn_get_option( 'tracker_type' );
+				$visit_sampling_rate = 1;
+				if (
+					class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' )
+					&& in_array( $tracker_type, array( 'query_based', 'ajaxurl', 'rest_based' ), true )
+					&& ! \WebberZone\Top_Ten\Pro\Visit_Sampling::unique_tracking_requested()
+				) {
+					$settings = \tptn_get_settings();
+					$rate     = \WebberZone\Top_Ten\Pro\Visit_Sampling::rate_from_settings( $settings );
+					if ( 1 < $rate ) {
+						$visit_sampling_rate = \WebberZone\Top_Ten\Pro\Visit_Sampling::browser_rate( $settings, \WebberZone\Top_Ten\Pro\Visit_Sampling::is_available(), Database::has_weight_schema() );
+					}
+				}
 
 				switch ( $tracker_type ) {
 					case 'query_based':
@@ -144,8 +156,9 @@ class Tracker {
 				 */
 				$home_url = apply_filters( 'tptn_add_counter_script_url', $home_url );
 
-				// Strip any query strings since we don't need them.
-				$home_url = strtok( $home_url, '?' );
+				if ( 'rest_based' !== $tracker_type ) {
+					$home_url = strtok( $home_url, '?' );
+				}
 
 				$ajax_tptn_tracker = array(
 					'ajax_url'                 => $home_url,
@@ -157,6 +170,7 @@ class Tracker {
 					'tracker_type'             => $tracker_type,
 					'track_engagement'         => (bool) \tptn_get_option( 'track_engagement', false ),
 					'engagement_dwell_time'    => min( 60, max( 0, (int) \tptn_get_option( 'engagement_dwell_time', 3 ) ) ),
+					'visit_sampling_rate'      => $visit_sampling_rate,
 					'tptn_rnd'                 => wp_rand( 1, time() ),
 				);
 
@@ -194,6 +208,7 @@ class Tracker {
 		$vars[] = 'top_ten_id';
 		$vars[] = 'top_ten_sitewide_context';
 		$vars[] = 'top_ten_blog_id';
+		$vars[] = 'top_ten_visit_weight';
 		$vars[] = 'activate_counter';
 		$vars[] = 'view_counter';
 		$vars[] = 'top_ten_debug';
@@ -248,7 +263,7 @@ class Tracker {
 			$source  = $is_feed ? 1 : 0;
 			$weight  = null;
 			if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
-				$weight = self::select_visit_weight( $blog_id );
+				$weight = self::select_visit_weight( $blog_id, isset( $wp->query_vars['top_ten_visit_weight'] ) ? absint( $wp->query_vars['top_ten_visit_weight'] ) : null );
 				if ( 0 < $weight ) {
 					\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
 				}
@@ -391,7 +406,7 @@ class Tracker {
 
 		$weight = 1;
 		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
-			$weight = self::select_visit_weight( $blog_id );
+			$weight = self::select_visit_weight( $blog_id, isset( $_POST['top_ten_visit_weight'] ) ? absint( sanitize_text_field( wp_unslash( $_POST['top_ten_visit_weight'] ) ) ) : null ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			if ( 0 === $weight ) {
 				if ( 1 === $top_ten_debug ) {
 					echo esc_html( 'sampled' );
@@ -458,9 +473,10 @@ class Tracker {
 	 * Select sampling from the target site's settings and restore the original blog.
 	 *
 	 * @param int $blog_id Target site ID.
+	 * @param int $requested_weight Browser-selected weight.
 	 * @return int Selected sampling weight.
 	 */
-	private static function select_visit_weight( $blog_id ) {
+	private static function select_visit_weight( $blog_id, $requested_weight = null ) {
 		if ( ! class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
 			return 1;
 		}
@@ -470,7 +486,8 @@ class Tracker {
 			$switched = switch_to_blog( $blog_id );
 		}
 		try {
-			return \WebberZone\Top_Ten\Pro\Visit_Sampling::select_weight( \WebberZone\Top_Ten\Pro\Visit_Sampling::unique_tracking_requested() );
+			$settings = \tptn_get_settings();
+			return \WebberZone\Top_Ten\Pro\Visit_Sampling::accepted_browser_weight( $requested_weight, $settings, \WebberZone\Top_Ten\Pro\Visit_Sampling::is_available(), Database::has_weight_schema() );
 		} finally {
 			if ( $switched ) {
 				restore_current_blog();
@@ -495,13 +512,6 @@ class Tracker {
 	public static function update_count( $id, $blog_id, $activate_counter, $source = 0, $referrer_host = '', $weight = null ) {
 		if ( null !== $weight && 0 === absint( $weight ) ) {
 			return 'sampled_out';
-		}
-		if ( null === $weight && class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
-			$weight = self::select_visit_weight( $blog_id );
-			if ( 0 === $weight ) {
-				return 'sampled_out';
-			}
-			\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
 		}
 		$weight = null === $weight ? 1 : max( 1, absint( $weight ) );
 

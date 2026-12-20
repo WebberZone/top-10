@@ -270,6 +270,7 @@ class REST_API extends \WP_REST_Controller {
 		$blog_id          = absint( $request->get_param( 'top_ten_blog_id' ) );
 		$activate_counter = absint( $request->get_param( 'activate_counter' ) );
 		$top_ten_debug    = absint( $request->get_param( 'top_ten_debug' ) );
+		$requested_weight = absint( $request->get_param( 'top_ten_visit_weight' ) );
 		$referrer_input   = $request->get_param( 'top_ten_referrer_host' );
 		$referrer_host    = is_string( $referrer_input ) ? $referrer_input : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Pro validates this value before storage.
 		$weight           = 1;
@@ -278,12 +279,10 @@ class REST_API extends \WP_REST_Controller {
 			if ( is_multisite() && 0 < $blog_id && get_current_blog_id() !== $blog_id ) {
 				$switched = switch_to_blog( $blog_id );
 			}
-			$weight = \WebberZone\Top_Ten\Pro\Visit_Sampling::select_weight( \WebberZone\Top_Ten\Pro\Visit_Sampling::unique_tracking_requested() );
+			$settings = \tptn_get_settings();
+			$weight   = \WebberZone\Top_Ten\Pro\Visit_Sampling::accepted_browser_weight( $requested_weight, $settings, \WebberZone\Top_Ten\Pro\Visit_Sampling::is_available(), \WebberZone\Top_Ten\Database::has_weight_schema() );
 			if ( $switched ) {
 				restore_current_blog();
-			}
-			if ( 0 === $weight ) {
-				return new \WP_REST_Response( '', 204 );
 			}
 			\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
 		}
@@ -454,6 +453,11 @@ class REST_API extends \WP_REST_Controller {
 			),
 			'top_ten_debug'            => array(
 				'description'       => esc_html__( 'Debug flag.', 'top-10' ),
+				'type'              => 'integer',
+				'sanitize_callback' => 'absint',
+			),
+			'top_ten_visit_weight'     => array(
+				'description'       => esc_html__( 'Configured visit sampling weight.', 'top-10' ),
 				'type'              => 'integer',
 				'sanitize_callback' => 'absint',
 			),
