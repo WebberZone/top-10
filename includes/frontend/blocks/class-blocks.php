@@ -311,10 +311,6 @@ class Blocks {
 			}
 		}
 
-		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated( $blog_id ) ) {
-			$output .= ' <span class="tptn-estimated-count">' . esc_html__( '(estimated)', 'top-10' ) . '</span>';
-		}
-
 		$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => implode( ' ', $classes ) ) );
 
 		return sprintf(

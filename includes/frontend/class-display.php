@@ -975,12 +975,7 @@ class Display {
 		 * @param   \WP_Post $result          Post object
 		 * @param   array   $args             Array of arguments.
 		 */
-		$count = apply_filters( 'tptn_list_count', $tptn_list_count, $visits, $result, $args );
-		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated() ) {
-			$count .= ' <span class="tptn-estimated-count">' . esc_html__( '(estimated)', 'top-10' ) . '</span>';
-		}
-
-		return $count;
+		return apply_filters( 'tptn_list_count', $tptn_list_count, $visits, $result, $args );
 	}
 
 

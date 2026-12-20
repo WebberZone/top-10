@@ -700,7 +700,7 @@ class Settings {
 			'visit_sampling_rate'   => array(
 				'id'      => 'visit_sampling_rate',
 				'name'    => esc_html__( 'Sample recorded views', 'top-10' ),
-				'desc'    => esc_html__( 'Record one in every selected number of eligible views and estimate the total. Available with Query, AJAX, and REST trackers when Pro entitlement and weighted storage are active. Fast and High-traffic trackers record every eligible view. Estimated labels remain after sampling is turned off. Sampling is paused while unique visitor tracking is enabled. Purge page and CDN caches after changing this setting.', 'top-10' ),
+				'desc'    => esc_html__( 'Record one in every selected number of eligible views and estimate the total. Available with Query, AJAX, and REST trackers when Pro entitlement and weighted storage are active. Fast and High-traffic trackers record every eligible view. Sampling is paused while unique visitor tracking is enabled. Purge page and CDN caches after changing this setting.', 'top-10' ),
 				'type'    => 'select',
 				'default' => 1,
 				'options' => array(

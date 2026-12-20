@@ -35,8 +35,6 @@ To stop a running import, select **Cancel Import** in the progress section. In t
 
 **Replace data** (the default) removes the existing Top 10 counts for each post being imported and then inserts the WPP counts. Posts that are not in the WPP data keep their Top 10 counts.
 
-If visit sampling has been enabled in Top 10 Pro, view counts remain labeled as estimated after import, even when the imported WPP counts are exact. The label applies to the whole site because other counts may include estimates.
-
 **Merge data** adds the WPP counts to the Top 10 counts that already exist.
 
 ### Data to Import

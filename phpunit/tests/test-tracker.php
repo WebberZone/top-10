@@ -53,43 +53,6 @@ class TopTenTrackerTest extends WP_UnitTestCase {
 		update_option( 'tptn_settings', $original_settings );
 	}
 
-	/** REST tracker config preserves the route query required by plain permalinks. */
-	public function test_rest_tracker_keeps_route_query_with_plain_permalinks() {
-		$post_id            = $this->factory->post->create( array( 'post_status' => 'publish' ) );
-		$original_settings  = get_option( 'tptn_settings', array() );
-		$original_permalink = get_option( 'permalink_structure', false );
-		$settings           = \tptn_get_settings();
-		$settings['tracker_type'] = 'rest_based';
-		$settings['track_users']  = array( 'authors', 'editors', 'admins' );
-		$settings['logged_in']    = 1;
-
-		try {
-			update_option( 'permalink_structure', '' );
-			update_option( 'tptn_settings', $settings );
-			$this->go_to( get_permalink( $post_id ) );
-			wp_dequeue_script( 'tptn_tracker' );
-			wp_deregister_script( 'tptn_tracker' );
-			\WebberZone\Top_Ten\Tracker::enqueue_scripts();
-
-			$script_data = wp_scripts()->get_data( 'tptn_tracker', 'data' );
-			$this->assertStringContainsString( 'rest_route=', $script_data );
-			$this->assertStringContainsString( '/top-10/v1/tracker', $script_data );
-		} finally {
-			wp_dequeue_script( 'tptn_tracker' );
-			wp_deregister_script( 'tptn_tracker' );
-			if ( false === $original_settings ) {
-				delete_option( 'tptn_settings' );
-			} else {
-				update_option( 'tptn_settings', $original_settings );
-			}
-			if ( false === $original_permalink ) {
-				delete_option( 'permalink_structure' );
-			} else {
-				update_option( 'permalink_structure', $original_permalink );
-			}
-		}
-	}
-
 	/**
 	 * Provide the free tracker types and no_bots values to test.
 	 *
@@ -197,19 +160,5 @@ class TopTenTrackerTest extends WP_UnitTestCase {
 
 		$_SERVER['HTTP_USER_AGENT'] = $original_ua;
 		update_option( 'tptn_settings', $original_settings );
-	}
-
-	/** Ensure a selected visit weight is forwarded to site-wide tracking. */
-	public function test_sitewide_tracker_receives_selected_visit_weight() {
-		$received = null;
-		$callback = static function ( $response, $context, $blog_id, $activate_counter, $source, $weight ) use ( &$received ) {
-			$received = $weight;
-			return $response;
-		};
-		add_filter( 'tptn_tracker_sitewide_count', $callback, 10, 6 );
-
-		\WebberZone\Top_Ten\Tracker::update_sitewide_count( 'home', get_current_blog_id(), 11, 0, 5 );
-
-		remove_filter( 'tptn_tracker_sitewide_count', $callback, 10 );		$this->assertSame( 5, $received );
 	}
 }

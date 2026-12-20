@@ -110,26 +110,6 @@ class Dashboard {
 				</form>
 
 				<h2><?php esc_html_e( 'Historical visits', 'top-10' ); ?></h2>
-				<?php
-				$estimated = class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated();
-				if ( is_network_admin() && is_multisite() ) {
-					$estimated = false;
-					foreach ( get_sites(
-						array(
-							'fields' => 'ids',
-							'number' => 0,
-						)
-					) as $site_id ) {
-						if ( get_blog_option( (int) $site_id, 'tptn_sampling_estimates', false ) ) {
-							$estimated = true;
-							break;
-						}
-					}
-				}
-				if ( $estimated ) :
-					?>
-					<p class="description"><?php esc_html_e( 'View totals are estimates because visit sampling has been used. This label remains after sampling is turned off.', 'top-10' ); ?></p>
-				<?php endif; ?>
 				<div id="dashboard-historical-visits" data-tptn-network="<?php echo esc_attr( is_network_admin() ? '1' : '0' ); ?>">
 					<ul class="nav-tab-wrapper" style="padding:0; border-bottom: 1px solid #ccc;">
 						<?php

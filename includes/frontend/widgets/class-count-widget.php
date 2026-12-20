@@ -95,9 +95,6 @@ class Count_Widget extends \WP_Widget {
 
 		$output .= '<div class="textwidget tptn-text-only">';
 		$output .= \WebberZone\Top_Ten\Counter::get_post_count_only( 1, 'overall', 0 );
-		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated() ) {
-			$output .= ' <span class="tptn-estimated-count">' . esc_html__( '(estimated)', 'top-10' ) . '</span>';
-		}
 		$output .= '</div>';
 
 		$output .= $args['after_widget'];

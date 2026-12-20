@@ -851,28 +851,12 @@ class Statistics_Table extends \WP_List_Table {
 	 * @return array
 	 */
 	public function get_columns() {
-		$estimated = class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated();
-		if ( $this->network_wide && is_multisite() ) {
-			$estimated = false;
-			foreach ( get_sites(
-				array(
-					'fields' => 'ids',
-					'number' => 0,
-				)
-			) as $site_id ) {
-				if ( get_blog_option( (int) $site_id, 'tptn_sampling_estimates', false ) ) {
-					$estimated = true;
-					break;
-				}
-			}
-		}
-		$estimate_label = $estimated ? ' (' . __( 'estimated', 'top-10' ) . ')' : '';
-		$columns        = array(
+		$columns = array(
 			'cb'          => '<input type="checkbox" />',
 			'title'       => __( 'Title', 'top-10' ),
-			'total_count' => __( 'Total visits', 'top-10' ) . $estimate_label,
+			'total_count' => __( 'Total visits', 'top-10' ),
 			/* translators: %s: Custom period label (e.g. Daily, Custom (7 days)). */
-			'daily_count' => sprintf( __( '%s visits', 'top-10' ), Helpers::get_daily_range_label( $this->get_current_filter_days() ) ) . $estimate_label,
+			'daily_count' => sprintf( __( '%s visits', 'top-10' ), Helpers::get_daily_range_label( $this->get_current_filter_days() ) ),
 			'post_type'   => __( 'Post type', 'top-10' ),
 			'author'      => __( 'Author', 'top-10' ),
 			'date'        => __( 'Date', 'top-10' ),

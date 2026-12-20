@@ -89,8 +89,6 @@ The server accepts a sampled weight only when it matches the site's configured r
 
 Purge page and CDN caches after enabling sampling, changing its rate, or turning it off. Cached pages can contain an older rate until you purge them.
 
-When sampling has been enabled, Top 10 labels the site’s view counts and reports as estimated. The label applies to all counts, including exact counts imported from another plugin. It remains after you turn sampling off or replace counts because existing totals may still include estimates. New views are then recorded without sampling.
-
 Sampling is paused while **Count unique visitors** is enabled. Unique visitor tracking needs each eligible view, so Top 10 records every eligible view during that time. On multisite, configure sampling separately for each site.
 
 ### Count a view only after engagement
