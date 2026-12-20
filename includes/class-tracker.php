@@ -264,13 +264,11 @@ class Tracker {
 			$weight  = null;
 			if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
 				$weight = self::select_visit_weight( $blog_id, isset( $wp->query_vars['top_ten_visit_weight'] ) ? absint( $wp->query_vars['top_ten_visit_weight'] ) : null );
-				if ( 0 < $weight ) {
-					\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
-				}
+				\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
 			}
 
-			$str = 0 === $weight ? 'sampled_out' : self::update_count( $id, $blog_id, $activate_counter, $source, $referrer_host, $weight );
-			if ( '' !== $sitewide_context && 0 !== $weight ) {
+			$str = self::update_count( $id, $blog_id, $activate_counter, $source, $referrer_host, $weight );
+			if ( '' !== $sitewide_context ) {
 				$str .= self::update_sitewide_count( $sitewide_context, $blog_id, $activate_counter, $source, $weight );
 			}
 
@@ -407,15 +405,6 @@ class Tracker {
 		$weight = 1;
 		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
 			$weight = self::select_visit_weight( $blog_id, isset( $_POST['top_ten_visit_weight'] ) ? absint( sanitize_text_field( wp_unslash( $_POST['top_ten_visit_weight'] ) ) ) : null ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			if ( 0 === $weight ) {
-				if ( 1 === $top_ten_debug ) {
-					echo esc_html( 'sampled' );
-					wp_die();
-				}
-				header( 'HTTP/1.0 204 No Content' );
-				header( 'Cache-Control: max-age=15, s-maxage=0' );
-				wp_die( '', '', array( 'response' => 204 ) );
-			}
 			\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
 		}
 
