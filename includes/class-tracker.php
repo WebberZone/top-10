@@ -461,6 +461,8 @@ class Tracker {
 	/**
 	 * Select sampling from the target site's settings and restore the original blog.
 	 *
+	 * @since 4.8.0
+	 *
 	 * @param int $blog_id Target site ID.
 	 * @param int $requested_weight Browser-selected weight.
 	 * @return int Selected sampling weight.
