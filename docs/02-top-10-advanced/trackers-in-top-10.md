@@ -42,7 +42,7 @@ Top 10 Pro can sample browser views with the Query, AJAX, and REST trackers when
 
 ## Read tracker responses
 
-In Top 10 Pro 4.7.2, the **Fast Tracker** and **High-traffic Tracker** return distinct HTTP status codes for tracking outcomes.
+From Top 10 4.8.0, Query Variable, Ajaxurl and REST use the same response codes as the Pro Fast and High-traffic trackers.
 
 | Status | What it means |
 | --- | --- |
@@ -51,10 +51,10 @@ In Top 10 Pro 4.7.2, the **Fast Tracker** and **High-traffic Tracker** return di
 | `204` | The tracker skipped the request, for example because it was a prefetch. |
 | `400` | Required tracking parameters were missing or invalid. |
 | `403` | The tracker refused the request because it detected a bot. |
-| `405` | The endpoint expects a POST request. |
+| `405` | The request method is not supported. Query Variable accepts GET and POST; REST and Ajaxurl accept POST. |
 | `500` | The tracker could not complete the operation. Some requested counts may already have been written. |
 
-With **Debug mode** off, the **REST API**, **Query Variable**, and **Ajaxurl** trackers can return `204` for both processed and skipped web tracking requests. For these trackers, that status alone cannot confirm a write.
+In versions before 4.8.0, the regular web trackers could return `204` for both processed and skipped visits. RSS tracking still returns a GIF for an accepted feed pixel request. If a tracker returns `500`, do not retry automatically: some counters may already have been written.
 
 In your browser's developer tools, open **Network**, load a post, and inspect the tracker request. If you use a CDN, compare its edge and origin statuses. An edge `403` with no origin response means the request was blocked before it reached the tracker. An origin `403` comes from your server. Check the origin logs if another server rule could have returned it.
 

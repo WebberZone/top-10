@@ -136,7 +136,7 @@ class TopTenTrackerTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Ensure the REST tracker endpoint returns 204 for bot requests.
+	 * Ensure the REST tracker endpoint returns 403 for bot requests.
 	 */
 	public function test_rest_tracker_endpoint_blocks_bot() {
 		$original_ua                = $_SERVER['HTTP_USER_AGENT'] ?? '';
@@ -156,7 +156,7 @@ class TopTenTrackerTest extends WP_UnitTestCase {
 		$response = $rest_api->update_post_count( $request );
 
 		$this->assertInstanceOf( \WP_REST_Response::class, $response );
-		$this->assertSame( 204, $response->get_status() );
+		$this->assertSame( 403, $response->get_status() );
 
 		$_SERVER['HTTP_USER_AGENT'] = $original_ua;
 		update_option( 'tptn_settings', $original_settings );
