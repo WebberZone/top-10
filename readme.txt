@@ -164,6 +164,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 **Changed**
 
 * Selected admin notices can now appear on network admin screens.
+* Web tracker responses now distinguish recorded, queued, skipped, and failed visits.
 * Hovering "(partial)" on unique visitor counts explains when coverage started and why counts may be incomplete.
 
 **Fixed**
