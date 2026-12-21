@@ -66,7 +66,7 @@ Understanding the full tracking flow helps you diagnose issues and explains why 
 
 ### Step 1: A visit is recorded
 
-When a visitor loads a post, the tracker JavaScript fires a request to the configured tracker endpoint. With Funnel tracking, whichever tracker type you choose, each visit inserts one row into the **visits funnel table** (`wp_top_ten_visits_funnel`). Each row stores the post ID, blog ID, timestamp, traffic source (web or RSS feed), and which counters to update (overall, daily, or both).
+When a visitor loads a post, the tracker JavaScript fires a request to the configured tracker endpoint. With Funnel tracking, each accepted tracker request inserts one row into the **visits funnel table** (`wp_top_ten_visits_funnel`). When sampling is active, this is one row for each selected browser view; the row carries the weight used to estimate the total. Skipped browser views send no request and create no row. Unsampled views, including feed views, are recorded at weight 1. Each row stores the post ID, blog ID, timestamp, traffic source (web or RSS feed), which counters to update (overall, daily, or both), and its weight.
 
 > [!NOTE]
 > ⓘ Since v4.4.3, the tracker script is served as `top-10.js` (`top-10.min.js`) instead of `top-10-tracker.js`: the old filename tripped ad-blocker rules that match "tracker". If you or a security plugin had whitelisted the old filename, update that rule to the new name.
@@ -77,9 +77,9 @@ Writing a single row to the funnel is fast and lightweight: it does not touch th
 
 A WordPress cron job ([`tptn_aggregation_cron_hook`](https://webberzone.dev/top-10/hooks/tptn_aggregation_cron_hook/)) runs every two minutes by default and processes the funnel. In a single database transaction it:
 
-1. **Copies** funnel rows to the **visits log table** (`wp_top_ten_visits_log`): a raw audit trail of every visit.
-2. **Aggregates** funnel rows into the **daily count table** (`wp_top_ten_daily`): one row per post per hour, incremented by the number of funnel rows in that hour.
-3. **Aggregates** funnel rows into the **overall count table** (`wp_top_ten`): one row per post, running total.
+1. **Copies** funnel rows to the **visits log table** (`wp_top_ten_visits_log`), including each row's weight. The log records accepted views and their weights; sampled browser views are represented by weighted rows, not individual rows for every visit.
+2. **Aggregates** funnel rows into the **daily count table** (`wp_top_ten_daily`): one row per post per hour, with the hour's weighted view total.
+3. **Aggregates** funnel rows into the **overall count table** (`wp_top_ten`): one row per post, with the weighted running total.
 4. **Deletes** the processed funnel rows.
 
 All four steps run inside one transaction. If anything fails the transaction rolls back cleanly and the next cron run retries the same rows: there is no risk of double-counting.
@@ -93,7 +93,7 @@ A separate maintenance cron ([`tptn_cron_hook`](https://webberzone.dev/top-10/ho
 - **`wp_top_ten_daily`**: retains data for 180 days by default (controlled by `TOP_TEN_STORE_DATA` / [`tptn_maintenance_days`](https://webberzone.dev/top-10/hooks/tptn_maintenance_days/) filter).
 - **`wp_top_ten_visits_log`**: retains data for 30 days by default (controlled by `TOP_TEN_LOG_STORE_DATA` / [`tptn_log_retention_days`](https://webberzone.dev/top-10/hooks/tptn_log_retention_days/) filter).
 
-The log uses a shorter window because it stores one raw row per visit and grows proportionally to traffic. Once aggregation has run, those rows are already reflected in the count tables and serve only as an audit trail. See [Maintenance options](https://webberzone.com/support/knowledgebase/top-10-maintenance-options/) for how to adjust either retention period.
+The log uses a shorter window because it stores one row per accepted tracker request, including its weight, and grows with the volume of recorded requests. Sampling reduces the number of browser-view rows, while feed and other unsampled views are still recorded individually. Once aggregation has run, the weighted rows are reflected in the count tables and serve as an audit trail. See [Maintenance options](https://webberzone.com/support/knowledgebase/top-10-maintenance-options/) for how to adjust either retention period.
 
 ### Legacy tracking
 
@@ -124,16 +124,16 @@ If you supply a schedule name that is not registered, WordPress will fall back t
 
 ### Syncing the funnel manually
 
-If you need counts to update immediately (for example after importing data or testing) you can drain the funnel without waiting for the next cron run. Go to **Top 10 > Tools** and click **Sync Funnel Now**. This runs the same aggregation the cron would run, instantly moving all buffered visits into the count tables.
+If you need counts to update immediately (for example after importing data or testing) you can drain the funnel without waiting for the next cron run. Go to **Top 10 > Tools** and click **Sync Funnel Now**. This runs the same aggregation the cron would run, instantly aggregating all buffered rows with their stored weights into the count tables.
 
 ### The four database tables at a glance
 
 | Table | Purpose |
 | --- | --- |
 | `wp_top_ten` | Running total of all-time views per post |
-| `wp_top_ten_daily` | Hourly view counts per post (powers the dashboard chart and custom-period popular posts lists) |
-| `wp_top_ten_visits_funnel` | Hot buffer: raw incoming visits waiting to be aggregated (normally empty between cron runs) |
-| `wp_top_ten_visits_log` | Cold archive: every individual visit, retained for the configured number of days |
+| `wp_top_ten_daily` | Hourly weighted view totals per post (powers the dashboard chart and custom-period popular posts lists) |
+| `wp_top_ten_visits_funnel` | Hot buffer: accepted tracker requests waiting to be aggregated (normally empty between cron runs) |
+| `wp_top_ten_visits_log` | Archive of accepted tracker requests and their weights, retained for the configured number of days |
 
 ## Choosing the Right Tracking Method
 
