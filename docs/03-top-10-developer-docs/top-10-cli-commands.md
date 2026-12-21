@@ -43,6 +43,7 @@ These flags work across most commands.
 | `--force` | Skip the interactive confirmation prompt on destructive commands. |
 | `--network` | Run the command for every site in a WordPress multisite network. |
 | `--blog-id=<id>` | Target a specific site in a multisite network. |
+| `--site-url=<url>` | Target a specific site by its URL in a multisite network. The URL must match a site on the network. |
 | `--format=<format>` | Output format: `table` (default), `json`, `csv`, `yaml`, `ids`, `count`. |
 
 ## `wp top10 cache`
