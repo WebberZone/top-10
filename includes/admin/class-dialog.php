@@ -62,7 +62,7 @@ class Dialog {
 			// Confirmed actions render disabled; each is enabled only after its native-confirm fallback for a missing dialog.js is attached.
 			wp_add_inline_script(
 				self::SCRIPT_HANDLE,
-				"document.querySelectorAll('[data-wz-enable-with-js]').forEach(function(el){el.addEventListener('click',function(event){if(window.wzDialogV1){return;}if(!window.confirm(el.getAttribute('data-wz-confirm')||'')){event.preventDefault();event.stopImmediatePropagation();}},true);el.disabled=false;});"
+				"document.querySelectorAll('[data-wz-enable-with-js]').forEach(function(el){if(el.wzConfirmFallback){return;}el.wzConfirmFallback=true;el.addEventListener('click',function(event){if(window.wzDialogV1){return;}if(!window.confirm(el.getAttribute('data-wz-confirm')||'')){event.preventDefault();event.stopImmediatePropagation();}},true);el.disabled=false;});"
 			);
 		}
 
