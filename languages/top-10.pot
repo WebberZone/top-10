@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-17T11:24:49+00:00\n"
+"POT-Creation-Date: 2026-12-22T16:32:20+00:00\n"
 "Project-Id-Version: WebberZone Top 10 4.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/top-10\n"
 "X-Domain: top-10\n"
@@ -115,8 +115,8 @@ msgid "Popular Posts"
 msgstr ""
 
 #: includes/admin/class-admin.php:344
-#: includes/admin/class-settings.php:173
-#: includes/admin/class-settings.php:1658
+#: includes/admin/class-settings.php:210
+#: includes/admin/class-settings.php:1713
 msgid "Settings"
 msgstr ""
 
@@ -258,9 +258,9 @@ msgid "Upgrade to Top 10 Pro to see your views over time chart here."
 msgstr ""
 
 #: includes/admin/class-dashboard-widgets.php:510
-#: includes/admin/class-settings.php:2123
-#: includes/admin/class-settings.php:2143
-#: includes/admin/class-settings.php:2144
+#: includes/admin/class-settings.php:2182
+#: includes/admin/class-settings.php:2202
+#: includes/admin/class-settings.php:2203
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -293,7 +293,7 @@ msgstr ""
 
 #: includes/admin/class-dashboard.php:223
 #: includes/admin/class-dashboard.php:250
-#: includes/admin/class-settings.php:1830
+#: includes/admin/class-settings.php:1885
 msgid "Top 10"
 msgstr ""
 
@@ -374,14 +374,14 @@ msgstr ""
 
 #. translators: 1: Support link.
 #: includes/admin/class-dashboard.php:812
-#: includes/admin/class-tools-page.php:695
+#: includes/admin/class-tools-page.php:736
 #, php-format
 msgid "For more information or how to get support visit the <a href=\"%1$s\">WebberZone support site</a>."
 msgstr ""
 
 #. translators: 1: Forum link.
 #: includes/admin/class-dashboard.php:814
-#: includes/admin/class-tools-page.php:697
+#: includes/admin/class-tools-page.php:738
 #, php-format
 msgid "Support queries should be posted in the <a href=\"%1$s\">WordPress.org support forums</a>."
 msgstr ""
@@ -389,16 +389,16 @@ msgstr ""
 #. translators: 1: Github Issues link, 2: Github page.
 #. translators: 1: Github issues link, 2: Github plugin page link.
 #: includes/admin/class-dashboard.php:817
-#: includes/admin/class-settings.php:1700
-#: includes/admin/class-tools-page.php:700
+#: includes/admin/class-settings.php:1755
+#: includes/admin/class-tools-page.php:741
 #, php-format
 msgid "<a href=\"%1$s\">Post an issue</a> on <a href=\"%2$s\">GitHub</a> (bug reports only)."
 msgstr ""
 
 #: includes/admin/class-dashboard.php:826
-#: includes/admin/class-settings.php:190
-#: includes/admin/class-settings.php:1724
-#: includes/admin/class-tools-page.php:709
+#: includes/admin/class-settings.php:227
+#: includes/admin/class-settings.php:1779
+#: includes/admin/class-tools-page.php:750
 msgid "General"
 msgstr ""
 
@@ -582,6 +582,7 @@ msgstr ""
 #. translators: %s: Search query.
 #: includes/admin/class-metabox.php:320
 #: includes/admin/class-settings-wizard.php:205
+#: includes/admin/class-settings.php:148
 #, php-format
 msgid "No results found for \"%s\""
 msgstr ""
@@ -690,7 +691,7 @@ msgid "View Site"
 msgstr ""
 
 #: includes/admin/class-settings.php:131
-#: includes/admin/class-settings.php:172
+#: includes/admin/class-settings.php:209
 msgid "Top 10 Settings"
 msgstr ""
 
@@ -719,1408 +720,1497 @@ msgstr ""
 msgid "Reset settings?"
 msgstr ""
 
+#: includes/admin/class-settings.php:139
+#: includes/admin/class-settings.php:180
+#: includes/admin/class-settings.php:2024
+#: includes/admin/class-statistics.php:75
+#: includes/admin/class-tools-page.php:115
+#: includes/admin/class-tools-page.php:378
+#: includes/admin/class-tools-page.php:413
+#: includes/admin/class-tools-page.php:450
+msgid "Cancel"
+msgstr ""
+
 #: includes/admin/class-settings.php:140
-msgid "Modified from default setting"
+msgid "Choose File"
 msgstr ""
 
 #: includes/admin/class-settings.php:141
-msgid "Setting modified from its default value"
+msgid "Previously saved"
 msgstr ""
 
 #: includes/admin/class-settings.php:142
-msgid "Default"
+msgid "New Item"
 msgstr ""
 
 #: includes/admin/class-settings.php:143
-#: includes/admin/class-settings.php:870
-msgid "None"
-msgstr ""
-
-#: includes/admin/class-settings.php:144
 msgid "Move item up"
 msgstr ""
 
-#: includes/admin/class-settings.php:145
+#: includes/admin/class-settings.php:144
 msgid "Move item down"
 msgstr ""
 
-#: includes/admin/class-settings.php:146
+#: includes/admin/class-settings.php:145
 msgid "Remove item"
 msgstr ""
 
-#: includes/admin/class-settings.php:189
-#: includes/admin/class-settings.php:1393
+#: includes/admin/class-settings.php:146
+msgid "Required"
+msgstr ""
+
+#: includes/admin/class-settings.php:149
+msgid "Search settings"
+msgstr ""
+
+#: includes/admin/class-settings.php:150
+msgid "No settings found. Try a different search term."
+msgstr ""
+
+#: includes/admin/class-settings.php:151
+msgid "Clear search"
+msgstr ""
+
+#: includes/admin/class-settings.php:152
+#, php-format
+msgid "%d setting found."
+msgstr ""
+
+#: includes/admin/class-settings.php:153
+#, php-format
+msgid "%d settings found."
+msgstr ""
+
+#: includes/admin/class-settings.php:154
+msgid "matching settings"
+msgstr ""
+
+#: includes/admin/class-settings.php:155
+msgid "Modified from default setting"
+msgstr ""
+
+#: includes/admin/class-settings.php:156
+msgid "Setting modified from its default value"
+msgstr ""
+
+#: includes/admin/class-settings.php:157
+msgid "Default"
+msgstr ""
+
+#: includes/admin/class-settings.php:158
+#: includes/admin/class-settings.php:925
+msgid "None"
+msgstr ""
+
+#: includes/admin/class-settings.php:181
+#: includes/admin/class-settings.php:2034
+#: includes/admin/class-statistics.php:76
+#: includes/admin/class-tools-page.php:122
+msgid "Close"
+msgstr ""
+
+#: includes/admin/class-settings.php:182
+#: includes/admin/class-settings.php:2035
+#: includes/admin/class-tools-page.php:123
+msgid "Continue"
+msgstr ""
+
+#: includes/admin/class-settings.php:183
+msgid "Something went wrong."
+msgstr ""
+
+#: includes/admin/class-settings.php:226
+#: includes/admin/class-settings.php:1448
 msgid "Features"
 msgstr ""
 
-#: includes/admin/class-settings.php:191
+#: includes/admin/class-settings.php:228
 msgid "Counter/Tracker"
 msgstr ""
 
-#: includes/admin/class-settings.php:192
-#: includes/admin/class-settings.php:1738
+#: includes/admin/class-settings.php:229
+#: includes/admin/class-settings.php:1793
 msgid "Posts list"
 msgstr ""
 
-#: includes/admin/class-settings.php:193
-#: includes/admin/class-settings.php:1745
+#: includes/admin/class-settings.php:230
+#: includes/admin/class-settings.php:1800
 msgid "Thumbnail"
 msgstr ""
 
-#: includes/admin/class-settings.php:194
-#: includes/admin/class-settings.php:1752
+#: includes/admin/class-settings.php:231
+#: includes/admin/class-settings.php:1807
 #: includes/frontend/blocks/build/popular-posts/index.js:1
 #: includes/frontend/blocks/src/popular-posts/components/style-controls.js:58
 msgid "Styles"
 msgstr ""
 
-#: includes/admin/class-settings.php:195
-#: includes/admin/class-settings.php:1759
+#: includes/admin/class-settings.php:232
+#: includes/admin/class-settings.php:1814
 msgid "Maintenance"
 msgstr ""
 
-#: includes/admin/class-settings.php:196
-#: includes/admin/class-settings.php:1766
+#: includes/admin/class-settings.php:233
+#: includes/admin/class-settings.php:1821
 msgid "Feed"
 msgstr ""
 
-#: includes/admin/class-settings.php:407
+#: includes/admin/class-settings.php:445
 msgid "Enable cache"
 msgstr ""
 
-#: includes/admin/class-settings.php:408
+#: includes/admin/class-settings.php:446
 msgid "If activated, Top 10 will use the Transients API to cache the popular posts output for the time specified below."
 msgstr ""
 
-#: includes/admin/class-settings.php:414
+#: includes/admin/class-settings.php:452
 msgid "Time to cache"
 msgstr ""
 
-#: includes/admin/class-settings.php:415
+#: includes/admin/class-settings.php:453
 msgid "Enter the number of seconds to cache the output."
 msgstr ""
 
-#: includes/admin/class-settings.php:421
+#: includes/admin/class-settings.php:459
 msgid "Lazy load popular posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:422
+#: includes/admin/class-settings.php:460
 msgid "Load popular posts using JavaScript when the list is about to enter the viewport. This speeds up initial page loads and lets full-page caches serve fresh lists. Search engines may not index links loaded this way. Applies to content, shortcodes, widgets and the Popular Posts block. Use lazy_load=\"0\" in the shortcode or block attributes to disable it per instance. Not applied on feeds or AMP pages."
 msgstr ""
 
-#: includes/admin/class-settings.php:429
+#: includes/admin/class-settings.php:467
 msgid "Delete options on uninstall"
 msgstr ""
 
-#: includes/admin/class-settings.php:430
+#: includes/admin/class-settings.php:468
 msgid "If this is checked, all settings related to Top 10 are removed from the database if you choose to uninstall/delete the plugin."
 msgstr ""
 
-#: includes/admin/class-settings.php:436
+#: includes/admin/class-settings.php:474
 msgid "Delete counter data on uninstall"
 msgstr ""
 
-#: includes/admin/class-settings.php:437
+#: includes/admin/class-settings.php:475
 msgid "If this is checked, the tables containing the counter statistics are removed from the database if you choose to uninstall/delete the plugin. Keep this unchecked if you choose to reinstall the plugin and do not want to lose your counter data."
 msgstr ""
 
-#: includes/admin/class-settings.php:443
+#: includes/admin/class-settings.php:481
 msgid "Link to Top 10 plugin page"
 msgstr ""
 
-#: includes/admin/class-settings.php:444
+#: includes/admin/class-settings.php:482
 msgid "A no-follow link to the plugin homepage will be added as the last item of the popular posts."
 msgstr ""
 
-#: includes/admin/class-settings.php:450
+#: includes/admin/class-settings.php:488
 msgid "Admin settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:456
+#: includes/admin/class-settings.php:494
 msgid "Show metabox"
 msgstr ""
 
-#: includes/admin/class-settings.php:457
+#: includes/admin/class-settings.php:495
 msgid "This will add the Top 10 metabox on Edit Posts or Add New Posts screens. Also applies to Pages and Custom Post Types."
 msgstr ""
 
-#: includes/admin/class-settings.php:463
+#: includes/admin/class-settings.php:501
 msgid "Limit meta box to Admins"
 msgstr ""
 
-#: includes/admin/class-settings.php:464
+#: includes/admin/class-settings.php:502
 msgid "If selected, the meta box will be hidden from anyone who is not an Admin. By default, Contributors and above will be able to see the meta box. Applies only if the above option is selected."
 msgstr ""
 
-#: includes/admin/class-settings.php:470
+#: includes/admin/class-settings.php:508
 msgid "Display admin columns"
 msgstr ""
 
 #. translators: %s: Custom period label (e.g. Daily, Custom (7 days)).
-#: includes/admin/class-settings.php:472
+#: includes/admin/class-settings.php:510
 #, php-format
 msgid "Adds three columns called Total Views, %s Views and Views. You can selectively disable these by pulling down the Screen Options from the top right of the respective screens."
 msgstr ""
 
-#: includes/admin/class-settings.php:478
+#: includes/admin/class-settings.php:516
 msgid "Display columns on post types"
 msgstr ""
 
-#: includes/admin/class-settings.php:479
+#: includes/admin/class-settings.php:517
 msgid "Select which post types to display the admin columns. Unselect the above option if you would like to disable the columns."
 msgstr ""
 
-#: includes/admin/class-settings.php:486
+#: includes/admin/class-settings.php:524
 msgid "Show views to non-admins"
 msgstr ""
 
-#: includes/admin/class-settings.php:487
+#: includes/admin/class-settings.php:525
 msgid "If you disable this then non-admins won't see the above columns or view the independent pages with the top posts."
 msgstr ""
 
-#: includes/admin/class-settings.php:493
+#: includes/admin/class-settings.php:531
 msgid "Also show dashboard to"
 msgstr ""
 
-#: includes/admin/class-settings.php:494
+#: includes/admin/class-settings.php:532
 msgid "Choose the user roles that should have access to the Top 10 dashboard, which showcases popular posts over time. These roles are linked to specific capabilities, and selecting a lower role will automatically grant access to higher roles."
 msgstr ""
 
-#: includes/admin/class-settings.php:502
+#: includes/admin/class-settings.php:540
 msgid "Show Admin Bar menu"
 msgstr ""
 
-#: includes/admin/class-settings.php:503
+#: includes/admin/class-settings.php:541
 msgid "Display the Top 10 menu in the WordPress admin bar with quick access to popular posts stats and tools."
 msgstr ""
 
-#: includes/admin/class-settings.php:510
+#: includes/admin/class-settings.php:548
 msgid "Query Optimization"
 msgstr ""
 
-#: includes/admin/class-settings.php:511
+#: includes/admin/class-settings.php:549
 msgid "Settings for optimizing database queries"
 msgstr ""
 
-#: includes/admin/class-settings.php:516
+#: includes/admin/class-settings.php:554
 msgid "Max Execution Time"
 msgstr ""
 
-#: includes/admin/class-settings.php:517
+#: includes/admin/class-settings.php:555
 msgid "Maximum execution time for MySQL queries in milliseconds. Set to 0 to disable. Default is 3000 (3 seconds)."
 msgstr ""
 
-#: includes/admin/class-settings.php:548
+#: includes/admin/class-settings.php:586
 msgid "Counter settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:554
+#: includes/admin/class-settings.php:592
 msgid "Display number of views on"
 msgstr ""
 
 #. translators: 1: Code.
-#: includes/admin/class-settings.php:556
+#: includes/admin/class-settings.php:594
 #, php-format
 msgid "If you choose to disable this, please add the following code to your template file where you want it displayed: %1$s"
 msgstr ""
 
-#: includes/admin/class-settings.php:560
+#: includes/admin/class-settings.php:598
 msgid "Posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:561
+#: includes/admin/class-settings.php:599
 msgid "Pages"
 msgstr ""
 
-#: includes/admin/class-settings.php:562
+#: includes/admin/class-settings.php:600
 msgid "Home page"
 msgstr ""
 
-#: includes/admin/class-settings.php:563
+#: includes/admin/class-settings.php:601
 msgid "Feeds"
 msgstr ""
 
-#: includes/admin/class-settings.php:564
+#: includes/admin/class-settings.php:602
 msgid "Category archives"
 msgstr ""
 
-#: includes/admin/class-settings.php:565
+#: includes/admin/class-settings.php:603
 msgid "Tag archives"
 msgstr ""
 
-#: includes/admin/class-settings.php:566
+#: includes/admin/class-settings.php:604
 msgid "Other archives"
 msgstr ""
 
-#: includes/admin/class-settings.php:571
+#: includes/admin/class-settings.php:609
 msgid "Format to display the post views"
 msgstr ""
 
 #. translators: 1: Opening a tag, 2: Closing a tag, 3: Opening code tage, 4. Closing code tag.
-#: includes/admin/class-settings.php:573
+#: includes/admin/class-settings.php:611
 #, php-format
 msgid "Use %1$s to display the total count, %2$s for daily count and %3$s for overall counts across all posts. Default display is %4$s"
 msgstr ""
 
-#: includes/admin/class-settings.php:579
+#: includes/admin/class-settings.php:617
 msgid "No visits text"
 msgstr ""
 
-#: includes/admin/class-settings.php:580
+#: includes/admin/class-settings.php:618
 msgid "This text is displayed when there are no hits for the post and it isn't a single page. For example, if you display post views on the Homepage or Archives, this text will be used. To override this, simply enter the same text as the above option."
 msgstr ""
 
-#: includes/admin/class-settings.php:586
+#: includes/admin/class-settings.php:624
 msgid "Number format post count"
 msgstr ""
 
-#: includes/admin/class-settings.php:587
+#: includes/admin/class-settings.php:625
 msgid "Activating this option will convert the post counts into a number format based on the locale"
 msgstr ""
 
-#: includes/admin/class-settings.php:593
+#: includes/admin/class-settings.php:631
 msgid "Number format style"
 msgstr ""
 
-#: includes/admin/class-settings.php:594
+#: includes/admin/class-settings.php:632
 msgid "Select Abbreviated to display large view counts in a compact form, e.g. 1.2k or 3.4M, wherever counts are displayed. Full displays the complete number."
 msgstr ""
 
-#: includes/admin/class-settings.php:598
+#: includes/admin/class-settings.php:636
 msgid "Full"
 msgstr ""
 
-#: includes/admin/class-settings.php:599
+#: includes/admin/class-settings.php:637
 msgid "Abbreviated (1.2k, 3.4M)"
 msgstr ""
 
-#: includes/admin/class-settings.php:604
+#: includes/admin/class-settings.php:642
 msgid "Start daily counts at midnight"
 msgstr ""
 
-#: includes/admin/class-settings.php:605
+#: includes/admin/class-settings.php:643
 msgid "The daily counter displays visits starting at midnight. This option is enabled by default, similar to most standard counters. If you disable this option, you can use the hourly setting in the next option."
 msgstr ""
 
-#: includes/admin/class-settings.php:611
+#: includes/admin/class-settings.php:649
 msgid "Default custom period range"
 msgstr ""
 
-#: includes/admin/class-settings.php:612
+#: includes/admin/class-settings.php:650
 msgid "The following two options let you set the default range for the custom period. This can be overridden in the widget settings."
 msgstr ""
 
-#: includes/admin/class-settings.php:617
+#: includes/admin/class-settings.php:655
 #: includes/frontend/blocks/build/popular-posts/index.js:1
 #: includes/frontend/blocks/src/popular-posts/components/range-controls.js:8
 msgid "Day(s)"
 msgstr ""
 
-#: includes/admin/class-settings.php:626
+#: includes/admin/class-settings.php:664
 msgid "Hour(s)"
 msgstr ""
 
-#: includes/admin/class-settings.php:636
+#: includes/admin/class-settings.php:674
 msgid "Always display latest post count"
 msgstr ""
 
-#: includes/admin/class-settings.php:637
+#: includes/admin/class-settings.php:675
 msgid "This option uses JavaScript and will increase your page load time. Turn this off if you are not using caching plugins or are OK with displaying older cached counts."
 msgstr ""
 
-#: includes/admin/class-settings.php:643
+#: includes/admin/class-settings.php:681
 msgid "Exclude display on these post IDs"
 msgstr ""
 
-#: includes/admin/class-settings.php:644
+#: includes/admin/class-settings.php:682
 msgid "Comma-separated list of post or page IDs to exclude displaying the top posts on. e.g. 188,320,500"
 msgstr ""
 
-#: includes/admin/class-settings.php:650
+#: includes/admin/class-settings.php:688
 msgid "Data source"
 msgstr ""
 
-#: includes/admin/class-settings.php:658
+#: includes/admin/class-settings.php:696
 msgid "Tracker settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:664
+#: includes/admin/class-settings.php:702
 msgid "Enable trackers"
 msgstr ""
 
 #. translators: 1: Code.
-#: includes/admin/class-settings.php:666
+#: includes/admin/class-settings.php:704
 msgid "Top 10 tracks hits in two tables in the database. The overall table only tracks the total hits per post. The daily table tracks hits per post on an hourly basis."
 msgstr ""
 
-#: includes/admin/class-settings.php:670
+#: includes/admin/class-settings.php:708
 #: includes/frontend/feed-rss2-popular-posts.php:59
 #: includes/frontend/widgets/class-posts-widget.php:95
 msgid "Overall"
 msgstr ""
 
-#: includes/admin/class-settings.php:671
+#: includes/admin/class-settings.php:709
 msgid "Daily range"
 msgstr ""
 
-#: includes/admin/class-settings.php:676
+#: includes/admin/class-settings.php:714
 msgid "Tracker type"
 msgstr ""
 
-#: includes/admin/class-settings.php:684
+#: includes/admin/class-settings.php:722
 msgid "Count a view only after engagement"
 msgstr ""
 
-#: includes/admin/class-settings.php:685
+#: includes/admin/class-settings.php:723
 msgid "Wait for a trusted interaction or visible time before counting a view. Very short visits and link scanners may not be counted."
 msgstr ""
 
-#: includes/admin/class-settings.php:691
+#: includes/admin/class-settings.php:729
 msgid "Visible time before counting a view"
 msgstr ""
 
-#: includes/admin/class-settings.php:692
+#: includes/admin/class-settings.php:730
 msgid "Seconds the page must stay visible before counting a view. Set to 0 to count as soon as the page is visible. Trusted pointer, touch, keyboard, and wheel interactions count immediately."
 msgstr ""
 
-#: includes/admin/class-settings.php:701
-msgid "Tracking method"
-msgstr ""
-
-#: includes/admin/class-settings.php:702
-msgid "Funnel tracking buffers views in a staging table that is merged into the count tables by a background job every few minutes and is recommended for most sites. Switch to Legacy tracking if view counts are not updating on your site, e.g. when WP-Cron is disabled or unreliable. Legacy tracking does not populate the visits log table."
-msgstr ""
-
-#: includes/admin/class-settings.php:709
-msgid "Load tracker on all pages"
-msgstr ""
-
-#: includes/admin/class-settings.php:710
-msgid "This will load the tracker js on all pages. Helpful if you are running minification/concatenation plugins."
-msgstr ""
-
-#: includes/admin/class-settings.php:716
-msgid "Track site-wide views"
-msgstr ""
-
-#: includes/admin/class-settings.php:717
-msgid "Track views for the front page, posts page, archives, and search results in addition to individual posts and pages. Site-wide contexts use fixed reserved IDs in the shared Top 10 tables: front page = PHP_INT_MAX; home page = PHP_INT_MAX - 1; search = PHP_INT_MAX - 2; category = PHP_INT_MAX - 4; tag = PHP_INT_MAX - 5; taxonomy = PHP_INT_MAX - 6; author = PHP_INT_MAX - 7; post type archive = PHP_INT_MAX - 8; date archive = PHP_INT_MAX - 9; archive = PHP_INT_MAX - 10; other = PHP_INT_MAX - 11. These IDs are the same on every site and counts remain separate by site (blog ID)."
-msgstr ""
-
-#: includes/admin/class-settings.php:724
-msgid "Track feed views"
-msgstr ""
-
-#: includes/admin/class-settings.php:725
-msgid "Count post views from RSS/Atom feed readers via a tracking pixel. Views are added to the post's regular view count and also reported separately in the Feed vs web tab of the Top 10 dashboard. Note: some feed readers block remote images by default; views are only counted when the reader loads images."
-msgstr ""
-
-#: includes/admin/class-settings.php:732
-msgid "Track user groups"
-msgstr ""
-
-#: includes/admin/class-settings.php:733
-msgid "Uncheck above to disable tracking if the current user falls into any one of these groups."
-msgstr ""
-
-#: includes/admin/class-settings.php:737
-msgid "Authors"
-msgstr ""
-
-#: includes/admin/class-settings.php:738
-msgid "Editors"
-msgstr ""
-
 #: includes/admin/class-settings.php:739
-msgid "Admins"
+msgid "Sample recorded views"
+msgstr ""
+
+#: includes/admin/class-settings.php:740
+msgid "Record one in every selected number of eligible views and estimate the total. Available with Query, AJAX, and REST trackers when Pro entitlement and weighted storage are active. Fast and High-traffic trackers record every eligible view. Sampling is paused while unique visitor tracking is enabled. Purge page and CDN caches after changing this setting."
 msgstr ""
 
 #: includes/admin/class-settings.php:744
-msgid "Track logged-in users"
+msgid "Off (record every view)"
 msgstr ""
 
 #: includes/admin/class-settings.php:745
-msgid "Uncheck to stop tracking logged in users. Only logged out visitors will be tracked if this is disabled. Unchecking this will override the above setting."
+msgid "1 in 2 views"
 msgstr ""
 
-#: includes/admin/class-settings.php:751
-msgid "Do not track bots"
+#: includes/admin/class-settings.php:746
+msgid "1 in 5 views"
 msgstr ""
 
-#: includes/admin/class-settings.php:752
-msgid "Enable this if you want Top 10 to attempt to stop tracking bots. The plugin includes a comprehensive set of known bot user agents but in some cases this might not be enough to stop tracking bots."
+#: includes/admin/class-settings.php:747
+msgid "1 in 10 views"
 msgstr ""
 
-#: includes/admin/class-settings.php:758
-msgid "Debug mode"
+#: includes/admin/class-settings.php:748
+msgid "1 in 20 views"
 msgstr ""
 
-#: includes/admin/class-settings.php:759
-msgid "Setting this to true will force the tracker to display an output in the browser. This is useful if you are having issues and are seeking support."
+#: includes/admin/class-settings.php:749
+msgid "1 in 50 views"
+msgstr ""
+
+#: includes/admin/class-settings.php:750
+msgid "1 in 100 views"
+msgstr ""
+
+#: includes/admin/class-settings.php:756
+msgid "Tracking method"
+msgstr ""
+
+#: includes/admin/class-settings.php:757
+msgid "Funnel tracking buffers views in a staging table that is merged into the count tables by a background job every few minutes and is recommended for most sites. Switch to Legacy tracking if view counts are not updating on your site, e.g. when WP-Cron is disabled or unreliable. Legacy tracking does not populate the visits log table."
+msgstr ""
+
+#: includes/admin/class-settings.php:764
+msgid "Load tracker on all pages"
+msgstr ""
+
+#: includes/admin/class-settings.php:765
+msgid "This will load the tracker js on all pages. Helpful if you are running minification/concatenation plugins."
+msgstr ""
+
+#: includes/admin/class-settings.php:771
+msgid "Track site-wide views"
+msgstr ""
+
+#: includes/admin/class-settings.php:772
+msgid "Track views for the front page, posts page, archives, and search results in addition to individual posts and pages. Site-wide contexts use fixed reserved IDs in the shared Top 10 tables: front page = PHP_INT_MAX; home page = PHP_INT_MAX - 1; search = PHP_INT_MAX - 2; category = PHP_INT_MAX - 4; tag = PHP_INT_MAX - 5; taxonomy = PHP_INT_MAX - 6; author = PHP_INT_MAX - 7; post type archive = PHP_INT_MAX - 8; date archive = PHP_INT_MAX - 9; archive = PHP_INT_MAX - 10; other = PHP_INT_MAX - 11. These IDs are the same on every site and counts remain separate by site (blog ID)."
+msgstr ""
+
+#: includes/admin/class-settings.php:779
+msgid "Track feed views"
+msgstr ""
+
+#: includes/admin/class-settings.php:780
+msgid "Count post views from RSS/Atom feed readers via a tracking pixel. Views are added to the post's regular view count and also reported separately in the Feed vs web tab of the Top 10 dashboard. Note: some feed readers block remote images by default; views are only counted when the reader loads images."
 msgstr ""
 
 #: includes/admin/class-settings.php:787
-msgid "Use global settings in block"
+msgid "Track user groups"
 msgstr ""
 
 #: includes/admin/class-settings.php:788
+msgid "Uncheck above to disable tracking if the current user falls into any one of these groups."
+msgstr ""
+
+#: includes/admin/class-settings.php:792
+msgid "Authors"
+msgstr ""
+
+#: includes/admin/class-settings.php:793
+msgid "Editors"
+msgstr ""
+
+#: includes/admin/class-settings.php:794
+msgid "Admins"
+msgstr ""
+
+#: includes/admin/class-settings.php:799
+msgid "Track logged-in users"
+msgstr ""
+
+#: includes/admin/class-settings.php:800
+msgid "Uncheck to stop tracking logged in users. Only logged out visitors will be tracked if this is disabled. Unchecking this will override the above setting."
+msgstr ""
+
+#: includes/admin/class-settings.php:806
+msgid "Do not track bots"
+msgstr ""
+
+#: includes/admin/class-settings.php:807
+msgid "Enable this if you want Top 10 to attempt to stop tracking bots. The plugin includes a comprehensive set of known bot user agents but in some cases this might not be enough to stop tracking bots."
+msgstr ""
+
+#: includes/admin/class-settings.php:813
+msgid "Debug mode"
+msgstr ""
+
+#: includes/admin/class-settings.php:814
+msgid "Setting this to true will force the tracker to display an output in the browser. This is useful if you are having issues and are seeking support."
+msgstr ""
+
+#: includes/admin/class-settings.php:842
+msgid "Use global settings in block"
+msgstr ""
+
+#: includes/admin/class-settings.php:843
 msgid "If activated, the settings from this page are automatically inserted in the Popular Posts block. This also applies to existing blocks which do not have any attributes set if the post is edited."
 msgstr ""
 
-#: includes/admin/class-settings.php:795
-#: includes/admin/class-settings.php:1341
+#: includes/admin/class-settings.php:850
+#: includes/admin/class-settings.php:1396
 msgid "Number of posts to display"
 msgstr ""
 
-#: includes/admin/class-settings.php:796
+#: includes/admin/class-settings.php:851
 msgid "Maximum number of posts that will be displayed in the list. This option is used if you do not specify the number of posts in the widget or shortcodes"
 msgstr ""
 
-#: includes/admin/class-settings.php:803
+#: includes/admin/class-settings.php:858
 msgid "Published age of posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:804
+#: includes/admin/class-settings.php:859
 msgid "This options allows you to only show posts that have been published within the above day range. Applies to both overall posts and daily posts lists. e.g. 365 days will only show posts published in the last year in the popular posts lists. Enter 0 for no restriction."
 msgstr ""
 
-#: includes/admin/class-settings.php:811
+#: includes/admin/class-settings.php:866
 #: includes/frontend/widgets/class-posts-widget.php:162
 msgid "Post types to include"
 msgstr ""
 
-#: includes/admin/class-settings.php:812
+#: includes/admin/class-settings.php:867
 msgid "At least one option should be selected above. Select which post types you want to include in the list of posts. This field can be overridden using a comma separated list of post types when using the manual display."
 msgstr ""
 
-#: includes/admin/class-settings.php:818
+#: includes/admin/class-settings.php:873
 msgid "Exclusion settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:824
+#: includes/admin/class-settings.php:879
 msgid "Exclude Front page and Posts page"
 msgstr ""
 
-#: includes/admin/class-settings.php:825
+#: includes/admin/class-settings.php:880
 msgid "If you have designated specific pages for your Front page and Posts page via Settings > Reading, they will be tracked like any other page. Enable this option to exclude them from appearing in the popular posts lists. Note that tracking will still occur."
 msgstr ""
 
-#: includes/admin/class-settings.php:831
+#: includes/admin/class-settings.php:886
 msgid "Exclude current post"
 msgstr ""
 
-#: includes/admin/class-settings.php:832
+#: includes/admin/class-settings.php:887
 msgid "Enabling this will exclude the current post being browsed from being displayed in the popular posts list."
 msgstr ""
 
-#: includes/admin/class-settings.php:838
+#: includes/admin/class-settings.php:893
 msgid "Post/page IDs to exclude"
 msgstr ""
 
-#: includes/admin/class-settings.php:839
+#: includes/admin/class-settings.php:894
 msgid "Comma-separated list of post or page IDs to exclude from the list. e.g. 188,320,500"
 msgstr ""
 
-#: includes/admin/class-settings.php:846
+#: includes/admin/class-settings.php:901
 msgid "Exclude Categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:847
-#: includes/admin/class-settings.php:879
+#: includes/admin/class-settings.php:902
+#: includes/admin/class-settings.php:934
 msgid "Comma separated list of category slugs. The field above has an autocomplete so simply start typing in the starting letters and it will prompt you with options. Does not support custom taxonomies."
 msgstr ""
 
-#: includes/admin/class-settings.php:856
+#: includes/admin/class-settings.php:911
 msgid "Exclude category IDs"
 msgstr ""
 
-#: includes/admin/class-settings.php:857
+#: includes/admin/class-settings.php:912
 msgid "This is a readonly field that is automatically populated based on the above input when the settings are saved. These might differ from the IDs visible in the Categories page which use the term_id. Top 10 uses the term_taxonomy_id which is unique to this taxonomy."
 msgstr ""
 
-#: includes/admin/class-settings.php:865
+#: includes/admin/class-settings.php:920
 msgid "Include parent categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:866
+#: includes/admin/class-settings.php:921
 msgid "Exclude popular posts from parent categories or all ancestors for nested categories."
 msgstr ""
 
-#: includes/admin/class-settings.php:871
+#: includes/admin/class-settings.php:926
 msgid "Only parent categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:872
+#: includes/admin/class-settings.php:927
 msgid "All ancestors"
 msgstr ""
 
-#: includes/admin/class-settings.php:878
+#: includes/admin/class-settings.php:933
 msgid "Exclude on Categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:888
+#: includes/admin/class-settings.php:943
 msgid "Customize the output"
 msgstr ""
 
-#: includes/admin/class-settings.php:894
+#: includes/admin/class-settings.php:949
 msgid "Heading of posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:895
-#: includes/admin/class-settings.php:903
+#: includes/admin/class-settings.php:950
+#: includes/admin/class-settings.php:958
 msgid "Displayed before the list of the posts as a the master heading"
 msgstr ""
 
-#: includes/admin/class-settings.php:897
+#: includes/admin/class-settings.php:952
 msgid "Popular posts:"
 msgstr ""
 
-#: includes/admin/class-settings.php:902
+#: includes/admin/class-settings.php:957
 msgid "Heading of posts for daily/custom period lists"
 msgstr ""
 
-#: includes/admin/class-settings.php:905
+#: includes/admin/class-settings.php:960
 msgid "Currently trending:"
 msgstr ""
 
-#: includes/admin/class-settings.php:910
+#: includes/admin/class-settings.php:965
 msgid "Show when no posts are found"
 msgstr ""
 
-#: includes/admin/class-settings.php:916
+#: includes/admin/class-settings.php:971
 msgid "Blank output"
 msgstr ""
 
-#: includes/admin/class-settings.php:917
+#: includes/admin/class-settings.php:972
 msgid "Display custom text"
 msgstr ""
 
-#: includes/admin/class-settings.php:922
+#: includes/admin/class-settings.php:977
 msgid "Custom text"
 msgstr ""
 
-#: includes/admin/class-settings.php:923
+#: includes/admin/class-settings.php:978
 msgid "Enter the custom text that will be displayed if the second option is selected above"
 msgstr ""
 
-#: includes/admin/class-settings.php:925
+#: includes/admin/class-settings.php:980
 msgid "No top posts yet"
 msgstr ""
 
-#: includes/admin/class-settings.php:929
+#: includes/admin/class-settings.php:984
 msgid "Show post excerpt"
 msgstr ""
 
-#: includes/admin/class-settings.php:936
+#: includes/admin/class-settings.php:991
 msgid "Length of excerpt (in words)"
 msgstr ""
 
-#: includes/admin/class-settings.php:944
+#: includes/admin/class-settings.php:999
 #: includes/frontend/widgets/class-posts-widget.php:131
 #: includes/frontend/blocks/build/popular-posts/index.js:1
 #: includes/frontend/blocks/src/popular-posts/edit.js:84
 msgid "Show date"
 msgstr ""
 
-#: includes/admin/class-settings.php:951
+#: includes/admin/class-settings.php:1006
 #: includes/frontend/widgets/class-posts-widget.php:127
 #: includes/frontend/blocks/build/popular-posts/index.js:1
 #: includes/frontend/blocks/src/popular-posts/edit.js:78
 msgid "Show author"
 msgstr ""
 
-#: includes/admin/class-settings.php:958
+#: includes/admin/class-settings.php:1013
 msgid "Show number of views"
 msgstr ""
 
-#: includes/admin/class-settings.php:965
+#: includes/admin/class-settings.php:1020
 msgid "Show WP-PostRatings rating"
 msgstr ""
 
-#: includes/admin/class-settings.php:966
+#: includes/admin/class-settings.php:1021
 msgid "Display the rating from the WP-PostRatings plugin with each post in the list. This option only takes effect when the WP-PostRatings plugin is active. The Star rating output, including the text shown alongside the stars, comes from the \"Ratings Voted Text\" template which you can edit under WP-PostRatings » Settings » Templates."
 msgstr ""
 
-#: includes/admin/class-settings.php:970
+#: includes/admin/class-settings.php:1025
 msgid "Do not display"
 msgstr ""
 
-#: includes/admin/class-settings.php:971
+#: includes/admin/class-settings.php:1026
 msgid "Star rating"
 msgstr ""
 
-#: includes/admin/class-settings.php:972
+#: includes/admin/class-settings.php:1027
 msgid "Average score, e.g. 4.25"
 msgstr ""
 
-#: includes/admin/class-settings.php:977
+#: includes/admin/class-settings.php:1032
 msgid "Limit post title length (in characters)"
 msgstr ""
 
-#: includes/admin/class-settings.php:985
+#: includes/admin/class-settings.php:1040
 msgid "Open links in new window"
 msgstr ""
 
-#: includes/admin/class-settings.php:992
+#: includes/admin/class-settings.php:1047
 msgid "Add nofollow to links"
 msgstr ""
 
-#: includes/admin/class-settings.php:999
+#: includes/admin/class-settings.php:1054
 msgid "HTML to display"
 msgstr ""
 
-#: includes/admin/class-settings.php:1005
+#: includes/admin/class-settings.php:1060
 msgid "Before the list of posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:1013
+#: includes/admin/class-settings.php:1068
 msgid "After the list of posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:1021
+#: includes/admin/class-settings.php:1076
 msgid "Before each list item"
 msgstr ""
 
-#: includes/admin/class-settings.php:1029
+#: includes/admin/class-settings.php:1084
 msgid "After each list item"
 msgstr ""
 
-#: includes/admin/class-settings.php:1059
+#: includes/admin/class-settings.php:1114
 msgid "Location of the post thumbnail"
 msgstr ""
 
-#: includes/admin/class-settings.php:1064
+#: includes/admin/class-settings.php:1119
 msgid "Display thumbnails inline with posts, before title"
 msgstr ""
 
-#: includes/admin/class-settings.php:1065
+#: includes/admin/class-settings.php:1120
 msgid "Display thumbnails inline with posts, after title"
 msgstr ""
 
-#: includes/admin/class-settings.php:1066
+#: includes/admin/class-settings.php:1121
 msgid "Display only thumbnails, no text"
 msgstr ""
 
-#: includes/admin/class-settings.php:1067
+#: includes/admin/class-settings.php:1122
 msgid "Do not display thumbnails, only text"
 msgstr ""
 
-#: includes/admin/class-settings.php:1072
+#: includes/admin/class-settings.php:1127
 msgid "Thumbnail size"
 msgstr ""
 
-#: includes/admin/class-settings.php:1073
+#: includes/admin/class-settings.php:1128
 msgid "You can choose from existing image sizes above or create a custom size (tptn_thumbnail). If you select a custom size, enter the width, height, and crop settings below. For best results, use a cropped image. Note that changing the width and/or height below will not automatically resize existing images. You will need to regenerate the images using a plugin or WP CLI: wp media regenerate."
 msgstr ""
 
-#: includes/admin/class-settings.php:1080
+#: includes/admin/class-settings.php:1135
 #: includes/frontend/widgets/class-posts-widget.php:148
 msgid "Thumbnail width"
 msgstr ""
 
-#: includes/admin/class-settings.php:1088
+#: includes/admin/class-settings.php:1143
 #: includes/frontend/widgets/class-posts-widget.php:144
 msgid "Thumbnail height"
 msgstr ""
 
-#: includes/admin/class-settings.php:1096
+#: includes/admin/class-settings.php:1151
 msgid "Hard crop thumbnails"
 msgstr ""
 
-#: includes/admin/class-settings.php:1097
+#: includes/admin/class-settings.php:1152
 msgid "Check this box to hard crop the thumbnails. i.e. force the width and height above vs. maintaining proportions."
 msgstr ""
 
-#: includes/admin/class-settings.php:1103
+#: includes/admin/class-settings.php:1158
 msgid "Generate thumbnail sizes"
 msgstr ""
 
-#: includes/admin/class-settings.php:1104
+#: includes/admin/class-settings.php:1159
 msgid "If you select this option and tptn_thumbnail is chosen above, the plugin will register the image size with WordPress to create new thumbnails. Note that this does not update old images, as explained above."
 msgstr ""
 
-#: includes/admin/class-settings.php:1110
+#: includes/admin/class-settings.php:1165
 msgid "Thumbnail size attributes"
 msgstr ""
 
 #. translators: %s: Code.
-#: includes/admin/class-settings.php:1116
+#: includes/admin/class-settings.php:1171
 #, php-format
 msgid "Use CSS to set the width and height: e.g. %s"
 msgstr ""
 
 #. translators: %s: Code.
-#: includes/admin/class-settings.php:1118
+#: includes/admin/class-settings.php:1173
 #, php-format
 msgid "Use HTML attributes to set the width and height: e.g. %s"
 msgstr ""
 
-#: includes/admin/class-settings.php:1119
+#: includes/admin/class-settings.php:1174
 msgid "No width or height set. You will need to use external styles to force any width or height of your choice."
 msgstr ""
 
-#: includes/admin/class-settings.php:1124
+#: includes/admin/class-settings.php:1179
 msgid "Thumbnail meta field name"
 msgstr ""
 
-#: includes/admin/class-settings.php:1125
+#: includes/admin/class-settings.php:1180
 msgid "The value of this field should contain the URL of the image and can be set in the metabox in the Edit Post screen"
 msgstr ""
 
-#: includes/admin/class-settings.php:1131
+#: includes/admin/class-settings.php:1186
 msgid "Get first image"
 msgstr ""
 
-#: includes/admin/class-settings.php:1132
+#: includes/admin/class-settings.php:1187
 msgid "If enabled, the plugin will fetch the first image in the post content. Note that this might slow down your page loading time if the first image in the posts is large in file size."
 msgstr ""
 
-#: includes/admin/class-settings.php:1138
+#: includes/admin/class-settings.php:1193
 msgid "Use default thumbnail"
 msgstr ""
 
-#: includes/admin/class-settings.php:1139
+#: includes/admin/class-settings.php:1194
 msgid "Check this box to show the default thumbnail from the next option if no thumbnail is found from the post."
 msgstr ""
 
-#: includes/admin/class-settings.php:1145
-#: includes/admin/class-settings.php:2086
+#: includes/admin/class-settings.php:1200
+#: includes/admin/class-settings.php:2145
 msgid "Default thumbnail"
 msgstr ""
 
-#: includes/admin/class-settings.php:1146
+#: includes/admin/class-settings.php:1201
 msgid "Enter the full URL of the image that you wish to display if no thumbnail is found. This image will be displayed below."
 msgstr ""
 
-#: includes/admin/class-settings.php:1176
+#: includes/admin/class-settings.php:1231
 msgid "Popular posts style"
 msgstr ""
 
-#: includes/admin/class-settings.php:1184
+#: includes/admin/class-settings.php:1239
 msgid "Custom CSS"
 msgstr ""
 
 #. translators: 1: Opening a tag, 2: Closing a tag, 3: Opening code tage, 4. Closing code tag.
-#: includes/admin/class-settings.php:1187
+#: includes/admin/class-settings.php:1242
 #, php-format
 msgid "Do not include %3$sstyle%4$s tags. Check out %1$sthis article%2$s for available CSS classes to style."
 msgstr ""
 
-#: includes/admin/class-settings.php:1221
+#: includes/admin/class-settings.php:1276
 msgid "Enable scheduled maintenance"
 msgstr ""
 
 #. translators: 1: Constant holding number of days data is stored.
-#: includes/admin/class-settings.php:1224
+#: includes/admin/class-settings.php:1279
 #, php-format
 msgid "Regularly cleaning the database can enhance performance, especially for high-traffic blogs. Enabling maintenance will automatically delete entries older than %s days from the daily tables."
 msgstr ""
 
-#: includes/admin/class-settings.php:1233
+#: includes/admin/class-settings.php:1288
 msgid "Daily table retention period"
 msgstr ""
 
 #. translators: 1: Constant holding number of days data is stored.
-#: includes/admin/class-settings.php:1236
+#: includes/admin/class-settings.php:1291
 #, php-format
 msgid "Enter the number of days to retain data in the daily tables before scheduled maintenance removes older entries. Enter 0 to use the default value of %s days."
 msgstr ""
 
-#: includes/admin/class-settings.php:1247
+#: includes/admin/class-settings.php:1302
 msgid "Visits log retention period"
 msgstr ""
 
 #. translators: 1: Default number of days for visits log retention.
-#: includes/admin/class-settings.php:1250
+#: includes/admin/class-settings.php:1305
 #, php-format
 msgid "Enter the number of days to retain raw visit rows in the visits log table. The log stores one row per visit and grows faster than the daily table, so a shorter window is recommended. Enter 0 to use the default value of %s days."
 msgstr ""
 
-#: includes/admin/class-settings.php:1261
+#: includes/admin/class-settings.php:1316
 msgid "Time to run maintenance"
 msgstr ""
 
-#: includes/admin/class-settings.php:1262
+#: includes/admin/class-settings.php:1317
 msgid "The next two options allow you to set the time to run the cron."
 msgstr ""
 
-#: includes/admin/class-settings.php:1267
+#: includes/admin/class-settings.php:1322
 msgid "Hour"
 msgstr ""
 
-#: includes/admin/class-settings.php:1277
+#: includes/admin/class-settings.php:1332
 msgid "Minute"
 msgstr ""
 
-#: includes/admin/class-settings.php:1287
+#: includes/admin/class-settings.php:1342
 msgid "Run maintenance"
 msgstr ""
 
-#: includes/admin/class-settings.php:1292
+#: includes/admin/class-settings.php:1347
 #: includes/util/class-helpers.php:83
 #: includes/frontend/blocks/build/post-count/index.js:1
 #: includes/frontend/blocks/src/post-count/controls.js:98
 msgid "Daily"
 msgstr ""
 
-#: includes/admin/class-settings.php:1293
+#: includes/admin/class-settings.php:1348
 msgid "Weekly"
 msgstr ""
 
-#: includes/admin/class-settings.php:1294
+#: includes/admin/class-settings.php:1349
 msgid "Fortnightly"
 msgstr ""
 
-#: includes/admin/class-settings.php:1295
+#: includes/admin/class-settings.php:1350
 msgid "Monthly"
 msgstr ""
 
-#: includes/admin/class-settings.php:1322
+#: includes/admin/class-settings.php:1377
 msgid "Permalink - Overall"
 msgstr ""
 
 #. translators: 1: Opening link tag, 2: Closing link tag.
-#: includes/admin/class-settings.php:1324
+#: includes/admin/class-settings.php:1379
 #, php-format
 msgid "This will set the path of the custom feed generated by the plugin for overall popular posts. You might need to %1$srefresh your permalinks%2$s when changing this option."
 msgstr ""
 
 #. translators: %s: Custom period label (e.g. Daily, Custom (7 days)).
-#: includes/admin/class-settings.php:1332
+#: includes/admin/class-settings.php:1387
 #, php-format
 msgid "Permalink - %s"
 msgstr ""
 
 #. translators: 1: Opening link tag, 2: Closing link tag.
-#: includes/admin/class-settings.php:1334
+#: includes/admin/class-settings.php:1389
 #, php-format
 msgid "This will set the path of the custom feed generated by the plugin for daily/custom period popular posts. You might need to %1$srefresh your permalinks%2$s when changing this option."
 msgstr ""
 
-#: includes/admin/class-settings.php:1342
+#: includes/admin/class-settings.php:1397
 msgid "Maximum number of posts that will be displayed in the custom feed."
 msgstr ""
 
-#: includes/admin/class-settings.php:1349
+#: includes/admin/class-settings.php:1404
 msgid "Custom period in day(s)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1358
+#: includes/admin/class-settings.php:1413
 msgid "Filter Categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:1359
+#: includes/admin/class-settings.php:1414
 msgid "Comma separated list of category slugs to include in the feed. The field has an autocomplete so simply start typing the starting letters and it will prompt you with options. Leave blank to include all categories."
 msgstr ""
 
-#: includes/admin/class-settings.php:1394
+#: includes/admin/class-settings.php:1449
 msgid "Turn off any features you do not use and the plugin will not load their code. All features are enabled by default. Blocks that are disabled will render as empty on the front end and show an unavailable notice in the block editor."
 msgstr ""
 
-#: includes/admin/class-settings.php:1399
+#: includes/admin/class-settings.php:1454
 msgid "Content and display"
 msgstr ""
 
-#: includes/admin/class-settings.php:1400
+#: includes/admin/class-settings.php:1455
 msgid "Control the blocks, widgets, page builders, and author tools registered by Top 10."
 msgstr ""
 
-#: includes/admin/class-settings.php:1405
+#: includes/admin/class-settings.php:1460
 msgid "Popular Posts and Post Count blocks"
 msgstr ""
 
-#: includes/admin/class-settings.php:1406
+#: includes/admin/class-settings.php:1461
 msgid "Registers the free Popular Posts and Post Count blocks for the block editor."
 msgstr ""
 
-#: includes/admin/class-settings.php:1412
+#: includes/admin/class-settings.php:1467
 msgid "Legacy widgets"
 msgstr ""
 
-#: includes/admin/class-settings.php:1413
+#: includes/admin/class-settings.php:1468
 msgid "Registers the classic Popular Posts and Views Count widgets. Disable this if you use blocks instead of classic widgets."
 msgstr ""
 
-#: includes/admin/class-settings.php:1419
+#: includes/admin/class-settings.php:1474
 msgid "Top 10 Popular Posts — Advanced block"
 msgstr ""
 
-#: includes/admin/class-settings.php:1420
+#: includes/admin/class-settings.php:1475
 msgid "Registers the Advanced Popular Posts block with editable cards and layout patterns."
 msgstr ""
 
-#: includes/admin/class-settings.php:1427
+#: includes/admin/class-settings.php:1482
 msgid "Query block"
 msgstr ""
 
-#: includes/admin/class-settings.php:1428
+#: includes/admin/class-settings.php:1483
 msgid "Registers the Top 10 Query block and the pre-built block patterns."
 msgstr ""
 
-#: includes/admin/class-settings.php:1435
+#: includes/admin/class-settings.php:1490
 msgid "Featured Image block"
 msgstr ""
 
-#: includes/admin/class-settings.php:1436
+#: includes/admin/class-settings.php:1491
 msgid "Extends the core Featured Image block with Top 10 options."
 msgstr ""
 
-#: includes/admin/class-settings.php:1443
+#: includes/admin/class-settings.php:1498
 msgid "Popular Posts Pro block"
 msgstr ""
 
-#: includes/admin/class-settings.php:1444
+#: includes/admin/class-settings.php:1499
 msgid "Registers the Popular Posts Pro block for the block editor."
 msgstr ""
 
-#: includes/admin/class-settings.php:1451
+#: includes/admin/class-settings.php:1506
 msgid "Page builder integrations"
 msgstr ""
 
-#: includes/admin/class-settings.php:1452
+#: includes/admin/class-settings.php:1507
 msgid "Registers the Popular Posts elements for Elementor, Bricks Builder, and WPBakery Page Builder."
 msgstr ""
 
-#: includes/admin/class-settings.php:1459
+#: includes/admin/class-settings.php:1514
 #: includes/admin/sidebar.php:65
 msgid "Popular Authors"
 msgstr ""
 
-#: includes/admin/class-settings.php:1460
+#: includes/admin/class-settings.php:1515
 msgid "Enables the Popular Authors blocks, shortcodes, widgets and settings."
 msgstr ""
 
-#: includes/admin/class-settings.php:1467
+#: includes/admin/class-settings.php:1522
 msgid "Performance"
 msgstr ""
 
-#: includes/admin/class-settings.php:1468
+#: includes/admin/class-settings.php:1523
 msgid "Control optional output performance modules."
 msgstr ""
 
-#: includes/admin/class-settings.php:1473
+#: includes/admin/class-settings.php:1528
 msgid "Lazy-load module"
 msgstr ""
 
-#: includes/admin/class-settings.php:1474
+#: includes/admin/class-settings.php:1529
 msgid "Loads the lazy-loading module and its REST endpoint. Disable this to remove lazy-loading support, including per-shortcode and per-block lazy_load overrides. Requires REST API endpoints to be enabled."
 msgstr ""
 
-#: includes/admin/class-settings.php:1481
+#: includes/admin/class-settings.php:1536
 msgid "Tracking and feeds"
 msgstr ""
 
-#: includes/admin/class-settings.php:1482
+#: includes/admin/class-settings.php:1537
 msgid "Control how Top 10 records views and provides popular posts feeds."
 msgstr ""
 
-#: includes/admin/class-settings.php:1487
+#: includes/admin/class-settings.php:1542
 msgid "Popular posts feeds"
 msgstr ""
 
-#: includes/admin/class-settings.php:1488
+#: includes/admin/class-settings.php:1543
 msgid "Adds custom RSS feeds for overall and daily popular posts. The feed settings are on the Feed tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:1494
+#: includes/admin/class-settings.php:1549
 msgid "Fast and High-traffic trackers"
 msgstr ""
 
-#: includes/admin/class-settings.php:1495
+#: includes/admin/class-settings.php:1550
 msgid "Adds the Fast tracker and High-traffic tracker options to the Tracker type setting. If this is disabled while one of these trackers is in use, the tracker type will be reset to the default."
 msgstr ""
 
-#: includes/admin/class-settings.php:1502
+#: includes/admin/class-settings.php:1557
 msgid "Site-wide tracking"
 msgstr ""
 
-#: includes/admin/class-settings.php:1503
+#: includes/admin/class-settings.php:1558
 msgid "Enables the site-wide tracking feature. When enabled, turn on Track site-wide views under Counter/Tracker to count front pages, posts pages, archives, and searches."
 msgstr ""
 
-#: includes/admin/class-settings.php:1510
+#: includes/admin/class-settings.php:1565
 msgid "Data and maintenance"
 msgstr ""
 
-#: includes/admin/class-settings.php:1511
+#: includes/admin/class-settings.php:1566
 msgid "Control tools that manage and reduce stored view data."
 msgstr ""
 
-#: includes/admin/class-settings.php:1516
+#: includes/admin/class-settings.php:1571
 msgid "Daily table size reduction"
 msgstr ""
 
-#: includes/admin/class-settings.php:1517
+#: includes/admin/class-settings.php:1572
 msgid "Enables the Reduce Daily Table Size tool and the wp top10 db rollup command for combining older hourly records."
 msgstr ""
 
-#: includes/admin/class-settings.php:1524
+#: includes/admin/class-settings.php:1579
 msgid "Administration"
 msgstr ""
 
-#: includes/admin/class-settings.php:1525
+#: includes/admin/class-settings.php:1580
 msgid "Control additional Top 10 administration features."
 msgstr ""
 
-#: includes/admin/class-settings.php:1530
+#: includes/admin/class-settings.php:1585
 msgid "Pro dashboard widgets"
 msgstr ""
 
-#: includes/admin/class-settings.php:1531
+#: includes/admin/class-settings.php:1586
 msgid "Adds the enhanced Top 10 Pro widgets to the WordPress dashboard."
 msgstr ""
 
-#: includes/admin/class-settings.php:1538
+#: includes/admin/class-settings.php:1593
 msgid "API integrations"
 msgstr ""
 
-#: includes/admin/class-settings.php:1539
+#: includes/admin/class-settings.php:1594
 msgid "Control the Top 10 REST API endpoints used by integrations, tracking, blocks, and lazy loading."
 msgstr ""
 
-#: includes/admin/class-settings.php:1544
+#: includes/admin/class-settings.php:1599
 msgid "Abilities API"
 msgstr ""
 
-#: includes/admin/class-settings.php:1545
+#: includes/admin/class-settings.php:1600
 msgid "Expose popular posts and view counts to authenticated integrations on WordPress 6.9+. Pro also exposes count editing and cache clearing. These abilities work independently of the Top 10 REST API endpoints."
 msgstr ""
 
-#: includes/admin/class-settings.php:1551
+#: includes/admin/class-settings.php:1606
 msgid "REST API endpoints"
 msgstr ""
 
-#: includes/admin/class-settings.php:1552
+#: includes/admin/class-settings.php:1607
 msgid "Registers the top-10/v1 endpoints for popular posts, tracking, counters, blocks, and lazy loading. Keep enabled if your tracker type is REST-based or if your integrations or blocks use these endpoints."
 msgstr ""
 
-#: includes/admin/class-settings.php:1578
+#: includes/admin/class-settings.php:1633
 #: includes/frontend/blocks/build/popular-posts/index.js:1
 #: includes/frontend/blocks/src/popular-posts/components/style-controls.js:43
 msgid "No styles"
 msgstr ""
 
-#: includes/admin/class-settings.php:1579
+#: includes/admin/class-settings.php:1634
 msgid "Select this option if you plan to add your own styles"
 msgstr ""
 
-#: includes/admin/class-settings.php:1583
+#: includes/admin/class-settings.php:1638
 #: includes/frontend/blocks/build/popular-posts/index.js:1
 #: includes/frontend/blocks/src/popular-posts/components/style-controls.js:46
 msgid "Text only"
 msgstr ""
 
-#: includes/admin/class-settings.php:1584
+#: includes/admin/class-settings.php:1639
 msgid "Disable thumbnails and no longer include the default style sheet included in the plugin"
 msgstr ""
 
-#: includes/admin/class-settings.php:1588
+#: includes/admin/class-settings.php:1643
 #: includes/frontend/blocks/build/popular-posts/index.js:1
 #: includes/frontend/blocks/src/popular-posts/components/style-controls.js:50
 msgid "Left thumbnails"
 msgstr ""
 
-#: includes/admin/class-settings.php:1589
+#: includes/admin/class-settings.php:1644
 msgid "Enabling this option will set the post thumbnail to be before text. Disabling this option will not revert any settings."
 msgstr ""
 
-#: includes/admin/class-settings.php:1677
+#: includes/admin/class-settings.php:1732
 #: includes/admin/sidebar.php:38
 msgid "Support"
 msgstr ""
 
-#: includes/admin/class-settings.php:1678
+#: includes/admin/class-settings.php:1733
 msgid "Donate"
 msgstr ""
 
-#: includes/admin/class-settings.php:1679
+#: includes/admin/class-settings.php:1734
 msgid "Contribute"
 msgstr ""
 
 #. translators: 1: Plugin support site link.
-#: includes/admin/class-settings.php:1695
+#: includes/admin/class-settings.php:1750
 #, php-format
 msgid "For more information or how to get support visit the <a href=\"%s\">support site</a>."
 msgstr ""
 
 #. translators: 1: WordPress.org support forums link.
-#: includes/admin/class-settings.php:1697
+#: includes/admin/class-settings.php:1752
 #, php-format
 msgid "Support queries should be posted in the <a href=\"%s\">WordPress.org support forums</a>."
 msgstr ""
 
-#: includes/admin/class-settings.php:1726
+#: includes/admin/class-settings.php:1781
 msgid "This tab provides global settings for how Top 10 works across your site."
 msgstr ""
 
-#: includes/admin/class-settings.php:1727
+#: includes/admin/class-settings.php:1782
 msgid "Configure caching, uninstall behaviour, admin columns, the dashboard, and other high-level options. You must click the Save Changes button at the bottom of the screen for new settings to take effect."
 msgstr ""
 
-#: includes/admin/class-settings.php:1731
+#: includes/admin/class-settings.php:1786
 msgid "Counter / Tracker"
 msgstr ""
 
-#: includes/admin/class-settings.php:1733
+#: includes/admin/class-settings.php:1788
 msgid "This tab controls how Top 10 tracks and displays view counts."
 msgstr ""
 
-#: includes/admin/class-settings.php:1734
+#: includes/admin/class-settings.php:1789
 msgid "Choose where to display view counts, how they are formatted, which visits are tracked, and how the tracker works (REST API, query variables, or Ajax)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1740
+#: includes/admin/class-settings.php:1795
 msgid "This tab controls the popular posts list output."
 msgstr ""
 
-#: includes/admin/class-settings.php:1741
+#: includes/admin/class-settings.php:1796
 msgid "Configure the number of posts, age of posts, post types, exclusions, and what information is shown (title, date, author, views, excerpts, and HTML wrappers)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1747
+#: includes/admin/class-settings.php:1802
 msgid "This tab manages thumbnail settings for the popular posts list."
 msgstr ""
 
-#: includes/admin/class-settings.php:1748
+#: includes/admin/class-settings.php:1803
 msgid "Choose whether thumbnails are displayed, select the image size, configure custom dimensions, cropping, the default thumbnail, and fallback behaviour when no thumbnail is found."
 msgstr ""
 
-#: includes/admin/class-settings.php:1754
+#: includes/admin/class-settings.php:1809
 msgid "This tab controls how the popular posts list is styled."
 msgstr ""
 
-#: includes/admin/class-settings.php:1755
+#: includes/admin/class-settings.php:1810
 msgid "Select a built-in style or disable styles if you want to fully control the look using your own CSS."
 msgstr ""
 
-#: includes/admin/class-settings.php:1761
+#: includes/admin/class-settings.php:1816
 msgid "This tab handles tools and maintenance-related options."
 msgstr ""
 
-#: includes/admin/class-settings.php:1762
+#: includes/admin/class-settings.php:1817
 msgid "Use this screen to reset settings, clear cached popular posts, and manage database-related options such as pruning or rebuilding counts."
 msgstr ""
 
-#: includes/admin/class-settings.php:1768
+#: includes/admin/class-settings.php:1823
 msgid "This tab controls how Top 10 content appears in your site feed."
 msgstr ""
 
-#: includes/admin/class-settings.php:1769
+#: includes/admin/class-settings.php:1824
 msgid "Configure copyright text and additional HTML that is added before or after the content in your feeds."
 msgstr ""
 
-#: includes/admin/class-settings.php:1794
+#: includes/admin/class-settings.php:1849
 msgid "REST API based"
 msgstr ""
 
-#: includes/admin/class-settings.php:1795
+#: includes/admin/class-settings.php:1850
 msgid "Uses the REST API to record visits"
 msgstr ""
 
-#: includes/admin/class-settings.php:1799
+#: includes/admin/class-settings.php:1854
 msgid "Query variable based"
 msgstr ""
 
-#: includes/admin/class-settings.php:1800
+#: includes/admin/class-settings.php:1855
 msgid "Uses query variables to record visits"
 msgstr ""
 
-#: includes/admin/class-settings.php:1804
+#: includes/admin/class-settings.php:1859
 msgid "Ajaxurl based"
 msgstr ""
 
-#: includes/admin/class-settings.php:1805
+#: includes/admin/class-settings.php:1860
 msgid "Uses admin-ajax.php which is inbuilt within WordPress to process the tracker"
 msgstr ""
 
-#: includes/admin/class-settings.php:1831
+#: includes/admin/class-settings.php:1886
 msgid "Top 10 tracks views and powers the popular posts (default)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1835
+#: includes/admin/class-settings.php:1890
 msgid "Hybrid"
 msgstr ""
 
-#: includes/admin/class-settings.php:1836
+#: includes/admin/class-settings.php:1891
 msgid "Koko Analytics powers the popular posts while Top 10 keeps tracking views and counts"
 msgstr ""
 
-#: includes/admin/class-settings.php:1840
+#: includes/admin/class-settings.php:1895
 msgid "Koko Analytics only"
 msgstr ""
 
-#: includes/admin/class-settings.php:1841
+#: includes/admin/class-settings.php:1896
 msgid "Koko Analytics powers the popular posts. Top 10 stops tracking and hides the view counts it adds to posts and the admin post lists"
 msgstr ""
 
 #. translators: %s: Data mode name.
-#: includes/admin/class-settings.php:1867
+#: includes/admin/class-settings.php:1922
 #, php-format
 msgid "In use: %s."
 msgstr ""
 
 #. translators: %s: Koko Analytics version.
-#: includes/admin/class-settings.php:1872
+#: includes/admin/class-settings.php:1927
 #, php-format
 msgid "Koko Analytics %s detected."
 msgstr ""
 
-#: includes/admin/class-settings.php:1875
+#: includes/admin/class-settings.php:1930
 msgid "Koko Analytics counts page views per day, so custom periods are rounded to whole days and overall counts cover the data Koko Analytics keeps. In network-wide lists, each site uses its own Koko Analytics data, or Top 10 counts where Koko Analytics is not active."
 msgstr ""
 
 #. translators: %s: Link to the Koko Analytics plugin.
-#: includes/admin/class-settings.php:1880
+#: includes/admin/class-settings.php:1935
 #, php-format
 msgid "Install and activate %s to use the Hybrid or Koko Analytics only modes."
 msgstr ""
 
-#: includes/admin/class-settings.php:1899
+#: includes/admin/class-settings.php:1954
 msgid "Funnel tracking"
 msgstr ""
 
-#: includes/admin/class-settings.php:1900
+#: includes/admin/class-settings.php:1955
 msgid "Views are buffered and merged into the count tables every few minutes (default)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1904
+#: includes/admin/class-settings.php:1959
 msgid "Legacy tracking"
 msgstr ""
 
-#: includes/admin/class-settings.php:1905
+#: includes/admin/class-settings.php:1960
 msgid "Views are written directly to the count tables on every visit (behaviour of versions before 4.3)"
 msgstr ""
 
 #. translators: 1: Opening achor tag with Plugin page link, 2: Closing anchor tag, 3: Opening anchor tag with review link.
-#: includes/admin/class-settings.php:1930
+#: includes/admin/class-settings.php:1985
 #, php-format
 msgid "Thank you for using %1$sWebberZone Top 10%2$s! Please %3$srate us%2$s on WordPress.org"
 msgstr ""
 
-#: includes/admin/class-settings.php:1966
+#: includes/admin/class-settings.php:2021
 #: includes/admin/class-tools-page.php:112
 msgid "Are you sure you want to clear the cache?"
 msgstr ""
 
-#: includes/admin/class-settings.php:1967
+#: includes/admin/class-settings.php:2022
 #: includes/admin/class-tools-page.php:113
 msgid "Clear the cache?"
 msgstr ""
 
-#: includes/admin/class-settings.php:1968
+#: includes/admin/class-settings.php:2023
 #: includes/admin/class-tools-page.php:114
-#: includes/admin/class-tools-page.php:263
-#: includes/admin/class-tools-page.php:270
+#: includes/admin/class-tools-page.php:289
+#: includes/admin/class-tools-page.php:296
 msgid "Clear cache"
 msgstr ""
 
-#: includes/admin/class-settings.php:1969
-#: includes/admin/class-statistics.php:75
-#: includes/admin/class-tools-page.php:115
-#: includes/admin/class-tools-page.php:352
-#: includes/admin/class-tools-page.php:384
-#: includes/admin/class-tools-page.php:394
-#: includes/admin/class-tools-page.php:409
-msgid "Cancel"
-msgstr ""
-
-#: includes/admin/class-settings.php:1970
+#: includes/admin/class-settings.php:2025
 #: includes/admin/class-tools-page.php:117
 msgid "Clearing..."
 msgstr ""
 
-#: includes/admin/class-settings.php:1971
+#: includes/admin/class-settings.php:2026
 msgid "Cache cleared successfully!"
 msgstr ""
 
-#: includes/admin/class-settings.php:1972
+#: includes/admin/class-settings.php:2027
 #: includes/admin/class-tools-page.php:118
 msgid "Failed to clear cache. Please try again."
 msgstr ""
 
-#: includes/admin/class-settings.php:1973
+#: includes/admin/class-settings.php:2028
 #: includes/admin/class-tools-page.php:119
 msgid "Request failed: "
 msgstr ""
 
-#: includes/admin/class-settings.php:1974
+#: includes/admin/class-settings.php:2029
 #: includes/admin/class-tools-page.php:120
 msgid "Cache clear complete"
 msgstr ""
 
-#: includes/admin/class-settings.php:1975
+#: includes/admin/class-settings.php:2030
 msgid "Generate the High-traffic config?"
 msgstr ""
 
-#: includes/admin/class-settings.php:1976
+#: includes/admin/class-settings.php:2031
 msgid "Delete the High-traffic config?"
 msgstr ""
 
-#: includes/admin/class-settings.php:1977
+#: includes/admin/class-settings.php:2032
 msgid "High-traffic config"
 msgstr ""
 
-#: includes/admin/class-settings.php:1978
+#: includes/admin/class-settings.php:2033
 #: includes/admin/class-tools-page.php:121
 msgid "The action could not be completed"
 msgstr ""
 
-#: includes/admin/class-settings.php:1979
-#: includes/admin/class-statistics.php:76
-#: includes/admin/class-tools-page.php:122
-msgid "Close"
-msgstr ""
-
-#: includes/admin/class-settings.php:1980
-#: includes/admin/class-tools-page.php:123
-msgid "Continue"
-msgstr ""
-
-#: includes/admin/class-settings.php:1981
+#: includes/admin/class-settings.php:2036
 #: includes/admin/class-statistics-table.php:600
 #: includes/admin/class-tools-page.php:124
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/class-settings.php:1982
+#: includes/admin/class-settings.php:2037
 msgid "Note: This setting cannot be changed as the Popular posts style is set to Left thumbnails. You can change the style in the Styles tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:1983
+#: includes/admin/class-settings.php:2038
 msgid "Note: This setting cannot be changed as the Popular posts style is set to Grid thumbnails. You can change the style in the Styles tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:1984
+#: includes/admin/class-settings.php:2039
 msgid "Note: This setting cannot be changed as the Popular posts style is set to Text only. You can change the style in the Styles tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:2024
+#: includes/admin/class-settings.php:2083
 msgid "Note: Thumbnail location can only be Inline, After, or Thumbnails only when the Popular posts style is set to Left thumbnails. You can change the style in the Styles tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:2025
+#: includes/admin/class-settings.php:2084
 msgid "Note: Thumbnail location can only be Inline, After, or Thumbnails only when the Popular posts style is set to Grid thumbnails. You can change the style in the Styles tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:2048
+#: includes/admin/class-settings.php:2107
 msgid "Note: Thumbnail location set to Text only as the Popular posts style is set to Text only. You can change the style in the Styles tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:2060
+#: includes/admin/class-settings.php:2119
 msgid "Note: Tracker type has been reset to the default as the Fast and High-traffic trackers feature is disabled."
 msgstr ""
 
-#: includes/admin/class-settings.php:2155
+#: includes/admin/class-settings.php:2165
+msgid "Reset"
+msgstr ""
+
+#: includes/admin/class-settings.php:2214
 msgid "Note: Thumbnail location is set to \"Do not display thumbnails, only text\". This may override the selected style."
 msgstr ""
 
-#: includes/admin/class-settings.php:2171
-#: includes/admin/class-settings.php:2173
-#: includes/admin/class-settings.php:2174
+#: includes/admin/class-settings.php:2230
+#: includes/admin/class-settings.php:2232
+#: includes/admin/class-settings.php:2233
 msgid "Start Settings Wizard"
 msgstr ""
 
-#: includes/admin/class-settings.php:2211
+#: includes/admin/class-settings.php:2270
 msgctxt "tag delimiter"
 msgid ","
 msgstr ""
@@ -2240,7 +2330,7 @@ msgstr ""
 
 #: includes/admin/class-tools-page.php:63
 #: includes/admin/class-tools-page.php:82
-#: includes/admin/class-tools-page.php:239
+#: includes/admin/class-tools-page.php:265
 msgid "Top 10 Tools"
 msgstr ""
 
@@ -2252,319 +2342,351 @@ msgstr ""
 msgid "Primary Key has been recreated"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:162
+#: includes/admin/class-tools-page.php:175
 msgid "Top 10 popular posts reset"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:173
+#: includes/admin/class-tools-page.php:199
 msgid "Top 10 daily popular posts reset"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:182
+#: includes/admin/class-tools-page.php:208
 msgid "Top 10 tables have been recreated"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:192
+#: includes/admin/class-tools-page.php:218
 msgid "The network funnel has been synced. Buffered visits from all sites have been aggregated."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:193
+#: includes/admin/class-tools-page.php:219
 msgid "The site funnel has been synced. Buffered visits for this site have been aggregated."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:197
+#: includes/admin/class-tools-page.php:223
 msgid "Nothing to sync. The network funnel is empty."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:198
+#: includes/admin/class-tools-page.php:224
 msgid "Nothing to sync. This site funnel is empty."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:201
+#: includes/admin/class-tools-page.php:227
 msgid "Sync skipped: another aggregation is already in progress. Please try again in a moment."
 msgstr ""
 
 #. translators: %s: error message from the database
-#: includes/admin/class-tools-page.php:208
+#: includes/admin/class-tools-page.php:234
 #, php-format
 msgid "Sync failed: %s"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:222
+#: includes/admin/class-tools-page.php:248
 msgid "Feed view counting is now enabled."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:254
+#: includes/admin/class-tools-page.php:280
 msgid "Status"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:270
+#: includes/admin/class-tools-page.php:296
 msgid "Clear Cache Across Network"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:277
+#: includes/admin/class-tools-page.php:303
 msgid "Clear the Top 10 cache for all active sites in the network."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:279
+#: includes/admin/class-tools-page.php:305
 msgid "Clear the Top 10 cache. This will also be cleared automatically when you save the settings page."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:287
+#: includes/admin/class-tools-page.php:313
 msgid "Sync Network Funnel"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:287
+#: includes/admin/class-tools-page.php:313
 msgid "Sync Funnel"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:290
+#: includes/admin/class-tools-page.php:316
 msgid "Sync Network Funnel Now"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:290
+#: includes/admin/class-tools-page.php:316
 msgid "Sync Funnel Now"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:295
+#: includes/admin/class-tools-page.php:321
 msgid "Drain buffered visits from all sites into the count tables immediately. This is equivalent to running the aggregation cron job."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:297
+#: includes/admin/class-tools-page.php:323
 msgid "Drain this site's buffered visits into the count tables immediately. Other sites' buffered visits are not affected."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:306
+#: includes/admin/class-tools-page.php:332
 msgid "Enable Feed View Counts"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:309
+#: includes/admin/class-tools-page.php:335
 msgid "Add Feed Views Column"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:312
+#: includes/admin/class-tools-page.php:338
 msgid "Your database server cannot add the feed views column instantly, so it was not added automatically. Adding it rebuilds the count tables, which can take several minutes on large sites. Run it during a quiet period, or use: wp top10 db add-feed-columns"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:330
-#: includes/admin/class-tools-page.php:333
+#: includes/admin/class-tools-page.php:356
+#: includes/admin/class-tools-page.php:359
 msgid "Fix Network Cron Schedules"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:330
-#: includes/admin/class-tools-page.php:333
+#: includes/admin/class-tools-page.php:356
+#: includes/admin/class-tools-page.php:359
 msgid "Fix Cron Schedules"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:338
+#: includes/admin/class-tools-page.php:364
 msgid "Clears and reschedules the Top 10 maintenance and aggregation jobs for all active sites. Use this if a site's job is not scheduled or if your error log reports cron reschedule errors."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:340
+#: includes/admin/class-tools-page.php:366
 msgid "Clears and reschedules the Top 10 cron jobs for this site. Use this if the status above shows a job as not scheduled or if your error log reports cron reschedule errors for the Top 10 hooks."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:349
-#: includes/admin/class-tools-page.php:352
+#: includes/admin/class-tools-page.php:375
+#: includes/admin/class-tools-page.php:378
 msgid "Recreate Primary Key"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:352
+#: includes/admin/class-tools-page.php:378
 msgid "This deletes and rebuilds the primary key on the shared Top 10 tables. Hit Cancel if you have not backed up your database."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:352
+#: includes/admin/class-tools-page.php:378
 msgid "Recreate the primary key?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:352
+#: includes/admin/class-tools-page.php:378
 msgid "Recreate primary key"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:355
+#: includes/admin/class-tools-page.php:381
 msgid "Deletes and reinitializes the primary key in the shared database tables. Run this from Network Admin on multisite installations. Remember to back up your database first!"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:365
+#: includes/admin/class-tools-page.php:391
 msgid "Reset database"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:370
+#: includes/admin/class-tools-page.php:396
 msgid "This will reset the Top 10 popular posts across all sites in the network. This cannot be reversed. Make sure that your database has been backed up before proceeding."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:372
+#: includes/admin/class-tools-page.php:398
 msgid "This will reset the Top 10 popular posts for the current site only. Other sites in the network will not be affected. This cannot be reversed. Make sure that your database has been backed up before proceeding."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:374
+#: includes/admin/class-tools-page.php:400
 msgid "This will reset the Top 10 popular posts for this site. This cannot be reversed. Make sure that your database has been backed up before proceeding."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:403
-#: includes/admin/class-tools-page.php:409
+#: includes/admin/class-tools-page.php:407
+msgid "Are you sure you want to reset popular posts across the network?"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:408
+msgid "Reset Popular Posts Across Network"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:410
+msgid "Are you sure you want to reset the popular posts for this site?"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:411
+msgid "Reset Popular Posts"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:425
+msgid "Are you sure you want to reset daily popular posts across the network?"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:426
+msgid "Reset Daily Popular Posts Across Network"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:428
+msgid "Are you sure you want to reset the daily popular posts for this site?"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:429
+msgid "Reset Daily Popular Posts"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:444
+#: includes/admin/class-tools-page.php:450
 msgid "Recreate Database Tables"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:406
+#: includes/admin/class-tools-page.php:447
 msgid "Only click the button below after performing a full backup of the database. You can use any of the popular backup plugins or phpMyAdmin to achieve this. The authors of this plugin do not guarantee that everything will go smoothly as it depends on your site environment and volume of data. If you are not comfortable, please do not proceed."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:409
+#: includes/admin/class-tools-page.php:450
 msgid "Hit Cancel if you have not backed up your database."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:409
+#: includes/admin/class-tools-page.php:450
 msgid "Recreate the database tables?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:409
-#: includes/admin/class-tools-page.php:901
+#: includes/admin/class-tools-page.php:450
+#: includes/admin/class-tools-page.php:942
 msgid "Recreate tables"
 msgstr ""
 
 #. translators: 1: Site ID, 2: Error message.
-#: includes/admin/class-tools-page.php:572
+#: includes/admin/class-tools-page.php:613
 #, php-format
 msgid "Site %1$d: %2$s"
 msgstr ""
 
 #. translators: %s: Number of sites.
-#: includes/admin/class-tools-page.php:594
+#: includes/admin/class-tools-page.php:635
 #, php-format
 msgid "Cron schedules have been repaired for %s active site(s)."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:622
+#: includes/admin/class-tools-page.php:663
 msgid "Maintenance cron has been rescheduled."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:624
+#: includes/admin/class-tools-page.php:665
 msgid "The maintenance cron could not be rescheduled as the cron event list could not be saved."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:628
+#: includes/admin/class-tools-page.php:669
 msgid "Maintenance cron is disabled in the settings and was left unscheduled."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:637
+#: includes/admin/class-tools-page.php:678
 msgid "Aggregation cron has been rescheduled."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:639
+#: includes/admin/class-tools-page.php:680
 msgid "The aggregation cron could not be rescheduled as the cron event list could not be saved. Check for object cache or database issues."
 msgstr ""
 
 #. translators: 1: Hook name, 2: Error message from WordPress core.
-#: includes/admin/class-tools-page.php:674
+#: includes/admin/class-tools-page.php:715
 #, php-format
 msgid "Could not clear the existing schedule for %1$s: %2$s"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:711
+#: includes/admin/class-tools-page.php:752
 msgid "This screen provides some tools that help maintain certain features of Top 10."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:712
+#: includes/admin/class-tools-page.php:753
 msgid "Clear the cache, reset the popular posts tables plus some miscellaneous fixes for older versions of Top 10."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:743
+#: includes/admin/class-tools-page.php:784
 msgid "Installed"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:744
+#: includes/admin/class-tools-page.php:785
 msgid "Not Installed"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:794
+#: includes/admin/class-tools-page.php:835
 msgid "Database version"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:796
+#: includes/admin/class-tools-page.php:837
 msgid "Installed version"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:797
+#: includes/admin/class-tools-page.php:838
 msgid "Current version"
 msgstr ""
 
 #. translators: %s: Table name
-#: includes/admin/class-tools-page.php:814
+#: includes/admin/class-tools-page.php:855
 #, php-format
 msgid "%s table"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:821
+#: includes/admin/class-tools-page.php:862
 #, php-format
 msgid "Network-wide estimated entries: %1$s | Network-wide estimated size: %2$s"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:822
+#: includes/admin/class-tools-page.php:863
 #, php-format
 msgid "Estimated entries: %1$s | Estimated size: %2$s"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:839
+#: includes/admin/class-tools-page.php:880
 msgid "Maintenance cron"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:840
+#: includes/admin/class-tools-page.php:881
 msgid "Aggregation cron"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:855
+#: includes/admin/class-tools-page.php:896
 msgid "Scheduled"
 msgstr ""
 
 #. translators: %s: schedule display name e.g. "Every two minutes"
-#: includes/admin/class-tools-page.php:861
+#: includes/admin/class-tools-page.php:902
 #, php-format
 msgid "Runs: %s"
 msgstr ""
 
 #. translators: %s: human-readable time difference
-#: includes/admin/class-tools-page.php:868
+#: includes/admin/class-tools-page.php:909
 #, php-format
 msgid "Next run: %s"
 msgstr ""
 
 #. translators: %s: human-readable time difference
-#: includes/admin/class-tools-page.php:870
+#: includes/admin/class-tools-page.php:911
 #, php-format
 msgid "in %s"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:875
+#: includes/admin/class-tools-page.php:916
 msgid "Not scheduled"
 msgstr ""
 
 #. translators: 1: Error message from WP-Cron, 2: Human-readable time difference.
-#: includes/admin/class-tools-page.php:885
+#: includes/admin/class-tools-page.php:926
 #, php-format
 msgid "WP-Cron reported an error rescheduling this job %2$s ago: %1$s"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:898
+#: includes/admin/class-tools-page.php:939
 msgid "Repair database"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:928
-#: includes/admin/class-tools-page.php:973
+#: includes/admin/class-tools-page.php:969
+#: includes/admin/class-tools-page.php:1014
 msgid "Security check failed"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:932
-#: includes/admin/class-tools-page.php:977
+#: includes/admin/class-tools-page.php:973
+#: includes/admin/class-tools-page.php:1018
 msgid "Database table repair must be run from Network Admin."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:937
-#: includes/admin/class-tools-page.php:982
+#: includes/admin/class-tools-page.php:978
+#: includes/admin/class-tools-page.php:1023
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:1035
+#: includes/admin/class-tools-page.php:1076
 msgid "Tables have been recreated successfully."
 msgstr ""
 
@@ -2996,96 +3118,96 @@ msgstr ""
 msgid "You do not have permission to read this post."
 msgstr ""
 
-#: includes/class-database.php:1274
+#: includes/class-database.php:1362
 msgid "Could not prepare the visit aggregation batch."
 msgstr ""
 
-#: includes/class-database.php:1277
+#: includes/class-database.php:1365
 msgid "Could not start the visit aggregation transaction."
 msgstr ""
 
-#: includes/class-database.php:1290
+#: includes/class-database.php:1378
 msgid "Could not capture the visit aggregation batch."
 msgstr ""
 
-#: includes/class-database.php:1318
+#: includes/class-database.php:1408
 msgid "Failed to copy visits to log table."
 msgstr ""
 
-#: includes/class-database.php:1334
+#: includes/class-database.php:1424
 msgid "Failed to aggregate visits into daily table."
 msgstr ""
 
-#: includes/class-database.php:1349
+#: includes/class-database.php:1439
 msgid "Failed to aggregate visits into overall table."
 msgstr ""
 
-#: includes/class-database.php:1365
+#: includes/class-database.php:1455
 msgid "Failed to record visitor coverage."
 msgstr ""
 
-#: includes/class-database.php:1371
+#: includes/class-database.php:1461
 msgid "Failed to aggregate referrers."
 msgstr ""
 
-#: includes/class-database.php:1379
+#: includes/class-database.php:1469
 msgid "Failed to drain funnel table."
 msgstr ""
 
-#: includes/class-database.php:1383
+#: includes/class-database.php:1473
 msgid "Could not confirm the visit aggregation transaction."
 msgstr ""
 
 #. translators: 1: Site number, 2: Error message
-#: includes/class-database.php:1477
-#: includes/class-database.php:1583
-#: includes/class-database.php:1631
+#: includes/class-database.php:1567
+#: includes/class-database.php:1673
+#: includes/class-database.php:1721
 #, php-format
 msgid "Database backup failed on site %1$s. Error message: %2$s"
 msgstr ""
 
 #. translators: 1: Site number, 2: Error message
-#: includes/class-database.php:1496
-#: includes/class-database.php:1599
-#: includes/class-database.php:1647
+#: includes/class-database.php:1586
+#: includes/class-database.php:1689
+#: includes/class-database.php:1737
 #, php-format
 msgid "Database insert failed on site %1$s. Error message: %2$s"
 msgstr ""
 
-#: includes/class-database.php:1720
+#: includes/class-database.php:1810
 msgid "Could not count daily rows before the rollup."
 msgstr ""
 
-#: includes/class-database.php:1736
+#: includes/class-database.php:1826
 msgid "Could not calculate the projected daily row count."
 msgstr ""
 
-#: includes/class-database.php:1747
+#: includes/class-database.php:1837
 msgid "Could not count daily rollup dates."
 msgstr ""
 
-#: includes/class-database.php:1835
+#: includes/class-database.php:1925
 msgid "Could not start the daily rollup transaction."
 msgstr ""
 
-#: includes/class-database.php:1854
+#: includes/class-database.php:1944
 msgid "Could not read the daily rows for the rollup."
 msgstr ""
 
-#: includes/class-database.php:1881
+#: includes/class-database.php:1971
 msgid "Could not write the daily rollup."
 msgstr ""
 
-#: includes/class-database.php:1895
+#: includes/class-database.php:1985
 msgid "Could not remove the hourly daily rows."
 msgstr ""
 
-#: includes/class-database.php:1899
+#: includes/class-database.php:1989
 msgid "Could not commit the daily rollup."
 msgstr ""
 
-#: includes/class-database.php:1944
-#: includes/class-database.php:1950
+#: includes/class-database.php:2034
+#: includes/class-database.php:2040
 msgid "The daily rollup boundary must be a valid date in Y-m-d format."
 msgstr ""
 
@@ -3134,75 +3256,79 @@ msgid "Post ID."
 msgstr ""
 
 #: includes/frontend/class-rest-api.php:91
-#: includes/frontend/class-rest-api.php:386
+#: includes/frontend/class-rest-api.php:428
 msgid "TranslatePress language code to render the response in."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:136
+#: includes/frontend/class-rest-api.php:137
 msgid "Sorry, you are not allowed to view this context."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:212
-#: includes/frontend/class-rest-api.php:302
+#: includes/frontend/class-rest-api.php:213
+#: includes/frontend/class-rest-api.php:339
 msgid "Invalid post ID."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:354
+#: includes/frontend/class-rest-api.php:396
 #: includes/frontend/blocks/build/popular-posts/index.js:1
 #: includes/frontend/blocks/src/popular-posts/components/post-display-controls.js:8
 msgid "Number of posts"
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:361
+#: includes/frontend/class-rest-api.php:403
 msgid "Post types"
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:376
+#: includes/frontend/class-rest-api.php:418
 msgid "Whether to use daily counts instead of overall counts."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:380
+#: includes/frontend/class-rest-api.php:422
 msgid "Scope under which the request is made; determines fields present in response."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:415
-#: includes/frontend/class-rest-api.php:466
+#: includes/frontend/class-rest-api.php:457
+#: includes/frontend/class-rest-api.php:513
 msgid "ID of the post."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:420
+#: includes/frontend/class-rest-api.php:462
 msgid "Site-wide tracking context: front_page, home_page, search, category, tag, taxonomy, author, post_type_archive, date_archive, archive or other. Each key maps to a fixed reserved ID in the shared count tables."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:425
+#: includes/frontend/class-rest-api.php:467
 msgid "Blog ID of the post."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:430
+#: includes/frontend/class-rest-api.php:472
 msgid "Activate counter flag."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:435
+#: includes/frontend/class-rest-api.php:477
 msgid "Debug flag."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:440
+#: includes/frontend/class-rest-api.php:482
+msgid "Configured visit sampling weight."
+msgstr ""
+
+#: includes/frontend/class-rest-api.php:487
 msgid "Normalized external referrer scheme and host."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:471
+#: includes/frontend/class-rest-api.php:518
 msgid "Counter type."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:476
+#: includes/frontend/class-rest-api.php:523
 msgid "Blog ID."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:481
+#: includes/frontend/class-rest-api.php:528
 msgid "From date."
 msgstr ""
 
-#: includes/frontend/class-rest-api.php:486
+#: includes/frontend/class-rest-api.php:533
 msgid "To date."
 msgstr ""
 

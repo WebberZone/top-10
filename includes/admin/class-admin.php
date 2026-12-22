@@ -217,7 +217,7 @@ class Admin {
 	 * @since 3.0.0
 	 */
 	public function admin_enqueue_scripts() {
-		Dialog::enqueue_assets();
+		Dialog::enqueue_assets( Settings::get_dialog_strings() );
 
 		$minimize = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 

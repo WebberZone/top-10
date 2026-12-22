@@ -128,22 +128,34 @@ class Settings {
 	 */
 	public function get_translation_strings() {
 		$strings = array(
-			'page_header'          => esc_html__( 'Top 10 Settings', 'top-10' ),
-			'reset_message'        => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'top-10' ),
-			'success_message'      => esc_html__( 'Settings updated.', 'top-10' ),
-			'save_changes'         => esc_html__( 'Save Changes', 'top-10' ),
-			'reset_settings'       => esc_html__( 'Reset all settings', 'top-10' ),
-			'reset_button_confirm' => esc_html__( 'Do you really want to reset all these settings to their default values?', 'top-10' ),
-			'reset_button_title'   => __( 'Reset settings?', 'top-10' ),
-			'reset_confirm_label'  => __( 'Reset all settings', 'top-10' ),
-			'cancel_label'         => __( 'Cancel' ),
-			'modified_field'       => esc_html__( 'Modified from default setting', 'top-10' ),
-			'modified_legend'      => esc_html__( 'Setting modified from its default value', 'top-10' ),
-			'default_label'        => esc_html__( 'Default', 'top-10' ),
-			'default_none'         => esc_html__( 'None', 'top-10' ),
-			'repeater_move_up'     => esc_html__( 'Move item up', 'top-10' ),
-			'repeater_move_down'   => esc_html__( 'Move item down', 'top-10' ),
-			'repeater_remove_item' => esc_html__( 'Remove item', 'top-10' ),
+			'page_header'           => esc_html__( 'Top 10 Settings', 'top-10' ),
+			'reset_message'         => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'top-10' ),
+			'success_message'       => esc_html__( 'Settings updated.', 'top-10' ),
+			'save_changes'          => esc_html__( 'Save Changes', 'top-10' ),
+			'reset_settings'        => esc_html__( 'Reset all settings', 'top-10' ),
+			'reset_button_confirm'  => esc_html__( 'Do you really want to reset all these settings to their default values?', 'top-10' ),
+			'reset_button_title'    => __( 'Reset settings?', 'top-10' ),
+			'reset_confirm_label'   => __( 'Reset all settings', 'top-10' ),
+			'cancel_label'          => esc_html__( 'Cancel', 'top-10' ),
+			'button_label'          => esc_html__( 'Choose File', 'top-10' ),
+			'previous_saved'        => esc_html__( 'Previously saved', 'top-10' ),
+			'repeater_new_item'     => esc_html__( 'New Item', 'top-10' ),
+			'repeater_move_up'      => esc_html__( 'Move item up', 'top-10' ),
+			'repeater_move_down'    => esc_html__( 'Move item down', 'top-10' ),
+			'repeater_remove_item'  => esc_html__( 'Remove item', 'top-10' ),
+			'required_label'        => esc_html__( 'Required', 'top-10' ),
+			/* translators: %s: Search query. */
+			'tom_select_no_results' => __( 'No results found for "%s"', 'top-10' ),
+			'search_placeholder'    => esc_attr__( 'Search settings', 'top-10' ),
+			'search_no_results'     => esc_html__( 'No settings found. Try a different search term.', 'top-10' ),
+			'search_clear'          => esc_attr__( 'Clear search', 'top-10' ),
+			'search_results_single' => esc_html__( '%d setting found.', 'top-10' ),
+			'search_results_plural' => esc_html__( '%d settings found.', 'top-10' ),
+			'search_matches_label'  => esc_html__( 'matching settings', 'top-10' ),
+			'modified_field'        => esc_html__( 'Modified from default setting', 'top-10' ),
+			'modified_legend'       => esc_html__( 'Setting modified from its default value', 'top-10' ),
+			'default_label'         => esc_html__( 'Default', 'top-10' ),
+			'default_none'          => esc_html__( 'None', 'top-10' ),
 		);
 
 		/**
@@ -154,6 +166,31 @@ class Settings {
 		 * @param array $strings Translation strings.
 		 */
 		return apply_filters( self::$prefix . '_translation_strings', $strings );
+	}
+
+	/**
+	 * Translation strings for the shared dialog script.
+	 *
+	 * @since 4.8.0
+	 *
+	 * @return array Dialog UI strings.
+	 */
+	public static function get_dialog_strings() {
+		$strings = array(
+			'cancel'      => __( 'Cancel', 'top-10' ),
+			'close'       => __( 'Close', 'top-10' ),
+			'continue'    => __( 'Continue', 'top-10' ),
+			'unavailable' => __( 'Something went wrong.', 'top-10' ),
+		);
+
+		/**
+		 * Filter dialog UI strings localized for wz-dialog-v1.
+		 *
+		 * @since 4.8.0
+		 *
+		 * @param array $strings Dialog UI strings.
+		 */
+		return apply_filters( self::$prefix . '_dialog_strings', $strings );
 	}
 
 	/**
@@ -2125,7 +2162,7 @@ class Settings {
 		$thumb_default = \tptn_get_option( 'thumb_default' );
 
 		if ( 'thumb_default' === $args['id'] && Display::get_default_thumbnail() !== $thumb_default ) {
-			$html = '<span class="dashicons dashicons-undo reset-default-thumb" style="cursor: pointer;" title="' . __( 'Reset' ) . '"></span> <br />' . $html;
+			$html = '<span class="dashicons dashicons-undo reset-default-thumb" style="cursor: pointer;" title="' . esc_attr__( 'Reset', 'top-10' ) . '"></span> <br />' . $html;
 		}
 
 		return $html;
