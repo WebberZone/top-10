@@ -143,6 +143,8 @@ class Blocks {
 			$arguments = wp_parse_args( is_string( $attributes['other_attributes'] ) ? str_replace( '&amp;', '&', $attributes['other_attributes'] ) : $attributes['other_attributes'], $arguments );
 		}
 
+		$arguments = \WebberZone\Top_Ten\Util\Helpers::sanitize_content_args( $arguments );
+
 		/**
 		 * Filters arguments passed to get_tptn for the block.
 		 *
