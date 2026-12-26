@@ -167,12 +167,6 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 * Web tracker responses now distinguish recorded, queued, skipped, and failed visits.
 * Hovering "(partial)" on unique visitor counts explains when coverage started and why counts may be incomplete.
 
-**Security**
-
-* [Pro] Hardened REST API parameters used by the Query Loop preview.
-* Shortcodes and blocks no longer filter or sort by protected custom fields, or names with spaces or non-English characters. Use `tptn_content_allowed_meta_keys` to allow specific keys.
-* Shortcodes and blocks no longer filter posts by password or set date query columns.
-
 **Fixed**
 
 * Block `other_attributes` no longer lose every parameter after the first when the post was saved by a user without the `unfiltered_html` capability.
@@ -180,6 +174,16 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 * Cached popular post lists could display another list's title, styling, or context-specific results.
 * Tools reset database button labels and confirmations were missing from the `top-10` translation template.
 * Settings search, file upload, thumbnail reset, and shared confirmation dialog strings could not be translated through `top-10`.
+
+= 4.7.7 =
+
+Release date: 26 December 2026
+
+**Security**
+
+* [Pro] Hardened REST API parameters used by the Query Loop preview.
+* Shortcodes and blocks no longer filter or sort by protected custom fields, or names with spaces or non-English characters. Use `tptn_content_allowed_meta_keys` to allow specific keys.
+* Shortcodes and blocks no longer filter posts by password or set date query columns.
 
 = 4.7.6 =
 
@@ -263,4 +267,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.8.0 =
-Engagement-based view tracking is off by default. Enable it under Counter/Tracker to filter some automated and very short visits. Includes security hardening.
+Engagement-based view tracking is off by default. Enable it under Counter/Tracker to filter some automated and very short visits.

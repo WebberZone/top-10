@@ -709,7 +709,7 @@ class Helpers {
 	 *
 	 * Apply to shortcode and block attributes only; PHP callers are trusted.
 	 *
-	 * @since 4.8.0
+	 * @since 4.7.7
 	 *
 	 * @param array $args Query arguments.
 	 * @return array Arguments without disallowed conditions.
@@ -721,8 +721,11 @@ class Helpers {
 			unset( $args['meta_key'], $args['meta_value'], $args['meta_value_num'], $args['meta_compare'] );
 		}
 
-		// Matching on a password would let a list confirm a guess.
-		unset( $args['post_password'], $args['has_password'] );
+		// Matching on a password would let a list confirm a guess; a falsy has_password only hides protected posts.
+		unset( $args['post_password'] );
+		if ( ! empty( $args['has_password'] ) ) {
+			unset( $args['has_password'] );
+		}
 
 		// Key comparisons such as LIKE would let an allowed key match a protected one.
 		unset( $args['meta_compare_key'], $args['meta_type_key'] );
@@ -742,7 +745,7 @@ class Helpers {
 	/**
 	 * Drop column names from a date query and its nested clauses.
 	 *
-	 * @since 4.8.0
+	 * @since 4.7.7
 	 *
 	 * @param mixed $date_query Date query.
 	 * @return mixed Date query comparing the default column only.
@@ -759,7 +762,7 @@ class Helpers {
 	/**
 	 * Keep only the meta query clauses that content may use.
 	 *
-	 * @since 4.8.0
+	 * @since 4.7.7
 	 *
 	 * @param mixed $meta_query Meta query, possibly with nested groups.
 	 * @return array Allowed clauses.
@@ -792,7 +795,7 @@ class Helpers {
 	/**
 	 * Whether content may filter or sort by a custom field.
 	 *
-	 * @since 4.8.0
+	 * @since 4.7.7
 	 *
 	 * @param mixed $meta_key Meta key.
 	 * @return bool Whether the key is allowed.
@@ -814,7 +817,7 @@ class Helpers {
 		/**
 		 * Filters the otherwise refused custom fields that shortcodes and blocks may query.
 		 *
-		 * @since 4.8.0
+		 * @since 4.7.7
 		 *
 		 * @param string[] $allowed Meta keys. Default empty.
 		 */
