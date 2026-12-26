@@ -198,4 +198,83 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 		$this->assert_safe_html( $html );
 		$this->assertStringNotContainsString( 'javascript:', $html );
 	}
+
+	public function test_post_count_preserves_text_and_restricts_svg_references() {
+		$block = (object) array( 'context' => array( 'postId' => $this->post_id ) );
+		$text  = '<a title=" xlink:href=">one"two" data-marker="text">end</a>';
+		foreach ( array( 'textAdvanced', 'textBefore', 'textAfter', 'svgCode' ) as $field ) {
+			$attributes = array(
+				'advancedMode' => 'textAdvanced' === $field,
+				$field         => $text,
+			);
+			$html       = \WebberZone\Top_Ten\Frontend\Blocks\Blocks::render_block_post_count( $attributes, '', $block );
+			$tags       = new WP_HTML_Tag_Processor( $html );
+			$this->assertTrue( $tags->next_tag( 'a' ), $field );
+			$this->assertNull( $tags->get_attribute( 'data-marker' ), $field );
+			$this->assertStringContainsString( wp_kses_post( $text ), $html, $field );
+		}
+
+		$svg  = '<svg><use xlink:href="#icon"/><image xlink:href="https://example.org/image.svg"/></svg>';
+		$html = \WebberZone\Top_Ten\Frontend\Blocks\Blocks::render_block_post_count( array( 'svgCode' => $svg ), '', $block );
+		$tags = new WP_HTML_Tag_Processor( $html );
+		$this->assertTrue( $tags->next_tag( 'use' ) );
+		$this->assertSame( '#icon', $tags->get_attribute( 'xlink:href' ) );
+		$this->assertTrue( $tags->next_tag( 'image' ) );
+		$this->assertNull( $tags->get_attribute( 'xlink:href' ) );
+	}
+
+	/**
+	 * Content arguments that could probe protected custom fields are removed.
+	 *
+	 * @dataProvider protected_meta_args
+	 *
+	 * @param array $args Content arguments.
+	 */
+	public function test_content_cannot_query_protected_meta( array $args ) {
+		$clean = \WebberZone\Top_Ten\Util\Helpers::sanitize_content_args( $args );
+
+		$this->assertStringNotContainsString( '_secret', (string) wp_json_encode( $clean ) );
+		$this->assertStringNotContainsString( 'guess', (string) wp_json_encode( $clean ) );
+	}
+
+	/**
+	 * Arguments targeting a protected key.
+	 *
+	 * @return array
+	 */
+	public function protected_meta_args() {
+		$clause = array(
+			'key'   => '_secret',
+			'value' => 'guess',
+		);
+
+		return array(
+			'key and value' => array(
+				array(
+					'meta_key'   => '_secret',
+					'meta_value' => 'guess',
+				),
+			),
+			'value only'    => array( array( 'meta_value' => 'guess' ) ),
+			'zero key'      => array(
+				array(
+					'meta_key'   => '0',
+					'meta_value' => 'guess',
+				),
+			),
+			'date column'   => array( array( 'date_query' => array( array( 'column' => 'posts._secret' ) ) ) ),
+			'password'      => array( array( 'post_password' => 'guess' ) ),
+			'nested query'  => array( array( 'meta_query' => array( array( $clause ) ) ) ),
+		);
+	}
+
+	/**
+	 * Content may hide protected posts but not ask for them.
+	 */
+	public function test_content_can_only_exclude_password_protected_posts() {
+		$helpers = \WebberZone\Top_Ten\Util\Helpers::class;
+
+		$this->assertSame( array( 'has_password' => '0' ), $helpers::sanitize_content_args( array( 'has_password' => '0' ) ) );
+		$this->assertSame( array(), $helpers::sanitize_content_args( array( 'has_password' => '1' ) ) );
+	}
 }

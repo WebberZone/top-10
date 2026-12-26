@@ -60,6 +60,8 @@ class Shortcodes {
 		 */
 		$default_atts = apply_filters( 'tptn_shortcode_defaults', $default_atts, $atts );
 
+		$atts = \WebberZone\Top_Ten\Util\Helpers::sanitize_content_args( (array) $atts );
+
 		$atts = shortcode_atts(
 			array_merge(
 				\tptn_get_settings_with_defaults(),
