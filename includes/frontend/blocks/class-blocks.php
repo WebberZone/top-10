@@ -142,6 +142,8 @@ class Blocks {
 			$arguments = wp_parse_args( $attributes['other_attributes'], $arguments );
 		}
 
+		$arguments = \WebberZone\Top_Ten\Util\Helpers::sanitize_content_args( $arguments );
+
 		/**
 		 * Filters arguments passed to get_tptn for the block.
 		 *

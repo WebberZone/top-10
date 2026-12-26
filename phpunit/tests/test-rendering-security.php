@@ -222,4 +222,49 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 		$this->assertTrue( $tags->next_tag( 'image' ) );
 		$this->assertNull( $tags->get_attribute( 'xlink:href' ) );
 	}
+
+	/**
+	 * Content arguments that could probe protected custom fields are removed.
+	 *
+	 * @dataProvider protected_meta_args
+	 *
+	 * @param array $args Content arguments.
+	 */
+	public function test_content_cannot_query_protected_meta( array $args ) {
+		$clean = \WebberZone\Top_Ten\Util\Helpers::sanitize_content_args( $args );
+
+		$this->assertStringNotContainsString( '_secret', (string) wp_json_encode( $clean ) );
+		$this->assertStringNotContainsString( 'guess', (string) wp_json_encode( $clean ) );
+	}
+
+	/**
+	 * Arguments targeting a protected key.
+	 *
+	 * @return array
+	 */
+	public function protected_meta_args() {
+		$clause = array(
+			'key'   => '_secret',
+			'value' => 'guess',
+		);
+
+		return array(
+			'key and value' => array(
+				array(
+					'meta_key'   => '_secret',
+					'meta_value' => 'guess',
+				),
+			),
+			'value only'    => array( array( 'meta_value' => 'guess' ) ),
+			'zero key'      => array(
+				array(
+					'meta_key'   => '0',
+					'meta_value' => 'guess',
+				),
+			),
+			'date column'   => array( array( 'date_query' => array( array( 'column' => 'posts._secret' ) ) ) ),
+			'password'      => array( array( 'post_password' => 'guess' ) ),
+			'nested query'  => array( array( 'meta_query' => array( array( $clause ) ) ) ),
+		);
+	}
 }

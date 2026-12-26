@@ -674,6 +674,123 @@ class Helpers {
 	}
 
 	/**
+	 * Remove protected custom-field and password conditions from query arguments authored in content.
+	 *
+	 * Apply to shortcode and block attributes only; PHP callers are trusted.
+	 *
+	 * @since 4.7.7
+	 *
+	 * @param array $args Query arguments.
+	 * @return array Arguments without disallowed conditions.
+	 */
+	public static function sanitize_content_args( array $args ): array {
+		// As in WP_Query, an empty key (including '0') leaves a value that matches every custom field.
+		$key = $args['meta_key'] ?? '';
+		if ( empty( $key ) || ! self::is_content_meta_key_allowed( $key ) ) {
+			unset( $args['meta_key'], $args['meta_value'], $args['meta_value_num'], $args['meta_compare'] );
+		}
+
+		// Matching on a password would let a list confirm a guess.
+		unset( $args['post_password'], $args['has_password'] );
+
+		// Key comparisons such as LIKE would let an allowed key match a protected one.
+		unset( $args['meta_compare_key'], $args['meta_type_key'] );
+
+		if ( isset( $args['meta_query'] ) ) {
+			$args['meta_query'] = self::sanitize_content_meta_query( $args['meta_query'] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		}
+
+		// A date query column can name any table field, including the post password.
+		if ( isset( $args['date_query'] ) ) {
+			$args['date_query'] = self::remove_date_query_columns( $args['date_query'] );
+		}
+
+		return $args;
+	}
+
+	/**
+	 * Drop column names from a date query and its nested clauses.
+	 *
+	 * @since 4.7.7
+	 *
+	 * @param mixed $date_query Date query.
+	 * @return mixed Date query comparing the default column only.
+	 */
+	private static function remove_date_query_columns( $date_query ) {
+		if ( ! is_array( $date_query ) ) {
+			return $date_query;
+		}
+		unset( $date_query['column'] );
+
+		return array_map( array( self::class, 'remove_date_query_columns' ), $date_query );
+	}
+
+	/**
+	 * Keep only the meta query clauses that content may use.
+	 *
+	 * @since 4.7.7
+	 *
+	 * @param mixed $meta_query Meta query, possibly with nested groups.
+	 * @return array Allowed clauses.
+	 */
+	public static function sanitize_content_meta_query( $meta_query ): array {
+		$clauses = array();
+		foreach ( is_array( $meta_query ) ? $meta_query : array() as $index => $clause ) {
+			if ( ! is_array( $clause ) ) {
+				continue;
+			}
+			if ( isset( $clause['key'] ) ) {
+				if ( self::is_content_meta_key_allowed( $clause['key'] ) ) {
+					$clauses[ $index ] = array_intersect_key( $clause, array_flip( array( 'key', 'value', 'compare', 'type' ) ) );
+				}
+				continue;
+			}
+			$group = isset( $clause['value'] ) || isset( $clause['compare'] ) ? array() : self::sanitize_content_meta_query( $clause );
+			if ( $group ) {
+				$clauses[ $index ] = $group;
+			}
+		}
+
+		if ( $clauses && isset( $meta_query['relation'] ) && is_string( $meta_query['relation'] ) ) {
+			$clauses['relation'] = 'OR' === strtoupper( $meta_query['relation'] ) ? 'OR' : 'AND';
+		}
+
+		return $clauses;
+	}
+
+	/**
+	 * Whether content may filter or sort by a custom field.
+	 *
+	 * @since 4.7.7
+	 *
+	 * @param mixed $meta_key Meta key.
+	 * @return bool Whether the key is allowed.
+	 */
+	public static function is_content_meta_key_allowed( $meta_key ): bool {
+		if ( ! is_string( $meta_key ) ) {
+			return false;
+		}
+		$meta_key = trim( $meta_key, " \t\n\r\0\x0B" );
+		if ( empty( $meta_key ) ) {
+			return false;
+		}
+
+		// Plain ASCII only: the case-insensitive collation can fold other characters onto a protected key.
+		if ( preg_match( '/^[A-Za-z0-9][A-Za-z0-9_.:-]*$/', $meta_key ) && ! is_protected_meta( $meta_key, 'post' ) && ! is_protected_meta( strtolower( $meta_key ), 'post' ) ) {
+			return true;
+		}
+
+		/**
+		 * Filters the otherwise refused custom fields that shortcodes and blocks may query.
+		 *
+		 * @since 4.7.7
+		 *
+		 * @param string[] $allowed Meta keys. Default empty.
+		 */
+		return in_array( $meta_key, (array) apply_filters( 'tptn_content_allowed_meta_keys', array() ), true );
+	}
+
+	/**
 	 * Sanitize args.
 	 *
 	 * @since 4.1.1

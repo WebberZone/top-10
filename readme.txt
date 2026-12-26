@@ -2,7 +2,7 @@
 Tags: popular posts, post views, page views, most viewed posts, popular posts widget
 Contributors: webberzone, ajay
 Donate link: https://wzn.io/donate-wz
-Stable tag: 4.7.6
+Stable tag: 4.7.7
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -150,6 +150,16 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 == Changelog ==
 
+= 4.7.7 =
+
+Release date: 26 December 2026
+
+**Security**
+
+* [Pro] Hardened REST API parameters used by the Query Loop preview.
+* Shortcodes and blocks no longer filter or sort by protected custom fields, or names with spaces or non-English characters. Use `tptn_content_allowed_meta_keys` to allow specific keys.
+* Shortcodes and blocks no longer filter posts by password or set date query columns.
+
 = 4.7.6 =
 
 Release date: 15 December 2026
@@ -231,5 +241,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.6 =
-Update to fix a stored cross-site scripting vulnerability in the Post Count block.
+= 4.7.7 =
+Security release. Hardens the Query Loop preview, shortcodes and blocks. Update recommended.
