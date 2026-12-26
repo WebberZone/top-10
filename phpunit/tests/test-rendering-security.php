@@ -267,4 +267,14 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 			'nested query'  => array( array( 'meta_query' => array( array( $clause ) ) ) ),
 		);
 	}
+
+	/**
+	 * Content may hide protected posts but not ask for them.
+	 */
+	public function test_content_can_only_exclude_password_protected_posts() {
+		$helpers = \WebberZone\Top_Ten\Util\Helpers::class;
+
+		$this->assertSame( array( 'has_password' => '0' ), $helpers::sanitize_content_args( array( 'has_password' => '0' ) ) );
+		$this->assertSame( array(), $helpers::sanitize_content_args( array( 'has_password' => '1' ) ) );
+	}
 }

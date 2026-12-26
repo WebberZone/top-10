@@ -690,8 +690,11 @@ class Helpers {
 			unset( $args['meta_key'], $args['meta_value'], $args['meta_value_num'], $args['meta_compare'] );
 		}
 
-		// Matching on a password would let a list confirm a guess.
-		unset( $args['post_password'], $args['has_password'] );
+		// Matching on a password would let a list confirm a guess; a falsy has_password only hides protected posts.
+		unset( $args['post_password'] );
+		if ( ! empty( $args['has_password'] ) ) {
+			unset( $args['has_password'] );
+		}
 
 		// Key comparisons such as LIKE would let an allowed key match a protected one.
 		unset( $args['meta_compare_key'], $args['meta_type_key'] );
