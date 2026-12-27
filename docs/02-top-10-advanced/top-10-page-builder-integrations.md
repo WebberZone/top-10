@@ -1,6 +1,6 @@
 ---
 slug: top-10-page-builder-integrations
-title: "Page Builder Integrations for Top 10 Pro"
+title: "Elementor and Page Builder Integrations for Top 10 Pro"
 products: [top-10]
 sections: ["02-top-10-advanced"]
 tags: [bricks, elementor, page-builder, pro, top-10, wpbakery]
