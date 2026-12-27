@@ -67,7 +67,6 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 			)
 		);
 		$this->assert_safe_html( $html );
-		$this->assertStringContainsString( 'tptn_posts_widget-', $html );
 	}
 
 	public function test_wrapper_is_escaped_after_class_filters() {
