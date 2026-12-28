@@ -14,7 +14,7 @@ use function WebberZone\Top_Ten\tptn_freemius;
 			<div class="inside" style="text-align: center">
 				<p><a href="https://webberzone.com/plugins/top-10/pro/" target="_blank"><img src="<?php echo esc_url( TOP_TEN_PLUGIN_URL . 'includes/admin/images/top-ten-pro-banner.png' ); ?>" alt="<?php esc_html_e( 'Top 10 Pro - Buy now!', 'top-10' ); ?>" width="300" height="300" style="max-width: 100%;" /></a></p>
 				<p><?php esc_html_e( 'OR' ); ?></p>
-				<p><a href="https://wzn.io/donate-tptn" target="_blank"><img src="<?php echo esc_url( TOP_TEN_PLUGIN_URL . 'includes/admin/images/support.webp' ); ?>" alt="<?php esc_html_e( 'Support the development - Send us a donation today.', 'top-10' ); ?>" width="300" height="169" style="max-width: 100%;" /></a></p>
+				<p><a href="https://webberzone.com/go/donate-tptn" target="_blank"><img src="<?php echo esc_url( TOP_TEN_PLUGIN_URL . 'includes/admin/images/support.webp' ); ?>" alt="<?php esc_html_e( 'Support the development - Send us a donation today.', 'top-10' ); ?>" width="300" height="169" style="max-width: 100%;" /></a></p>
 			</div>
 		</div>
 	<?php } ?>

@@ -108,6 +108,7 @@ class REST_API extends \WP_REST_Controller {
 				'args'                => $this->get_tracker_params(),
 			)
 		);
+		add_filter( 'rest_post_dispatch', array( $this, 'set_tracker_method_not_allowed' ), 10, 3 );
 		register_rest_route(
 			$this->namespace,
 			'/' . $this->counter_route . '/(?P<id>[\d]+)',
@@ -243,10 +244,34 @@ class REST_API extends \WP_REST_Controller {
 		$data             = $posts_controller->prepare_item_for_response( $popular_post, $request );
 
 		// Add pageviews from popular_post object to response.
-		$visits               = isset( $popular_post->visits ) ? $popular_post->visits : Counter::get_post_count_only( $popular_post->ID );
-		$data->data['visits'] = absint( $visits );
+		$visits                         = isset( $popular_post->visits ) ? $popular_post->visits : Counter::get_post_count_only( $popular_post->ID );
+		$data->data['visits']           = absint( $visits );
+		$data->data['visits_estimated'] = class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated();
 
 		return $this->prepare_response_for_collection( $data );
+	}
+
+	/**
+	 * Describe unsupported tracker methods without registering them as allowed.
+	 *
+	 * @since 4.8.0
+	 * @param \WP_REST_Response $response REST response.
+	 * @param \WP_REST_Server   $server REST server.
+	 * @param \WP_REST_Request  $request REST request.
+	 * @return \WP_REST_Response
+	 */
+	public function set_tracker_method_not_allowed( $response, $server, $request ) {
+		if ( 404 === $response->get_status()
+			&& rtrim( $request->get_route(), '/' ) === '/' . $this->namespace . '/' . $this->tracker_route
+			&& ! in_array( $request->get_method(), array( 'POST', 'OPTIONS' ), true )
+			&& 'rest_no_route' === ( $response->get_data()['code'] ?? '' )
+		) {
+			$response->set_status( 405 );
+			$response->set_data( null );
+			$response->header( 'Allow', 'POST' );
+			$response->header( 'Cache-Control', 'no-store' );
+		}
+		return $response;
 	}
 
 	/**
@@ -258,32 +283,44 @@ class REST_API extends \WP_REST_Controller {
 	 * @return mixed|\WP_REST_Response Array of post objects or post IDs.
 	 */
 	public function update_post_count( $request ) {
-		if ( ! \WebberZone\Top_Ten\Tracker::is_tracking_request_allowed() ) {
-			$response = new \WP_REST_Response( '', 204 );
-			$response->header( 'Cache-Control', 'max-age=15, s-maxage=0' );
+		$status = \WebberZone\Top_Ten\Tracker::get_web_request_rejection();
+		if ( 0 !== $status ) {
+			$response = new \WP_REST_Response( null, $status );
+			$response->header( 'Cache-Control', 'no-store' );
 			return $response;
 		}
 
 		$id               = absint( $request->get_param( 'top_ten_id' ) );
 		$sitewide_context = sanitize_text_field( $request->get_param( 'top_ten_sitewide_context' ) );
 		$blog_id          = absint( $request->get_param( 'top_ten_blog_id' ) );
-		$activate_counter = absint( $request->get_param( 'activate_counter' ) );
-		$top_ten_debug    = absint( $request->get_param( 'top_ten_debug' ) );
-		$referrer_input   = $request->get_param( 'top_ten_referrer_host' );
-		$referrer_host    = is_string( $referrer_input ) ? $referrer_input : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Pro validates this value before storage.
-
-		$str = \WebberZone\Top_Ten\Tracker::update_count( $id, $blog_id, $activate_counter, 0, $referrer_host );
-		if ( '' !== $sitewide_context ) {
-			$str .= \WebberZone\Top_Ten\Tracker::update_sitewide_count( $sitewide_context, $blog_id, $activate_counter );
-		}
-
-		if ( 1 === $top_ten_debug ) {
-			return rest_ensure_response( $str );
-		} else {
-			$response = new \WP_REST_Response( '', 204 );
-			$response->header( 'Cache-Control', 'max-age=15, s-maxage=0' );
+		$activate_counter = $request->has_param( 'activate_counter' ) ? absint( $request->get_param( 'activate_counter' ) ) : null;
+		if ( ! \WebberZone\Top_Ten\Tracker::has_valid_web_parameters( $id, $sitewide_context, $activate_counter ) ) {
+			$response = new \WP_REST_Response( null, 400 );
+			$response->header( 'Cache-Control', 'no-store' );
 			return $response;
 		}
+		$top_ten_debug    = absint( $request->get_param( 'top_ten_debug' ) );
+		$requested_weight = absint( $request->get_param( 'top_ten_visit_weight' ) );
+		$referrer_input   = $request->get_param( 'top_ten_referrer_host' );
+		$referrer_host    = is_string( $referrer_input ) ? $referrer_input : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Pro validates this value before storage.
+		$weight           = 1;
+		if ( class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) ) {
+			$switched = false;
+			if ( is_multisite() && 0 < $blog_id && get_current_blog_id() !== $blog_id ) {
+				$switched = switch_to_blog( $blog_id );
+			}
+			$settings = \tptn_get_settings();
+			$weight   = \WebberZone\Top_Ten\Pro\Visit_Sampling::accepted_browser_weight( $requested_weight, $settings, \WebberZone\Top_Ten\Pro\Visit_Sampling::is_available(), \WebberZone\Top_Ten\Database::has_weight_schema() );
+			if ( $switched ) {
+				restore_current_blog();
+			}
+			\WebberZone\Top_Ten\Pro\Visit_Sampling::mark_estimated( $weight, $blog_id );
+		}
+
+		$result   = \WebberZone\Top_Ten\Tracker::record_web_visit( $id, $sitewide_context, $blog_id, $activate_counter, $referrer_host, $weight );
+		$response = new \WP_REST_Response( 1 === $top_ten_debug && 204 !== $result['status'] ? $result['body'] : null, $result['status'] );
+		$response->header( 'Cache-Control', 'no-store' );
+		return $response;
 	}
 
 	/**
@@ -336,9 +373,14 @@ class REST_API extends \WP_REST_Controller {
 			return $error;
 		}
 
-		$counter = absint( Counter::get_post_count_only( (int) $id, $counter, $blog_id, $args ) );
+		$counter   = absint( Counter::get_post_count_only( (int) $id, $counter, $blog_id, $args ) );
+		$response  = rest_ensure_response( $counter );
+		$estimated = class_exists( '\\WebberZone\\Top_Ten\\Pro\\Visit_Sampling' ) && \WebberZone\Top_Ten\Pro\Visit_Sampling::is_estimated( $blog_id );
+		if ( $estimated ) {
+			$response->header( 'X-Top-10-Estimated', 'true' );
+		}
 
-		return rest_ensure_response( $counter );
+		return $response;
 	}
 
 	/**
@@ -433,6 +475,11 @@ class REST_API extends \WP_REST_Controller {
 			),
 			'top_ten_debug'            => array(
 				'description'       => esc_html__( 'Debug flag.', 'top-10' ),
+				'type'              => 'integer',
+				'sanitize_callback' => 'absint',
+			),
+			'top_ten_visit_weight'     => array(
+				'description'       => esc_html__( 'Configured visit sampling weight.', 'top-10' ),
 				'type'              => 'integer',
 				'sanitize_callback' => 'absint',
 			),

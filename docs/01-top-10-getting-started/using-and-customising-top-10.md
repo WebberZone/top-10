@@ -28,7 +28,7 @@ Display the daily/custom period popular posts with `<?php if ( function_exists( 
 
 ## Customizing the output
 
-Several customization options are available via the Settings page in WordPress Admin. You can access this via ****Top 10 » Settings****
+Several customization options are available via the Settings page in WordPress Admin. You can access this via **Top 10 » Settings**
 
 The main CSS classes include:
 
@@ -37,4 +37,4 @@ The main CSS classes include:
 - **tptn_excerpt**: Class of the `span` tag for excerpt (if included)
 - **tptn_thumb**: Class of the post thumbnail `img` tag
 - **tptn_list_count**: Class of the `span` tag for post count in top posts list
-- **tptn_counter**: Class of the `div` tag that wraps the post count that is driven by the field "Format to display the count in: " under 'Output Options'
+- **tptn_counter**: Class of the `div` tag that wraps the post count that is set by **Format to display the post views** on the [Counter/Tracker tab](https://webberzone.com/support/knowledgebase/top-10-settings-counter-tracker-options/)

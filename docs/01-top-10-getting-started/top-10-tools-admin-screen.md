@@ -20,9 +20,9 @@ Displays the current state of all four Top 10 database tables along with the ins
 | Table | Purpose |
 | --- | --- |
 | `wp_top_ten` | Running total of all-time views per post |
-| `wp_top_ten_daily` | Hourly view counts per post (powers the dashboard chart and daily popular posts lists) |
-| `wp_top_ten_visits_funnel` | Hot buffer: incoming visits waiting to be aggregated into the count tables |
-| `wp_top_ten_visits_log` | Cold archive: every individual visit, retained for the configured number of days |
+| `wp_top_ten_daily` | Hourly weighted view totals per post (powers the dashboard chart and daily popular posts lists) |
+| `wp_top_ten_visits_funnel` | Hot buffer: accepted tracker requests waiting to be aggregated into the count tables |
+| `wp_top_ten_visits_log` | Archive of accepted tracker requests and their weights, retained for the configured number of days |
 
 Each table row shows whether the table is installed, its estimated number of entries, and its estimated size. If a required table is missing a **Recreate tables** link appears to repair it. On a multisite network, these figures are network-wide totals across all sites and are labeled accordingly.
 

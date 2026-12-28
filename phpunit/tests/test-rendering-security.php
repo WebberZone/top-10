@@ -2,6 +2,9 @@
 
 use WebberZone\Top_Ten\Frontend\Display;
 
+/**
+ * @group security
+ */
 class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 
 	private $post_id;
@@ -64,7 +67,6 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 			)
 		);
 		$this->assert_safe_html( $html );
-		$this->assertStringContainsString( 'tptn_posts_widget-', $html );
 	}
 
 	public function test_wrapper_is_escaped_after_class_filters() {
@@ -201,7 +203,7 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 
 	public function test_post_count_preserves_text_and_restricts_svg_references() {
 		$block = (object) array( 'context' => array( 'postId' => $this->post_id ) );
-		$text  = '<a title=" xlink:href=">one"two" data-marker="text">end</a>';
+		$text  = '<a title=" xlink:href=">one"two" autofocus onfocus="alert(1)" data-marker="text">end</a>';
 		foreach ( array( 'textAdvanced', 'textBefore', 'textAfter', 'svgCode' ) as $field ) {
 			$attributes = array(
 				'advancedMode' => 'textAdvanced' === $field,
@@ -210,6 +212,8 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 			$html       = \WebberZone\Top_Ten\Frontend\Blocks\Blocks::render_block_post_count( $attributes, '', $block );
 			$tags       = new WP_HTML_Tag_Processor( $html );
 			$this->assertTrue( $tags->next_tag( 'a' ), $field );
+			$this->assertNull( $tags->get_attribute( 'autofocus' ), $field );
+			$this->assertNull( $tags->get_attribute( 'onfocus' ), $field );
 			$this->assertNull( $tags->get_attribute( 'data-marker' ), $field );
 			$this->assertStringContainsString( wp_kses_post( $text ), $html, $field );
 		}

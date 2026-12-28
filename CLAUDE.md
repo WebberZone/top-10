@@ -5,7 +5,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Response Rules
 
 - Return only the changed function or section, not the full file
-- No explanation unless asked
 - No suggestions outside the scope of what was asked
 - Skip preamble and trailing summaries
 
@@ -29,9 +28,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 WebberZone Top 10 counts daily and total post views and displays popular posts lists. Top 10 Pro is the premium version. Activating either plugin automatically deactivates the other; both share the same namespace, function prefix, database tables and settings key (`tptn_settings`).
 
-Namespace: `WebberZone\Top_Ten`. Function prefix: `tptn_`. Requires WordPress 6.8+, PHP 7.4+. DB version: `7.5`.
+Namespace: `WebberZone\Top_Ten`. Function prefix: `tptn_`. Requires WordPress 6.8+, PHP 7.4+. DB version: `$tptn_db_version` in `top-10.php`.
 
-Versions: `readme.txt`'s `Stable tag` is the released version; `TOP_TEN_VERSION` in `top-10.php` is the working version — use it for new `@since` tags. If the working version equals `Stable tag`, it is already released — don't use it for new work. Follow the root versioning rule: next `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features, never `X+1.0.0` ([../CLAUDE.md](../CLAUDE.md#versioning)).
+Versions: `readme.txt`'s `Stable tag` is the released version; `TOP_TEN_VERSION` in `top-10.php` is the working version — use it for new `@since` tags. If the working version equals `Stable tag`, it is already released — don't use it for new work. Follow the root versioning rule: next `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features, never `X+1.0.0` (see the `webberzone-release` skill).
 
 The Freemius header annotation `@fs_premium_only /includes/pro/, /css/pro/` means those directories are only shipped in the paid build.
 
@@ -85,7 +84,7 @@ The copy list is derived from `composer.lock`'s non-dev `packages`, so adding a 
 
 A missing directory, an unreadable lock, or an empty derived list is a hard `exit 1`, never a warning: a warning ships a silently broken zip.
 
-Verify a change by building the zip and loading the classes from the extracted tree, not by reading the script. `composer zip` runs `composer install --no-dev`, so follow it with a plain `composer install` to restore dev dependencies.
+Verify a change to `build-zip.sh` or the runtime dependencies by building the zip and loading the classes from the extracted tree, not by reading the script. `composer zip` runs `composer install --no-dev`, so follow it with a plain `composer install` to restore dev dependencies.
 
 ## Architecture
 

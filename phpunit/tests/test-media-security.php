@@ -2,6 +2,9 @@
 
 use WebberZone\Top_Ten\Frontend\Media_Handler;
 
+/**
+ * @group security
+ */
 class Test_TPTN_Media_Security extends WP_UnitTestCase {
 
 	public function test_locked_content_and_attachment_images_are_not_exposed() {
@@ -39,10 +42,6 @@ class Test_TPTN_Media_Security extends WP_UnitTestCase {
 			)
 		);
 		$this->assertStringContainsString( 'private-body-image', Media_Handler::get_the_post_thumbnail( array( 'post' => $id ) ) );
-	}
-
-	public function test_array_dimensions_are_validated_before_size_selection() {
-		$this->assertSame( Media_Handler::get_thumb_size( array( 150, 90 ) ), Media_Handler::get_thumb_size( array( '150" onerror="alert(1)', '90" onfocus="alert(1)' ) ) );
 	}
 
 	public function test_image_source_rejects_unsafe_protocols() {

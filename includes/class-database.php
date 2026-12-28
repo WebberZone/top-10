@@ -637,6 +637,70 @@ class Database {
 	}
 
 	/**
+	 * Check whether weighted visit storage is ready.
+	 *
+	 * @since 4.8.0
+	 * @return bool Whether both visit tables support weights.
+	 */
+	public static function has_weight_schema() {
+		global $tptn_db_version;
+		if ( isset( $tptn_db_version ) ) {
+			$verified_version = get_site_option( 'tptn_weight_schema_version', '' );
+			return (string) $tptn_db_version === (string) $verified_version;
+		}
+
+		global $wpdb;
+		if ( ! isset( $wpdb ) ) {
+			return false;
+		}
+
+		if ( is_multisite() ) {
+			$table = $wpdb->base_prefix . 'sitemeta';
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- SHORTINIT does not load get_site_option().
+			$rows = $wpdb->get_results(
+				$wpdb->prepare(
+					'SELECT meta_key, meta_value FROM %i WHERE site_id = %d AND meta_key IN (%s, %s)',
+					$table,
+					absint( $wpdb->siteid ),
+					'tptn_db_version',
+					'tptn_weight_schema_version'
+				)
+			);
+		} else {
+			$table = $wpdb->options;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- SHORTINIT does not load get_site_option().
+			$rows = $wpdb->get_results(
+				$wpdb->prepare(
+					'SELECT option_name AS meta_key, option_value AS meta_value FROM %i WHERE option_name IN (%s, %s)',
+					$table,
+					'tptn_db_version',
+					'tptn_weight_schema_version'
+				)
+			);
+		}
+
+		$versions = array();
+		foreach ( (array) $rows as $row ) {
+			$versions[ $row->meta_key ] = (string) $row->meta_value;
+		}
+
+		return ! empty( $versions['tptn_db_version'] )
+			&& isset( $versions['tptn_weight_schema_version'] )
+			&& $versions['tptn_db_version'] === $versions['tptn_weight_schema_version'];
+	}
+
+	/**
+	 * Verify weighted visit columns during database installation or upgrade.
+	 *
+	 * @since 4.8.0
+	 * @return bool Whether both visit tables support weights.
+	 */
+	public static function verify_weight_schema() {
+		return self::table_has_column( self::get_funnel_table(), 'weight' )
+			&& self::table_has_column( self::get_log_table(), 'weight' );
+	}
+
+	/**
 	 * Check if a table exists.
 	 *
 	 * @since 4.2.0
@@ -970,6 +1034,7 @@ class Database {
 			visited_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			activate_counter tinyint(2) UNSIGNED NOT NULL DEFAULT '11',
 			source tinyint(2) UNSIGNED NOT NULL DEFAULT '0',
+			weight bigint(20) UNSIGNED NOT NULL DEFAULT '1',
 			is_unique tinyint(1) UNSIGNED DEFAULT NULL,
 			PRIMARY KEY  (id)
 		) $charset_collate;";
@@ -1010,6 +1075,7 @@ class Database {
 			blog_id bigint(20) UNSIGNED NOT NULL DEFAULT '1',
 			visited_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			source tinyint(2) UNSIGNED NOT NULL DEFAULT '0',
+			weight bigint(20) UNSIGNED NOT NULL DEFAULT '1',
 			PRIMARY KEY  (id),
 			KEY idx_visited_at (visited_at)
 		) $charset_collate;";
@@ -1033,19 +1099,21 @@ class Database {
 	 * @param int      $source           Traffic source: 0 = web, 1 = feed. Only stored by funnel tracking.
 	 * @param int|null $is_unique Optional measured visitor flag.
 	 * @param string   $referrer_host Normalized Pro-only referrer host.
+	 * @param int      $weight Estimated views represented by this event.
 	 * @return int|false Rows inserted/updated or false on error.
 	 */
-	public static function record_view( $post_id, $blog_id, $activate_counter = 11, $source = 0, $is_unique = null, $referrer_host = '' ) {
-		$pro_result = apply_filters( 'tptn_record_view', null, $post_id, $blog_id, $activate_counter, $source, $referrer_host );
+	public static function record_view( $post_id, $blog_id, $activate_counter = 11, $source = 0, $is_unique = null, $referrer_host = '', $weight = 1 ) {
+		$weight     = self::has_weight_schema() ? max( 1, absint( $weight ) ) : 1;
+		$pro_result = apply_filters( 'tptn_record_view', null, $post_id, $blog_id, $activate_counter, $source, $referrer_host, $weight );
 		if ( null !== $pro_result ) {
 			return $pro_result;
 		}
 
 		if ( 'legacy' === \tptn_get_option( 'tracking_method', 'funnel' ) ) {
-			return self::update_counts_direct( $post_id, $blog_id, $activate_counter, $source, $is_unique );
+			return self::update_counts_direct( $post_id, $blog_id, $activate_counter, $source, $is_unique, null, null, $weight );
 		}
 
-		return self::append_to_funnel( $post_id, $blog_id, $activate_counter, $source, $is_unique );
+		return self::append_to_funnel( $post_id, $blog_id, $activate_counter, $source, $is_unique, null, null, $referrer_host, $weight );
 	}
 
 	/**
@@ -1064,20 +1132,22 @@ class Database {
 	 * @param int|null    $is_unique Optional measured visitor flag.
 	 * @param string|null $visited_at Site-local visit timestamp.
 	 * @param int|null    $connection_id MySQL connection owning a Pro visit transaction.
+	 * @param int         $weight Estimated views represented by this event.
 	 * @return int|false Rows inserted/updated or false on error.
 	 */
-	public static function update_counts_direct( $post_id, $blog_id, $activate_counter = 11, $source = 0, $is_unique = null, $visited_at = null, $connection_id = null ) {
+	public static function update_counts_direct( $post_id, $blog_id, $activate_counter = 11, $source = 0, $is_unique = null, $visited_at = null, $connection_id = null, $weight = 1 ) {
 		global $wpdb;
 
 		$post_id          = absint( $post_id );
 		$blog_id          = absint( $blog_id );
 		$activate_counter = (int) $activate_counter;
+		$weight           = max( 1, absint( $weight ) );
 		$rows             = 0;
 		// Only feed views read the option, so web views keep their single query.
 		$is_feed        = 1 === (int) $source && Feed_Counts::is_enabled();
 		$feed_columns   = $is_feed ? ', feedcnt' : '';
-		$feed_value     = $is_feed ? ', 1' : '';
-		$feed_update    = $is_feed ? ', feedcnt = feedcnt + 1' : '';
+		$feed_value     = $is_feed ? ', ' . $weight : '';
+		$feed_update    = $is_feed ? ', feedcnt = feedcnt + VALUES(feedcnt)' : '';
 		$visitor_column = null === $is_unique ? '' : ', visitors';
 		$visitor_value  = null === $is_unique ? '' : ', ' . (int) $is_unique;
 		$visitor_update = null === $is_unique ? '' : ', visitors = COALESCE(visitors, 0) + VALUES(visitors)';
@@ -1089,8 +1159,9 @@ class Database {
 			$table  = self::get_table( false );
 			$result = $wpdb->query(
 				$wpdb->prepare(
-					"INSERT INTO {$table} (postnumber, cntaccess, blog_id{$feed_columns}{$visitor_column}) {$values_start}%d, 1, %d{$feed_value}{$visitor_value}{$values_end} ON DUPLICATE KEY UPDATE cntaccess = cntaccess + 1{$feed_update}{$visitor_update}",
+					"INSERT INTO {$table} (postnumber, cntaccess, blog_id{$feed_columns}{$visitor_column}) {$values_start}%d, %d, %d{$feed_value}{$visitor_value}{$values_end} ON DUPLICATE KEY UPDATE cntaccess = cntaccess + VALUES(cntaccess){$feed_update}{$visitor_update}",
 					$post_id,
+					$weight,
 					$blog_id
 				)
 			);
@@ -1106,8 +1177,9 @@ class Database {
 			$dp_date = null === $visited_at ? current_time( 'Y-m-d H' ) . ':00:00' : substr( $visited_at, 0, 13 ) . ':00:00';
 			$result  = $wpdb->query(
 				$wpdb->prepare(
-					"INSERT INTO {$table} (postnumber, cntaccess, dp_date, blog_id{$feed_columns}{$visitor_column}) {$values_start}%d, 1, %s, %d{$feed_value}{$visitor_value}{$values_end} ON DUPLICATE KEY UPDATE cntaccess = cntaccess + 1{$feed_update}{$visitor_update}",
+					"INSERT INTO {$table} (postnumber, cntaccess, dp_date, blog_id{$feed_columns}{$visitor_column}) {$values_start}%d, %d, %s, %d{$feed_value}{$visitor_value}{$values_end} ON DUPLICATE KEY UPDATE cntaccess = cntaccess + VALUES(cntaccess){$feed_update}{$visitor_update}",
 					$post_id,
+					$weight,
 					$dp_date,
 					$blog_id
 				)
@@ -1139,17 +1211,25 @@ class Database {
 	 * @param string|null $visited_at Site-local visit timestamp.
 	 * @param int|null    $connection_id MySQL connection owning a Pro visit transaction.
 	 * @param string      $referrer_host Normalized Pro-only referrer host.
+	 * @param int         $weight Estimated views represented by this event.
 	 * @return int|false Rows inserted or false on error.
 	 */
-	public static function append_to_funnel( $post_id, $blog_id, $activate_counter = 11, $source = 0, $is_unique = null, $visited_at = null, $connection_id = null, $referrer_host = '' ) {
+	public static function append_to_funnel( $post_id, $blog_id, $activate_counter = 11, $source = 0, $is_unique = null, $visited_at = null, $connection_id = null, $referrer_host = '', $weight = 1 ) {
 		global $wpdb;
+		$has_weight = self::has_weight_schema();
+		$weight     = $has_weight ? max( 1, absint( $weight ) ) : 1;
 
 		if ( null !== $connection_id ) {
 			$table      = self::get_funnel_table();
 			$unique     = null === $is_unique ? -1 : (int) $is_unique;
 			$visited_at = null === $visited_at ? current_time( 'mysql' ) : $visited_at;
-			// Pro passes a referrer only after verifying the column; a missing column fails and rolls back.
-			if ( '' !== $referrer_host ) {
+			if ( $has_weight && '' !== $referrer_host ) {
+				$sql  = 'INSERT INTO %i (postnumber, blog_id, visited_at, activate_counter, source, weight, is_unique, referrer_host) SELECT %d, %d, %s, %d, %d, %d, IF(%d = -1, NULL, %d), %s WHERE CONNECTION_ID() = %d';
+				$args = array( $table, $post_id, $blog_id, $visited_at, $activate_counter, $source, $weight, $unique, $unique, $referrer_host, $connection_id );
+			} elseif ( $has_weight ) {
+				$sql  = 'INSERT INTO %i (postnumber, blog_id, visited_at, activate_counter, source, weight, is_unique) SELECT %d, %d, %s, %d, %d, %d, IF(%d = -1, NULL, %d) WHERE CONNECTION_ID() = %d';
+				$args = array( $table, $post_id, $blog_id, $visited_at, $activate_counter, $source, $weight, $unique, $unique, $connection_id );
+			} elseif ( '' !== $referrer_host && self::table_has_column( $table, 'referrer_host' ) ) {
 				$sql  = 'INSERT INTO %i (postnumber, blog_id, visited_at, activate_counter, source, is_unique, referrer_host) SELECT %d, %d, %s, %d, %d, IF(%d = -1, NULL, %d), %s WHERE CONNECTION_ID() = %d';
 				$args = array( $table, $post_id, $blog_id, $visited_at, $activate_counter, $source, $unique, $unique, $referrer_host, $connection_id );
 			} else {
@@ -1171,6 +1251,10 @@ class Database {
 			'source'           => (int) $source,
 		);
 		$formats = array( '%d', '%d', '%s', '%d', '%d' );
+		if ( $has_weight ) {
+			$data['weight'] = $weight;
+			$formats[]      = '%d';
+		}
 		if ( null !== $is_unique ) {
 			$data['is_unique'] = (int) $is_unique;
 			$formats[]         = '%d';
@@ -1219,6 +1303,10 @@ class Database {
 		$log_table             = self::get_log_table();
 		$daily_table           = self::get_table( true );
 		$full_table            = self::get_table( false );
+		$has_funnel_weight     = self::table_has_column( $funnel_table, 'weight' );
+		$has_log_weight        = self::table_has_column( $log_table, 'weight' );
+		$weight_sum            = $has_funnel_weight ? 'SUM(weight)' : 'COUNT(*)';
+		$feed_weight_sum       = $has_funnel_weight ? 'SUM(IF(source = 1, weight, 0))' : 'SUM(source = 1)';
 		$has_visitors          = self::table_has_column( $funnel_table, 'is_unique' )
 			&& self::table_has_column( $daily_table, 'visitors' )
 			&& self::table_has_column( $full_table, 'visitors' );
@@ -1253,7 +1341,7 @@ class Database {
 			Feed_Counts::reset_cache();
 			$with_feed         = Feed_Counts::is_enabled();
 			$feed_column       = $with_feed ? ', feedcnt' : '';
-			$feed_select       = $with_feed ? ', SUM(source = 1) AS feedcnt' : '';
+			$feed_select       = $with_feed ? ', ' . $feed_weight_sum . ' AS feedcnt' : '';
 			$daily_feed_update = $with_feed ? ", feedcnt = {$daily_table}.feedcnt + VALUES(feedcnt)" : '';
 			$full_feed_update  = $with_feed ? ", feedcnt = {$full_table}.feedcnt + VALUES(feedcnt)" : '';
 
@@ -1305,10 +1393,12 @@ class Database {
 				}
 			}
 
-			$r = $wpdb->query(
+			$log_columns = $has_log_weight && $has_funnel_weight ? ', weight' : '';
+			$log_select  = $has_log_weight && $has_funnel_weight ? ', weight' : '';
+			$r           = $wpdb->query(
 				$wpdb->prepare(
-					"INSERT INTO {$log_table} (postnumber, blog_id, visited_at, source)
-					 SELECT postnumber, blog_id, visited_at, source
+					"INSERT INTO {$log_table} (postnumber, blog_id, visited_at, source{$log_columns})
+					 SELECT postnumber, blog_id, visited_at, source{$log_select}
 					 FROM   {$source_table}
 					 WHERE  id <= %d{$blog_where}",
 					$max_id
@@ -1321,7 +1411,7 @@ class Database {
 			$r = $wpdb->query(
 				$wpdb->prepare(
 					"INSERT INTO {$daily_table} (postnumber, cntaccess, dp_date, blog_id{$feed_column}{$daily_visitors_column})
-					 SELECT postnumber, COUNT(*) AS cntaccess,
+					 SELECT postnumber, {$weight_sum} AS cntaccess,
 					        DATE_FORMAT(visited_at, '%%Y-%%m-%%d %%H:00:00') AS dp_date, blog_id{$feed_select}{$daily_visitors_select}
 					 FROM   {$source_table}
 					 WHERE  id <= %d AND activate_counter IN (10, 11){$blog_where}
@@ -1337,7 +1427,7 @@ class Database {
 			$r = $wpdb->query(
 				$wpdb->prepare(
 					"INSERT INTO {$full_table} (postnumber, cntaccess, blog_id{$feed_column}{$full_visitors_column})
-					 SELECT postnumber, COUNT(*) AS cntaccess, blog_id{$feed_select}{$full_visitors_select}
+					 SELECT postnumber, {$weight_sum} AS cntaccess, blog_id{$feed_select}{$full_visitors_select}
 					 FROM   {$source_table}
 					 WHERE  id <= %d AND activate_counter IN (1, 11){$blog_where}
 					 GROUP  BY postnumber, blog_id

@@ -20,7 +20,7 @@ Enabling maintenance will automatically delete old entries from the database tab
 
 ## Daily table retention period (Pro)
 
-Controls how many days of data are kept in the daily table (`wp_top_ten_daily`). The daily table stores one row per post per hour, so it stays relatively compact. The default is **180 days**.
+Controls how many days of data are kept in the daily table (`wp_top_ten_daily`). The table stores one row per post per hour, containing that hour's weighted view total. It stays relatively compact. The default is **180 days**.
 
 Enter a number of days and save. Enter `0` to fall back to the default. You can also override the default via **wp-config.php**:
 
@@ -38,9 +38,9 @@ add_filter( 'tptn_maintenance_days', function( $days ) {
 
 ## Visits log retention period (Pro)
 
-Controls how many days of raw visit rows are kept in the visits log table (`wp_top_ten_visits_log`). Unlike the daily table, the log stores **one row per individual page view** and grows proportionally to raw traffic: on a busy site it can accumulate millions of rows far faster than the daily table.
+Controls how many days of rows are kept in the visits log table (`wp_top_ten_visits_log`). The log stores one row per accepted tracker request, including its weight. When sampling is active, selected browser views are represented by weighted rows; skipped views create no row. Feed and other unsampled views are recorded individually. The log grows with the volume of recorded requests.
 
-Because log rows are already aggregated into the count tables within 2 minutes of being written, they serve only as an audit trail after that point. The default is **30 days**, which is deliberately shorter than the daily table's retention.
+After aggregation, each row's weighted count is reflected in the count tables, while the log remains available as an audit trail. The default retention is **30 days**, deliberately shorter than the daily table's.
 
 The same period applies to [external referrer](https://webberzone.com/support/knowledgebase/referrer-tracking-in-top-10/) counts, which are removed once they are older than the retention period.
 

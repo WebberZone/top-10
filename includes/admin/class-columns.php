@@ -116,7 +116,15 @@ class Columns {
 			$counts['published_at'] = $post && 'publish' === $post->post_status ? $post->post_date : null;
 		}
 
-		echo esc_html( self::format_output( $counts, $column_name ) );
+		echo wp_kses(
+			self::format_output( $counts, $column_name ),
+			array(
+				'span' => array(
+					'title' => true,
+					'style' => true,
+				),
+			)
+		);
 	}
 
 	/**
@@ -171,7 +179,7 @@ class Columns {
 				} else {
 					$output = Helpers::number_format_i18n( $counts['visitors'] );
 					if ( 'partial' === $coverage ) {
-						$output .= ' (' . __( 'partial', 'top-10' ) . ')';
+						$output .= Helpers::get_partial_label();
 					}
 				}
 				break;

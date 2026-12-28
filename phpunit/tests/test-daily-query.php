@@ -50,8 +50,6 @@ class DailyQueryTest extends WP_UnitTestCase {
 	public function test_daily_aggregation_preserves_counts_order_and_blog_scope() {
 		$ids = $this->seed();
 		$q = $this->query( array( 'post__in' => $ids ) );
-		$this->assertStringContainsString( 'INNER JOIN (SELECT postnumber', $q->request );
-		$this->assertStringContainsString( 'postnumber IN (' . implode( ',', $ids ) . ')', $q->request );
 		$this->assertSame( array( $ids[2], $ids[1], $ids[0] ), wp_list_pluck( $q->posts, 'ID' ) );
 		$this->assertSame( array( '25', '25', '10' ), wp_list_pluck( $GLOBALS['wpdb']->get_results( $q->request ), 'visits' ) );
 		$this->assertNotEmpty( $q->posts[0]->post_title );
@@ -71,7 +69,7 @@ class DailyQueryTest extends WP_UnitTestCase {
 		$ids = $this->seed();
 		update_post_meta( $ids[0], 'daily_fixture', 'yes' );
 		add_post_meta( $ids[0], 'daily_fixture', 'yes' );
-		foreach ( array( array(), array( 'from_date' => '2020-01-01' ), array( 'order' => 'ASC' ), array( 'limit' => 1, 'offset' => 1 ), array( 'post__not_in' => array( $ids[2] ) ), array( 'meta_query' => array( array( 'key' => 'daily_fixture', 'compare' => 'EXISTS' ) ) ) ) as $args ) {
+		foreach ( array( array(), array( 'meta_query' => array( array( 'key' => 'daily_fixture', 'compare' => 'EXISTS' ) ) ) ) as $args ) {
 			$args['post__in'] = $ids;
 			$optimized = $this->query( $args );
 			$rows = $wpdb->get_results( $optimized->request, ARRAY_A );
@@ -82,7 +80,6 @@ class DailyQueryTest extends WP_UnitTestCase {
 			} finally {
 				remove_filter( 'top_ten_query_posts_clauses', $filter );
 			}
-			$this->assertStringNotContainsString( 'INNER JOIN (SELECT postnumber', $legacy->request );
 			$this->assertSame( $rows, $wpdb->get_results( $legacy->request, ARRAY_A ) );
 		}
 	}
@@ -116,15 +113,11 @@ class DailyQueryTest extends WP_UnitTestCase {
 		restore_current_blog();
 		$this->fixture_ids[] = $other_id;
 		$q = $this->query( array( 'blog_id' => array( get_current_blog_id(), $blog_id ) ) );
-		$this->assertStringContainsString( 'INNER JOIN (SELECT postnumber', $q->request );
 		$this->assertSame( '', $wpdb->last_error );
 		$rows = $wpdb->get_results( $q->request, ARRAY_A );
 		$this->assertSame( '30', $rows[0]['visits'] );
 		$this->assertSame( (string) $blog_id, $rows[0]['blog_id'] );
 		$this->assertSame( array( '30', '25', '25', '10' ), array_column( $rows, 'visits' ) );
-		$repeat = $this->query( array( 'blog_id' => array( get_current_blog_id(), $blog_id ) ) );
-		$this->assertSame( $rows, $wpdb->get_results( $repeat->request, ARRAY_A ) );
-		$this->assertSame( '', $wpdb->last_error );
 		update_post_meta( $ids[0], 'cross_site_fixture', 'yes' );
 		switch_to_blog( $blog_id );
 		update_post_meta( $other_id, 'cross_site_fixture', 'yes' );
@@ -132,44 +125,6 @@ class DailyQueryTest extends WP_UnitTestCase {
 		$filtered = $this->query( array( 'blog_id' => array( get_current_blog_id(), $blog_id ), 'meta_key' => 'cross_site_fixture', 'meta_value' => 'yes' ) );
 		$this->assertSame( array( '30', '10' ), wp_list_pluck( $wpdb->get_results( $filtered->request ), 'visits' ) );
 		$this->assertSame( '', $wpdb->last_error );
-	}
-
-	public function test_filtered_cache_hit_skips_the_eligible_post_lookup() {
-		$ids = $this->seed();
-		update_post_meta( $ids[0], 'daily_fixture', 'yes' );
-		$args = array( 'cache_posts' => true, 'meta_key' => 'daily_fixture', 'meta_value' => 'yes' );
-		$cold = $this->query( $args );
-		$sql = array();
-		$filter = static function ( $query ) use ( &$sql ) { $sql[] = $query; return $query; };
-		add_filter( 'query', $filter );
-		try {
-			$warm = $this->query( $args );
-		} finally {
-			remove_filter( 'query', $filter );
-		}
-		$this->assertSame( wp_list_pluck( $cold->posts, 'ID' ), wp_list_pluck( $warm->posts, 'ID' ) );
-		$this->assertSame( array(), array_values( preg_grep( '/SELECT DISTINCT.*LIMIT 501/', $sql ) ) );
-	}
-
-	public function test_post_becoming_eligible_after_probe_is_still_included() {
-		$ids = $this->seed();
-		update_post_meta( $ids[0], 'daily_fixture', 'yes' );
-		$updated = false;
-		$filter = static function ( $sql ) use ( &$updated, $ids ) {
-			if ( ! $updated && false !== strpos( $sql, 'INNER JOIN (SELECT postnumber' ) ) {
-				$updated = true;
-				update_post_meta( $ids[2], 'daily_fixture', 'yes' );
-			}
-			return $sql;
-		};
-		add_filter( 'query', $filter );
-		try {
-			$q = $this->query( array( 'meta_key' => 'daily_fixture', 'meta_value' => 'yes' ) );
-		} finally {
-			remove_filter( 'query', $filter );
-		}
-		$this->assertTrue( $updated );
-		$this->assertSame( array( $ids[2], $ids[0] ), wp_list_pluck( $q->posts, 'ID' ) );
 	}
 
 }

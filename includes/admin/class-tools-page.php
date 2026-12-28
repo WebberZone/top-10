@@ -98,7 +98,7 @@ class Tools_Page {
 	 */
 	public function admin_enqueue_scripts( $hook ) {
 		if ( $hook === $this->parent_id ) {
-			Dialog::enqueue_assets();
+			Dialog::enqueue_assets( Settings::get_dialog_strings() );
 			wp_enqueue_script( 'top-ten-admin-js' );
 			wp_enqueue_style( 'top-ten-admin-css' );
 			wp_enqueue_style( 'wp-spinner' );
@@ -154,9 +154,22 @@ class Tools_Page {
 		/* Truncate overall posts table */
 		if ( isset( $_POST['tptn_reset_overall'] ) && check_admin_referer( 'tptn-tools-settings' ) ) {
 			if ( ! is_multisite() || $network_wide ) {
-				Database::truncate_table( Database::get_table( false ) );
+				if ( false !== Database::truncate_table( Database::get_table( false ) ) ) {
+					do_action(
+						'tptn_delete_counts',
+						array(
+							'daily'   => false,
+							'blog_id' => null,
+						)
+					);
+				}
 			} else {
-				Counter::delete_counts( array( 'daily' => false ) );
+				Counter::delete_counts(
+					array(
+						'daily'   => false,
+						'blog_id' => get_current_blog_id(),
+					)
+				);
 			}
 			Dashboard_Widgets::clear_network_dashboard_cache();
 			add_settings_error( 'tptn-notices', '', esc_html__( 'Top 10 popular posts reset', 'top-10' ), 'updated' );
@@ -165,9 +178,22 @@ class Tools_Page {
 		/* Truncate daily posts table */
 		if ( isset( $_POST['tptn_reset_daily'] ) && check_admin_referer( 'tptn-tools-settings' ) ) {
 			if ( ! is_multisite() || $network_wide ) {
-				Database::truncate_table( Database::get_table( true ) );
+				if ( false !== Database::truncate_table( Database::get_table( true ) ) ) {
+					do_action(
+						'tptn_delete_counts',
+						array(
+							'daily'   => true,
+							'blog_id' => null,
+						)
+					);
+				}
 			} else {
-				Counter::delete_counts( array( 'daily' => true ) );
+				Counter::delete_counts(
+					array(
+						'daily'   => true,
+						'blog_id' => get_current_blog_id(),
+					)
+				);
 			}
 			Dashboard_Widgets::clear_network_dashboard_cache();
 			add_settings_error( 'tptn-notices', '', esc_html__( 'Top 10 daily popular posts reset', 'top-10' ), 'updated' );
@@ -377,21 +403,36 @@ class Tools_Page {
 						</p>
 						<p>
 							<?php
+							if ( $network_wide ) {
+								$reset_overall_confirm = __( 'Are you sure you want to reset popular posts across the network?', 'top-10' );
+								$reset_overall_label   = __( 'Reset Popular Posts Across Network', 'top-10' );
+							} else {
+								$reset_overall_confirm = __( 'Are you sure you want to reset the popular posts for this site?', 'top-10' );
+								$reset_overall_label   = __( 'Reset Popular Posts', 'top-10' );
+							}
+							$reset_cancel_label = __( 'Cancel', 'top-10' );
 							printf(
 								'<button name="tptn_reset_overall" type="submit" id="tptn_reset_overall" class="button button-secondary" style="color:#fff;background-color: #a00;border-color: #900;" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" disabled data-wz-enable-with-js>%2$s</button>',
-								esc_attr__( $network_wide ? 'Are you sure you want to reset popular posts across the network?' : 'Are you sure you want to reset the popular posts for this site?', 'top-10' ),
-								esc_attr__( $network_wide ? 'Reset Popular Posts Across Network' : 'Reset Popular Posts', 'top-10' ),
-								esc_attr__( 'Cancel', 'top-10' )
+								esc_attr( $reset_overall_confirm ),
+								esc_attr( $reset_overall_label ),
+								esc_attr( $reset_cancel_label )
 							);
 							?>
 						</p>
 						<p>
 							<?php
+							if ( $network_wide ) {
+								$reset_daily_confirm = __( 'Are you sure you want to reset daily popular posts across the network?', 'top-10' );
+								$reset_daily_label   = __( 'Reset Daily Popular Posts Across Network', 'top-10' );
+							} else {
+								$reset_daily_confirm = __( 'Are you sure you want to reset the daily popular posts for this site?', 'top-10' );
+								$reset_daily_label   = __( 'Reset Daily Popular Posts', 'top-10' );
+							}
 							printf(
 								'<button name="tptn_reset_daily" type="submit" id="tptn_reset_daily" class="button button-secondary" style="color:#fff;background-color: #a00;border-color: #900;" data-wz-confirm="%1$s" data-wz-confirm-title="%2$s?" data-wz-confirm-label="%2$s" data-wz-cancel-label="%3$s" data-wz-confirm-destructive="true" disabled data-wz-enable-with-js>%2$s</button>',
-								esc_attr__( $network_wide ? 'Are you sure you want to reset daily popular posts across the network?' : 'Are you sure you want to reset the daily popular posts for this site?', 'top-10' ),
-								esc_attr__( $network_wide ? 'Reset Daily Popular Posts Across Network' : 'Reset Daily Popular Posts', 'top-10' ),
-								esc_attr__( 'Cancel', 'top-10' )
+								esc_attr( $reset_daily_confirm ),
+								esc_attr( $reset_daily_label ),
+								esc_attr( $reset_cancel_label )
 							);
 							?>
 						</p>

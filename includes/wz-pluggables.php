@@ -14,38 +14,40 @@ if ( ! function_exists( 'wz_more_recurrences' ) ) :
 	 * @return  array Filtered array with new schedules
 	 */
 	function wz_more_recurrences( $schedules ) {
+		$translations_ready = did_action( 'init' );
+
 		// Add a 'weekly' interval.
 		$schedules['weekly']        = array(
 			'interval' => WEEK_IN_SECONDS,
-			'display'  => __( 'Once Weekly', 'top-10' ),
+			'display'  => $translations_ready ? __( 'Once Weekly', 'top-10' ) : 'Once Weekly',
 		);
 		$schedules['fortnightly']   = array(
 			'interval' => 2 * WEEK_IN_SECONDS,
-			'display'  => __( 'Once Fortnightly', 'top-10' ),
+			'display'  => $translations_ready ? __( 'Once Fortnightly', 'top-10' ) : 'Once Fortnightly',
 		);
 		$schedules['monthly']       = array(
 			'interval' => 30 * DAY_IN_SECONDS,
-			'display'  => __( 'Once Monthly', 'top-10' ),
+			'display'  => $translations_ready ? __( 'Once Monthly', 'top-10' ) : 'Once Monthly',
 		);
 		$schedules['quarterly']     = array(
 			'interval' => 90 * DAY_IN_SECONDS,
-			'display'  => __( 'Once quarterly', 'top-10' ),
+			'display'  => $translations_ready ? __( 'Once quarterly', 'top-10' ) : 'Once quarterly',
 		);
 		$schedules['one_minute']    = array(
 			'interval' => MINUTE_IN_SECONDS,
-			'display'  => __( 'Every Minute', 'top-10' ),
+			'display'  => $translations_ready ? __( 'Every Minute', 'top-10' ) : 'Every Minute',
 		);
 		$schedules['two_minutes']   = array(
 			'interval' => 2 * MINUTE_IN_SECONDS,
-			'display'  => __( 'Every 2 Minutes', 'top-10' ),
+			'display'  => $translations_ready ? __( 'Every 2 Minutes', 'top-10' ) : 'Every 2 Minutes',
 		);
 		$schedules['three_minutes'] = array(
 			'interval' => 3 * MINUTE_IN_SECONDS,
-			'display'  => __( 'Every 3 Minutes', 'top-10' ),
+			'display'  => $translations_ready ? __( 'Every 3 Minutes', 'top-10' ) : 'Every 3 Minutes',
 		);
 		$schedules['five_minutes']  = array(
 			'interval' => 5 * MINUTE_IN_SECONDS,
-			'display'  => __( 'Every 5 Minutes', 'top-10' ),
+			'display'  => $translations_ready ? __( 'Every 5 Minutes', 'top-10' ) : 'Every 5 Minutes',
 		);
 		return $schedules;
 	}

@@ -31,6 +31,8 @@ Top 10 is free to use and packed with features right out of the box. The Pro upg
 | **Tracking & Performance** |  |  |
 | Standard AJAX tracker | ✅ | ✅ |
 | Buffered visit tracking (funnel table) | ✅ | ✅ |
+| Count a view only after engagement | ✅ | ✅ |
+| Visit sampling (estimated view totals) | ❌ | ✅ |
 | Koko Analytics as the data source | ✅ | ✅ |
 | Fast tracker (lightweight PHP endpoint) | ❌ | ✅ |
 | High-traffic tracker (zero WordPress load) | ❌ | ✅ |

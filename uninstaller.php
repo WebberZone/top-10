@@ -60,20 +60,26 @@ if ( ! empty( $tptn_settings['uninstall_clean_tables'] ) ) {
 
 // Delete data across multisite or single site.
 if ( is_multisite() ) {
-
-	$sites = get_sites(
-		array(
-			'archived' => 0,
-			'spam'     => 0,
-			'deleted'  => 0,
-		)
-	);
-
-	foreach ( $sites as $site ) {
-		switch_to_blog( (int) $site->blog_id );
-		tptn_delete_data();
-		restore_current_blog();
-	}
+	$offset = 0;
+	do {
+		$site_ids   = get_sites(
+			array(
+				'archived' => 0,
+				'spam'     => 0,
+				'deleted'  => 0,
+				'fields'   => 'ids',
+				'number'   => 100,
+				'offset'   => $offset,
+			)
+		);
+		$site_count = count( $site_ids );
+		foreach ( $site_ids as $site_id ) {
+			switch_to_blog( (int) $site_id );
+			tptn_delete_data();
+			restore_current_blog();
+		}
+		$offset += $site_count;
+	} while ( 100 === $site_count );
 } else {
 	tptn_delete_data();
 }
@@ -85,7 +91,6 @@ if ( is_multisite() ) {
  */
 function tptn_delete_data() {
 	global $wpdb;
-
 	$settings = get_option( 'tptn_settings' );
 
 	if ( $settings['uninstall_clean_options'] ) {

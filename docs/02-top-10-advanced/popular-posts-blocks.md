@@ -47,11 +47,11 @@ The block lets you preview the popular posts directly in the block editor. You c
 | Show count | Toggle | Display the number of views alongside the post title. |
 | Styles | Dropdown | You can choose from various styles to display popular posts. The free version of Top 10 offers three styles: No Styles, Text Only, and Left Thumbnails. The pro version adds an extra style to display posts in a grid. Selecting "Text only" changes the Thumbnail location option below to "No thumbnail". |
 | Thumbnail location | Dropdown | This provides four self-explanatory options. "Before title", "After title", "Only thumbnail", "No thumbnail". Selecting "No thumbnail" will change the above option for Styles to "Text only". |
-| Other attributes | Textarea field | Enter other attributes in a URL-style string-query. It supports any of the plugin's global settings e.g. `post_types=post,page&link_nofollow=1&exclude_post_ids=5,6`. |
+| Other attributes | Textarea field | Enter other attributes in a URL-style string-query. It supports any of the plugin's global settings e.g. `post_types=post,page&link_nofollow=1&exclude_post_ids=5,6`. From 4.7.7, [some custom field, password and date conditions are ignored](https://webberzone.com/support/knowledgebase/top-10-shortcodes/). |
 
 ### Pro Settings
 
-Top 10 Pro users will see an additional section in the block settings sidebar that allows them to save the existing block settings as default or clear the defaults.
+Top 10 Pro users with the `manage_options` capability (administrators by default) see an additional section in the block settings sidebar. It saves the current block settings as the site-wide default, or clears the defaults. The section needs **REST API endpoints** to be enabled. Saving defaults has been limited to these users since 4.6.3.
 
 ## Top 10 Popular Posts: Advanced block *(Pro only)*
 
@@ -112,6 +112,10 @@ The Query Loop block allows you to customize the query that will be used to retr
 - **Order**: Toggle between Ascending and Descending.
 - **Filters: Taxonomy**: Filter the results by specific taxonomies (e.g., category, tag).
 - **Filters: Authors**: Filter the results by specific authors.
+
+From Top 10 4.7.7, custom-field conditions in this block accept only [allowed custom fields](https://webberzone.com/support/knowledgebase/top-10-shortcodes/). Conditions on other fields are ignored.
+
+The editor preview is stricter for users without the `manage_options` capability. It applies a condition only when the field is also registered with `show_in_rest` for every post type in the query, so the preview can differ from the front end.
 
 ### 2. Customize the Layout
 

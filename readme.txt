@@ -1,8 +1,8 @@
 === WebberZone Top 10 — Popular Posts ===
 Tags: popular posts, post views, page views, most viewed posts, popular posts widget
 Contributors: webberzone, ajay
-Donate link: https://wzn.io/donate-wz
-Stable tag: 4.7.7
+Donate link: https://webberzone.com/go/donate-wz
+Stable tag: 4.8.0
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -56,7 +56,8 @@ Top 10 also offers thumbnails with fallbacks, flexible display options and a bui
 
 = Privacy and GDPR =
 
-Top 10 does not use tracking cookies. The Free plugin does not store IP addresses or user agents. Top 10 Pro can optionally measure daily unique visitors by hashing the request IP address and user agent with a rotating daily salt and a post-specific value. The raw IP address and user agent are used only during the request and are not stored. Pro marker storage is capped per site and day; reports identify periods with incomplete or unavailable coverage. Review your site's privacy information for the features you enable. This description does not determine your site's legal obligations.
+Top 10 does not use tracking cookies. The Free plugin does not store IP addresses or user agents. Top 10 Pro can optionally measure daily unique visitors by hashing the request IP address and user agent with a rotating daily salt and a post-specific value. The raw IP address and user agent are used only during the request and are not stored. Pro marker storage is capped per site and day; reports identify periods with incomplete or unavailable coverage.
+
 
 You are responsible for ensuring GDPR compliance on your website.
 
@@ -124,6 +125,8 @@ For tracker types and how to change the interval, see [Trackers in Top 10](https
 
 Yes. Views are recorded by a JavaScript tracker, so cached pages are still counted. Top 10 Pro can also lazy-load popular posts lists so cached pages show fresh lists.
 
+Top 10 Pro can optionally sample eligible views and estimate totals. Sampling is off by default and does not apply while unique visitor tracking is enabled. Purge page and CDN caches after changing the sampling rate.
+
 = Can I import views from WordPress Popular Posts? =
 
 Yes. Go to Top 10 → Import/Export and use the WordPress Popular Posts importer. The WordPress Popular Posts tables must still be in your database.
@@ -149,6 +152,28 @@ No. Top 10 tracks page views and displays popular posts. It is not designed to r
 Report security bugs through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/top-10). The Patchstack team helps validate, triage and handle any security vulnerabilities.
 
 == Changelog ==
+
+= 4.8.0 =
+
+**Added**
+
+* Opt in under Counter/Tracker to count post views after a trusted interaction or three cumulative visible seconds, helping filter some automated and very short visits.
+* [Pro] Multisite WP-CLI commands accept `--site-url` to target a site by its URL.
+* [Pro] Optional visit sampling estimates browser view totals with Query, AJAX, and REST trackers. It is off by default and pauses while unique visitor tracking is enabled.
+
+**Changed**
+
+* Selected admin notices can now appear on network admin screens.
+* Web tracker responses now distinguish recorded, queued, skipped, and failed visits.
+* Hovering "(partial)" on unique visitor counts explains when coverage started and why counts may be incomplete.
+
+**Fixed**
+
+* Block `other_attributes` no longer lose every parameter after the first when the post was saved by a user without the `unfiltered_html` capability.
+* Cron schedule labels no longer trigger translations before the `init` action.
+* Cached popular post lists could display another list's title, styling, or context-specific results.
+* Tools reset database button labels and confirmations were missing from the `top-10` translation template.
+* Settings search, file upload, thumbnail reset, and shared confirmation dialog strings could not be translated through `top-10`.
 
 = 4.7.7 =
 
@@ -241,5 +266,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.7 =
-Security release. Hardens the Query Loop preview, shortcodes and blocks. Update recommended.
+= 4.8.0 =
+Engagement-based view tracking is off by default. Enable it under Counter/Tracker to filter some automated and very short visits.

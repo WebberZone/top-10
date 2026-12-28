@@ -43,6 +43,7 @@ These flags work across most commands.
 | `--force` | Skip the interactive confirmation prompt on destructive commands. |
 | `--network` | Run the command for every site in a WordPress multisite network. |
 | `--blog-id=<id>` | Target a specific site in a multisite network. |
+| `--site-url=<url>` | Target a specific site by its URL in a multisite network, from Top 10 4.8.0. Only some commands accept it: check `wp help top10 <command>`. For the others, use WP-CLI's global `--url=<url>`. |
 | `--format=<format>` | Output format: `table` (default), `json`, `csv`, `yaml`, `ids`, `count`. |
 
 ## `wp top10 cache`
@@ -140,6 +141,8 @@ wp top10 counts import counts-with-urls.csv --use-urls
 wp top10 counts import counts.csv --blog-id=3
 ```
 
+On multisite, a row's **Blog ID** column decides which site receives it, even if you pass `--url` or `--blog-id`. Those options only set the default site for rows without a Blog ID.
+
 | Option | Default | Description |
 | --- | --- | --- |
 | `--table=<table>` | auto | Override table detection: `overall` or `daily`. |
@@ -199,7 +202,7 @@ wp top10 db status --network
 
 ### `add-feed-columns`: enable separate feed view counts
 
-Adds the `feedcnt` column to the count tables and enables separate feed view counts. Top 10 adds this column instantly during the upgrade where the database server supports it. Use this command when it could not, which the Tools screen also reports. The tables are altered online where the server supports it, and historical feed views are then imported from the visits log in the background.
+Adds the `feedcnt` column to the count tables and enables separate feed view counts. Top 10 adds this column instantly during the upgrade where the database server supports it. Use this command when it could not, which the Tools screen also reports. The tables are altered online where the server supports it, and historical feed views are then imported from the visits log in the background. On multisite, the count tables and this setting are shared by the whole network.
 
 ```bash
 wp top10 db add-feed-columns
@@ -396,7 +399,7 @@ wp top10 settings import settings.json --dry-run
 
 ### `copy`: copy settings between sites (multisite only)
 
-Copies all Top 10 settings from a source site to one or more destination sites. The source is excluded from the destination list automatically.
+Copies all Top 10 settings from a source site to one or more destination sites. The source is excluded from the destination list automatically. The source is the current site (select it with `--url`) unless you pass `--source`. Choose the destinations with `--destination`.
 
 ```bash
 # Copy from current site to site 3

@@ -12,7 +12,9 @@ featured_image: "https://webberzone.com/wp-content/uploads/2016/12/Top-10-Counte
 
 [toc]
 
-The **Counter and Tracker options** is the second tab in the Top 10 settings page and allows you to tweak the counter and tracker.
+The **Counter and Tracker options** is the third tab in the Top 10 settings page and allows you to tweak the counter and tracker.
+
+The settings for the view columns in the Posts and Pages screens, **Display admin columns** and **Show views to non-admins**, are on the [General tab](https://webberzone.com/support/knowledgebase/top-10-settings-general-options/).
 
 ## Counter settings
 
@@ -81,6 +83,24 @@ All tracker types share the same underlying recording mechanism, set by **Tracki
 - **Fast Tracker**: a standalone PHP endpoint that loads a minimal WordPress environment, reducing server overhead per tracked visit.
 - **High-traffic Tracker**: bypasses WordPress entirely using a pre-generated config file. Requires generating the config from the Settings page before use.
 
+### Sample recorded views *(Pro only)*
+
+Choose how many eligible browser views to record. **Off** records every eligible view and is the default. At **1 in 10**, the browser makes one independent draw after the usual eligibility checks. A selected view sends the existing tracker request and is weighted to estimate the total. A skipped view sends no tracking request. Available rates are 1 in 2, 1 in 5, 1 in 10, 1 in 20, 1 in 50, and 1 in 100. Sampling applies to the Query, AJAX, and REST trackers when Pro entitlement is active and weighted storage is verified. Fast and High-traffic trackers record every eligible view.
+
+The server accepts a sampled weight only when it matches the site's configured rate. Feed and other non-browser views remain exact. If referrer tracking is enabled, its browser view totals are sampled along with post counts. Sampled totals are estimates, not exact counts. Random variation means they can differ from the actual number of views, especially for posts with few views. If Pro entitlement is inactive or weighted storage is not verified, browser views are counted exactly.
+
+Purge page and CDN caches after enabling sampling, changing its rate, or turning it off. Cached pages can contain an older rate until you purge them.
+
+Sampling is paused while **Count unique visitors** is enabled. Unique visitor tracking needs each eligible view, so Top 10 records every eligible view during that time. On multisite, configure sampling separately for each site.
+
+### Count a view only after engagement
+
+Enable this option to count a view after a trusted interaction or after the page has been visible for the configured time. This can reduce counts from link scanners and other automated visits. It can also exclude legitimate visits that end before either condition is met. This option is off by default for new and existing installations.
+
+### Visible time before counting a view
+
+Set the number of visible seconds required before a view is counted when **Count a view only after engagement** is enabled. The default is 3 seconds, and the allowed range is 0 to 60 seconds. Time spent in a hidden tab does not count toward the threshold. Set this to 0 to count as soon as the page is visible. A trusted pointer, touch, keyboard, or wheel interaction counts the view immediately.
+
 ### Tracking method
 
 Funnel tracking buffers views in a staging table that is merged into the count tables by a background job every few minutes and is recommended for most sites. Switch to Legacy tracking if view counts are not updating on your site, e.g. when WP-Cron is disabled or unreliable. Legacy tracking does not populate the visits log table. The Fast and High-traffic trackers respect this setting; regenerate the High-traffic config file after changing it.
@@ -113,17 +133,9 @@ Turn on posts for Admins, Editors or Authors of their own posts. If the current
 
 Uncheck to stop tracking logged in users. Only logged out visitors will be tracked if this is disabled. Unchecking this will override the above setting.
 
-### Page views in admin
-
-Adds three columns called Total Views, Custom period Views and Views to All Posts and All Pages. The middle column label is dynamic: it shows **Daily Views** when the custom period is set to 1 day, or **Custom (N days) Views** when the range is longer. You can selectively disable these by pulling down the Screen Options from the top right of the respective screens.
-
-### Show views to non-admins
-
-If you disable this then non-admins won't see the above columns or browse the Popular Posts screen under the Top 10 admin menu.
-
 ### Do not track bots
 
-Enable this to exclude requests Top 10 identifies as bots. Detection uses the browser identification sent with the request and can miss bots that imitate a browser. In 4.7.2, the Fast and High-traffic trackers return `403` when the bot filter rejects a tracking request. See [Trackers in Top 10](https://webberzone.com/support/knowledgebase/trackers-in-top-10/#read-tracker-responses).
+Enable this to exclude requests Top 10 identifies as bots. Detection uses the browser identification sent with the request and can miss bots that imitate a browser. The trackers return `403` when the bot filter rejects a tracking request. The Fast and High-traffic trackers do this from 4.7.2, and the REST API, Query variable and Ajaxurl trackers from 4.8.0. See [Trackers in Top 10](https://webberzone.com/support/knowledgebase/trackers-in-top-10/#read-tracker-responses).
 
 ### Debug mode
 

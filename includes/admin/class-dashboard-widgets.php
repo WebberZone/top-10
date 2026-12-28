@@ -275,7 +275,7 @@ class Dashboard_Widgets {
 		}
 
 		$output = ' · ' . Helpers::number_format_i18n( $result[ $visitor_key ] ) . ' ' . __( 'visitors', 'top-10' );
-		return 'partial' === $coverage ? $output . ' (' . __( 'partial', 'top-10' ) . ')' : $output;
+		return 'partial' === $coverage ? $output . Helpers::get_partial_label( $blog_id ) : $output;
 	}
 
 	/**

@@ -128,22 +128,34 @@ class Settings {
 	 */
 	public function get_translation_strings() {
 		$strings = array(
-			'page_header'          => esc_html__( 'Top 10 Settings', 'top-10' ),
-			'reset_message'        => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'top-10' ),
-			'success_message'      => esc_html__( 'Settings updated.', 'top-10' ),
-			'save_changes'         => esc_html__( 'Save Changes', 'top-10' ),
-			'reset_settings'       => esc_html__( 'Reset all settings', 'top-10' ),
-			'reset_button_confirm' => esc_html__( 'Do you really want to reset all these settings to their default values?', 'top-10' ),
-			'reset_button_title'   => __( 'Reset settings?', 'top-10' ),
-			'reset_confirm_label'  => __( 'Reset all settings', 'top-10' ),
-			'cancel_label'         => __( 'Cancel' ),
-			'modified_field'       => esc_html__( 'Modified from default setting', 'top-10' ),
-			'modified_legend'      => esc_html__( 'Setting modified from its default value', 'top-10' ),
-			'default_label'        => esc_html__( 'Default', 'top-10' ),
-			'default_none'         => esc_html__( 'None', 'top-10' ),
-			'repeater_move_up'     => esc_html__( 'Move item up', 'top-10' ),
-			'repeater_move_down'   => esc_html__( 'Move item down', 'top-10' ),
-			'repeater_remove_item' => esc_html__( 'Remove item', 'top-10' ),
+			'page_header'           => esc_html__( 'Top 10 Settings', 'top-10' ),
+			'reset_message'         => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'top-10' ),
+			'success_message'       => esc_html__( 'Settings updated.', 'top-10' ),
+			'save_changes'          => esc_html__( 'Save Changes', 'top-10' ),
+			'reset_settings'        => esc_html__( 'Reset all settings', 'top-10' ),
+			'reset_button_confirm'  => esc_html__( 'Do you really want to reset all these settings to their default values?', 'top-10' ),
+			'reset_button_title'    => __( 'Reset settings?', 'top-10' ),
+			'reset_confirm_label'   => __( 'Reset all settings', 'top-10' ),
+			'cancel_label'          => esc_html__( 'Cancel', 'top-10' ),
+			'button_label'          => esc_html__( 'Choose File', 'top-10' ),
+			'previous_saved'        => esc_html__( 'Previously saved', 'top-10' ),
+			'repeater_new_item'     => esc_html__( 'New Item', 'top-10' ),
+			'repeater_move_up'      => esc_html__( 'Move item up', 'top-10' ),
+			'repeater_move_down'    => esc_html__( 'Move item down', 'top-10' ),
+			'repeater_remove_item'  => esc_html__( 'Remove item', 'top-10' ),
+			'required_label'        => esc_html__( 'Required', 'top-10' ),
+			/* translators: %s: Search query. */
+			'tom_select_no_results' => __( 'No results found for "%s"', 'top-10' ),
+			'search_placeholder'    => esc_attr__( 'Search settings', 'top-10' ),
+			'search_no_results'     => esc_html__( 'No settings found. Try a different search term.', 'top-10' ),
+			'search_clear'          => esc_attr__( 'Clear search', 'top-10' ),
+			'search_results_single' => esc_html__( '%d setting found.', 'top-10' ),
+			'search_results_plural' => esc_html__( '%d settings found.', 'top-10' ),
+			'search_matches_label'  => esc_html__( 'matching settings', 'top-10' ),
+			'modified_field'        => esc_html__( 'Modified from default setting', 'top-10' ),
+			'modified_legend'       => esc_html__( 'Setting modified from its default value', 'top-10' ),
+			'default_label'         => esc_html__( 'Default', 'top-10' ),
+			'default_none'          => esc_html__( 'None', 'top-10' ),
 		);
 
 		/**
@@ -154,6 +166,31 @@ class Settings {
 		 * @param array $strings Translation strings.
 		 */
 		return apply_filters( self::$prefix . '_translation_strings', $strings );
+	}
+
+	/**
+	 * Translation strings for the shared dialog script.
+	 *
+	 * @since 4.8.0
+	 *
+	 * @return array Dialog UI strings.
+	 */
+	public static function get_dialog_strings() {
+		$strings = array(
+			'cancel'      => __( 'Cancel', 'top-10' ),
+			'close'       => __( 'Close', 'top-10' ),
+			'continue'    => __( 'Continue', 'top-10' ),
+			'unavailable' => __( 'Something went wrong.', 'top-10' ),
+		);
+
+		/**
+		 * Filter dialog UI strings localized for wz-dialog-v1.
+		 *
+		 * @since 4.8.0
+		 *
+		 * @param array $strings Dialog UI strings.
+		 */
+		return apply_filters( self::$prefix . '_dialog_strings', $strings );
 	}
 
 	/**
@@ -277,6 +314,9 @@ class Settings {
 			'tracker_header'                 => '',
 			'trackers'                       => 'overall,daily',
 			'tracker_type'                   => 'query_based',
+			'track_engagement'               => 0,
+			'engagement_dwell_time'          => 3,
+			'visit_sampling_rate'            => 1,
 			'tracking_method'                => 'funnel',
 			'tracker_all_pages'              => 0,
 			'track_sitewide'                 => 0,
@@ -541,13 +581,13 @@ class Settings {
 	 */
 	public static function settings_counter() {
 		$settings = array(
-			'counter_header'       => array(
+			'counter_header'        => array(
 				'id'   => 'counter_header',
 				'name' => '<h3>' . esc_html__( 'Counter settings', 'top-10' ) . '</h3>',
 				'desc' => '',
 				'type' => 'header',
 			),
-			'add_to'               => array(
+			'add_to'                => array(
 				'id'      => 'add_to',
 				'name'    => esc_html__( 'Display number of views on', 'top-10' ) . ':',
 				/* translators: 1: Code. */
@@ -564,7 +604,7 @@ class Settings {
 					'other_archives'    => esc_html__( 'Other archives', 'top-10' ),
 				),
 			),
-			'count_disp_form'      => array(
+			'count_disp_form'       => array(
 				'id'      => 'count_disp_form',
 				'name'    => esc_html__( 'Format to display the post views', 'top-10' ),
 				/* translators: 1: Opening a tag, 2: Closing a tag, 3: Opening code tage, 4. Closing code tag. */
@@ -572,21 +612,21 @@ class Settings {
 				'type'    => 'textarea',
 				'default' => 'Visited %totalcount% times, %dailycount% visit(s) today',
 			),
-			'count_disp_form_zero' => array(
+			'count_disp_form_zero'  => array(
 				'id'      => 'count_disp_form_zero',
 				'name'    => esc_html__( 'No visits text', 'top-10' ),
 				'desc'    => esc_html__( "This text is displayed when there are no hits for the post and it isn't a single page. For example, if you display post views on the Homepage or Archives, this text will be used. To override this, simply enter the same text as the above option.", 'top-10' ),
 				'type'    => 'textarea',
 				'default' => 'No visits yet',
 			),
-			'number_format_count'  => array(
+			'number_format_count'   => array(
 				'id'      => 'number_format_count',
 				'name'    => esc_html__( 'Number format post count', 'top-10' ),
 				'desc'    => esc_html__( 'Activating this option will convert the post counts into a number format based on the locale', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'number_format_style'  => array(
+			'number_format_style'   => array(
 				'id'      => 'number_format_style',
 				'name'    => esc_html__( 'Number format style', 'top-10' ),
 				'desc'    => esc_html__( 'Select Abbreviated to display large view counts in a compact form, e.g. 1.2k or 3.4M, wherever counts are displayed. Full displays the complete number.', 'top-10' ),
@@ -597,20 +637,20 @@ class Settings {
 					'abbreviated' => esc_html__( 'Abbreviated (1.2k, 3.4M)', 'top-10' ),
 				),
 			),
-			'daily_midnight'       => array(
+			'daily_midnight'        => array(
 				'id'      => 'daily_midnight',
 				'name'    => esc_html__( 'Start daily counts at midnight', 'top-10' ),
 				'desc'    => esc_html__( 'The daily counter displays visits starting at midnight. This option is enabled by default, similar to most standard counters. If you disable this option, you can use the hourly setting in the next option.', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'range_desc'           => array(
+			'range_desc'            => array(
 				'id'   => 'range_desc',
 				'name' => esc_html__( 'Default custom period range', 'top-10' ),
 				'desc' => esc_html__( 'The following two options let you set the default range for the custom period. This can be overridden in the widget settings.', 'top-10' ),
 				'type' => 'descriptive_text',
 			),
-			'daily_range'          => array(
+			'daily_range'           => array(
 				'id'      => 'daily_range',
 				'name'    => esc_html__( 'Day(s)', 'top-10' ),
 				'desc'    => '',
@@ -619,7 +659,7 @@ class Settings {
 				'min'     => '0',
 				'size'    => 'small',
 			),
-			'hour_range'           => array(
+			'hour_range'            => array(
 				'id'      => 'hour_range',
 				'name'    => esc_html__( 'Hour(s)', 'top-10' ),
 				'desc'    => '',
@@ -629,21 +669,21 @@ class Settings {
 				'max'     => '23',
 				'size'    => 'small',
 			),
-			'dynamic_post_count'   => array(
+			'dynamic_post_count'    => array(
 				'id'      => 'dynamic_post_count',
 				'name'    => esc_html__( 'Always display latest post count', 'top-10' ),
 				'desc'    => esc_html__( 'This option uses JavaScript and will increase your page load time. Turn this off if you are not using caching plugins or are OK with displaying older cached counts.', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => false,
 			),
-			'exclude_on_post_ids'  => array(
+			'exclude_on_post_ids'   => array(
 				'id'      => 'exclude_on_post_ids',
 				'name'    => esc_html__( 'Exclude display on these post IDs', 'top-10' ),
 				'desc'    => esc_html__( 'Comma-separated list of post or page IDs to exclude displaying the top posts on. e.g. 188,320,500', 'top-10' ),
 				'type'    => 'numbercsv',
 				'default' => '',
 			),
-			'data_mode'            => array(
+			'data_mode'             => array(
 				'id'      => 'data_mode',
 				'name'    => esc_html__( 'Data source', 'top-10' ),
 				'desc'    => self::get_data_mode_description(),
@@ -651,13 +691,13 @@ class Settings {
 				'default' => Koko_Analytics::MODE_TOP10,
 				'options' => self::get_data_modes(),
 			),
-			'tracker_header'       => array(
+			'tracker_header'        => array(
 				'id'   => 'tracker_header',
 				'name' => '<h3>' . esc_html__( 'Tracker settings', 'top-10' ) . '</h3>',
 				'desc' => '',
 				'type' => 'header',
 			),
-			'trackers'             => array(
+			'trackers'              => array(
 				'id'      => 'trackers',
 				'name'    => esc_html__( 'Enable trackers', 'top-10' ),
 				/* translators: 1: Code. */
@@ -669,7 +709,7 @@ class Settings {
 					'daily'   => esc_html__( 'Daily range', 'top-10' ),
 				),
 			),
-			'tracker_type'         => array(
+			'tracker_type'          => array(
 				'id'      => 'tracker_type',
 				'name'    => esc_html__( 'Tracker type', 'top-10' ),
 				'desc'    => '',
@@ -677,7 +717,41 @@ class Settings {
 				'default' => 'query_based',
 				'options' => self::get_tracker_types(),
 			),
-			'tracking_method'      => array(
+			'track_engagement'      => array(
+				'id'      => 'track_engagement',
+				'name'    => esc_html__( 'Count a view only after engagement', 'top-10' ),
+				'desc'    => esc_html__( 'Wait for a trusted interaction or visible time before counting a view. Very short visits and link scanners may not be counted.', 'top-10' ),
+				'type'    => 'checkbox',
+				'default' => false,
+			),
+			'engagement_dwell_time' => array(
+				'id'      => 'engagement_dwell_time',
+				'name'    => esc_html__( 'Visible time before counting a view', 'top-10' ),
+				'desc'    => esc_html__( 'Seconds the page must stay visible before counting a view. Set to 0 to count as soon as the page is visible. Trusted pointer, touch, keyboard, and wheel interactions count immediately.', 'top-10' ),
+				'type'    => 'number',
+				'default' => 3,
+				'min'     => 0,
+				'max'     => 60,
+				'step'    => 1,
+			),
+			'visit_sampling_rate'   => array(
+				'id'      => 'visit_sampling_rate',
+				'name'    => esc_html__( 'Sample recorded views', 'top-10' ),
+				'desc'    => esc_html__( 'Record one in every selected number of eligible views and estimate the total. Available with Query, AJAX, and REST trackers when Pro entitlement and weighted storage are active. Fast and High-traffic trackers record every eligible view. Sampling is paused while unique visitor tracking is enabled. Purge page and CDN caches after changing this setting.', 'top-10' ),
+				'type'    => 'select',
+				'default' => 1,
+				'options' => array(
+					1   => esc_html__( 'Off (record every view)', 'top-10' ),
+					2   => esc_html__( '1 in 2 views', 'top-10' ),
+					5   => esc_html__( '1 in 5 views', 'top-10' ),
+					10  => esc_html__( '1 in 10 views', 'top-10' ),
+					20  => esc_html__( '1 in 20 views', 'top-10' ),
+					50  => esc_html__( '1 in 50 views', 'top-10' ),
+					100 => esc_html__( '1 in 100 views', 'top-10' ),
+				),
+				'pro'     => true,
+			),
+			'tracking_method'       => array(
 				'id'      => 'tracking_method',
 				'name'    => esc_html__( 'Tracking method', 'top-10' ),
 				'desc'    => esc_html__( 'Funnel tracking buffers views in a staging table that is merged into the count tables by a background job every few minutes and is recommended for most sites. Switch to Legacy tracking if view counts are not updating on your site, e.g. when WP-Cron is disabled or unreliable. Legacy tracking does not populate the visits log table.', 'top-10' ),
@@ -685,14 +759,14 @@ class Settings {
 				'default' => 'funnel',
 				'options' => self::get_tracking_methods(),
 			),
-			'tracker_all_pages'    => array(
+			'tracker_all_pages'     => array(
 				'id'      => 'tracker_all_pages',
 				'name'    => esc_html__( 'Load tracker on all pages', 'top-10' ),
 				'desc'    => esc_html__( 'This will load the tracker js on all pages. Helpful if you are running minification/concatenation plugins.', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => false,
 			),
-			'track_sitewide'       => array(
+			'track_sitewide'        => array(
 				'id'      => 'track_sitewide',
 				'name'    => esc_html__( 'Track site-wide views', 'top-10' ),
 				'desc'    => esc_html__( 'Track views for the front page, posts page, archives, and search results in addition to individual posts and pages. Site-wide contexts use fixed reserved IDs in the shared Top 10 tables: front page = PHP_INT_MAX; home page = PHP_INT_MAX - 1; search = PHP_INT_MAX - 2; category = PHP_INT_MAX - 4; tag = PHP_INT_MAX - 5; taxonomy = PHP_INT_MAX - 6; author = PHP_INT_MAX - 7; post type archive = PHP_INT_MAX - 8; date archive = PHP_INT_MAX - 9; archive = PHP_INT_MAX - 10; other = PHP_INT_MAX - 11. These IDs are the same on every site and counts remain separate by site (blog ID).', 'top-10' ),
@@ -700,7 +774,7 @@ class Settings {
 				'default' => false,
 				'pro'     => true,
 			),
-			'track_feed_views'     => array(
+			'track_feed_views'      => array(
 				'id'      => 'track_feed_views',
 				'name'    => esc_html__( 'Track feed views', 'top-10' ),
 				'desc'    => esc_html__( 'Count post views from RSS/Atom feed readers via a tracking pixel. Views are added to the post\'s regular view count and also reported separately in the Feed vs web tab of the Top 10 dashboard. Note: some feed readers block remote images by default; views are only counted when the reader loads images.', 'top-10' ),
@@ -708,7 +782,7 @@ class Settings {
 				'default' => false,
 				'pro'     => true,
 			),
-			'track_users'          => array(
+			'track_users'           => array(
 				'id'      => 'track_users',
 				'name'    => esc_html__( 'Track user groups', 'top-10' ) . ':',
 				'desc'    => esc_html__( 'Uncheck above to disable tracking if the current user falls into any one of these groups.', 'top-10' ),
@@ -720,21 +794,21 @@ class Settings {
 					'admins'  => esc_html__( 'Admins', 'top-10' ),
 				),
 			),
-			'logged_in'            => array(
+			'logged_in'             => array(
 				'id'      => 'logged_in',
 				'name'    => esc_html__( 'Track logged-in users', 'top-10' ),
 				'desc'    => esc_html__( 'Uncheck to stop tracking logged in users. Only logged out visitors will be tracked if this is disabled. Unchecking this will override the above setting.', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => true,
 			),
-			'no_bots'              => array(
+			'no_bots'               => array(
 				'id'      => 'no_bots',
 				'name'    => esc_html__( 'Do not track bots', 'top-10' ),
 				'desc'    => esc_html__( 'Enable this if you want Top 10 to attempt to stop tracking bots. The plugin includes a comprehensive set of known bot user agents but in some cases this might not be enough to stop tracking bots.', 'top-10' ),
 				'type'    => 'checkbox',
 				'default' => false,
 			),
-			'debug_mode'           => array(
+			'debug_mode'            => array(
 				'id'      => 'debug_mode',
 				'name'    => esc_html__( 'Debug mode', 'top-10' ),
 				'desc'    => esc_html__( 'Setting this to true will force the tracker to display an output in the browser. This is useful if you are having issues and are seeking support.', 'top-10' ),
@@ -1656,7 +1730,7 @@ class Settings {
 		if ( false !== strpos( $file, 'top-10.php' ) ) {
 			$new_links = array(
 				'support'    => '<a href = "https://wordpress.org/support/plugin/top-10">' . esc_html__( 'Support', 'top-10' ) . '</a>',
-				'donate'     => '<a href = "https://wzn.io/donate-wz">' . esc_html__( 'Donate', 'top-10' ) . '</a>',
+				'donate'     => '<a href = "https://webberzone.com/go/donate-wz">' . esc_html__( 'Donate', 'top-10' ) . '</a>',
 				'contribute' => '<a href = "https://github.com/WebberZone/top-10">' . esc_html__( 'Contribute', 'top-10' ) . '</a>',
 			);
 
@@ -1977,10 +2051,15 @@ class Settings {
 	 * @return array Sanitized settings array.
 	 */
 	public function change_settings_on_save( $settings ) {
+		if ( isset( $settings['visit_sampling_rate'] ) ) {
+			$rate                            = absint( $settings['visit_sampling_rate'] );
+			$settings['visit_sampling_rate'] = in_array( $rate, array( 1, 2, 5, 10, 20, 50, 100 ), true ) ? $rate : 1;
+		}
 
 		Settings_Sanitize::sanitize_tax_slugs( $settings, 'exclude_cat_slugs', 'exclude_categories' );
 		Settings_Sanitize::sanitize_tax_slugs( $settings, 'exclude_on_cat_slugs', 'exclude_on_categories' );
 		Settings_Sanitize::sanitize_tax_slugs( $settings, 'feed_category_slugs', 'feed_categories' );
+		$settings['engagement_dwell_time'] = min( 60, max( 0, (int) ( $settings['engagement_dwell_time'] ?? 3 ) ) );
 
 		// Save cron settings.
 		$settings['cron_hour'] = min( 23, absint( $settings['cron_hour'] ) );
@@ -2083,7 +2162,7 @@ class Settings {
 		$thumb_default = \tptn_get_option( 'thumb_default' );
 
 		if ( 'thumb_default' === $args['id'] && Display::get_default_thumbnail() !== $thumb_default ) {
-			$html = '<span class="dashicons dashicons-undo reset-default-thumb" style="cursor: pointer;" title="' . __( 'Reset' ) . '"></span> <br />' . $html;
+			$html = '<span class="dashicons dashicons-undo reset-default-thumb" style="cursor: pointer;" title="' . esc_attr__( 'Reset', 'top-10' ) . '"></span> <br />' . $html;
 		}
 
 		return $html;

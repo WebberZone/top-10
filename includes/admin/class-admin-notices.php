@@ -56,6 +56,7 @@ class Admin_Notices {
 						'type'        => 'success',
 						'dismissible' => true,
 						'capability'  => 'manage_options',
+						'network'     => true,
 					)
 				);
 			} elseif ( 'failed' === $status ) {
@@ -66,6 +67,7 @@ class Admin_Notices {
 						'type'        => 'error',
 						'dismissible' => true,
 						'capability'  => 'manage_options',
+						'network'     => true,
 					)
 				);
 			}
@@ -98,6 +100,7 @@ class Admin_Notices {
 					'type'        => 'warning',
 					'dismissible' => true,
 					'capability'  => is_multisite() ? 'manage_network_options' : 'manage_options',
+					'network'     => true,
 				)
 			);
 		}
@@ -114,6 +117,7 @@ class Admin_Notices {
 				'type'        => 'warning',
 				'dismissible' => false,
 				'capability'  => 'manage_options',
+				'network'     => true,
 			)
 		);
 	}

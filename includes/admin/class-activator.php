@@ -76,24 +76,30 @@ class Activator {
 	 *                                    activated on an individual blog.
 	 */
 	public static function activation_hook( $network_wide ) {
+		$current_blog_id = get_current_blog_id();
 		Database::clear_table_installation_cache();
 
 		if ( is_multisite() && $network_wide ) {
-			$sites = get_sites(
-				array(
-					'archived' => 0,
-					'spam'     => 0,
-					'deleted'  => 0,
-				)
-			);
-
-			foreach ( $sites as $site ) {
-				switch_to_blog( (int) $site->blog_id );
-				self::single_activate();
-			}
-
-			// Switch back to the current blog.
-			restore_current_blog();
+			$offset = 0;
+			do {
+				$sites = get_sites(
+					array(
+						'fields'   => 'ids',
+						'number'   => 100,
+						'offset'   => $offset,
+						'archived' => 0,
+						'spam'     => 0,
+						'deleted'  => 0,
+					)
+				);
+				foreach ( $sites as $site_id ) {
+					switch_to_blog( (int) $site_id );
+					self::single_activate();
+					restore_current_blog();
+				}
+				$site_count = count( $sites );
+				$offset    += $site_count;
+			} while ( 100 === $site_count );
 
 		} else {
 			self::single_activate();
@@ -125,7 +131,7 @@ class Activator {
 		// Upgrade table code.
 		$installed_ver = get_site_option( 'tptn_db_version' );
 
-		if ( $installed_ver != $tptn_db_version ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual
+		if ( $installed_ver != $tptn_db_version || ! Database::has_weight_schema() ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 			$show_errors = $wpdb->hide_errors();
@@ -134,9 +140,13 @@ class Activator {
 			dbDelta( Database::create_log_table_sql() );
 			dbDelta( Database::create_funnel_table_sql() );
 			$wpdb->show_errors( $show_errors );
+			Database::clear_table_installation_cache();
 
 			if ( self::is_all_tables_installed() ) {
+				update_site_option( 'tptn_weight_schema_version', (string) $tptn_db_version );
 				update_site_option( 'tptn_db_version', $tptn_db_version );
+			} else {
+				delete_site_option( 'tptn_weight_schema_version' );
 			}
 		}
 
@@ -363,6 +373,7 @@ class Activator {
 	public static function is_all_tables_installed() {
 		return Database::are_tables_installed()
 			&& Database::is_table_installed( Database::get_log_table() )
-			&& Database::is_table_installed( Database::get_funnel_table() );
+			&& Database::is_table_installed( Database::get_funnel_table() )
+			&& Database::verify_weight_schema();
 	}
 }

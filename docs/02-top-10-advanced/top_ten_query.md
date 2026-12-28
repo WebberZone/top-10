@@ -66,6 +66,10 @@ In addition to the <a href="https://developer.wordpress.org/reference/classes/wp
 | `orderby` *(Pro only)* | `string` or `array` | Pass `visitors` to sort by unique visitors instead of views, or `array( 'visitors' => 'DESC' )` to set the direction. Needs [unique visitor counts](https://webberzone.com/support/knowledgebase/unique-visitors-in-top-10/) and does not apply when Koko Analytics is the data source. |
 | `strict_limit` | `bool` | If `false`, fetches up to 3× the limit to allow filtering. |
 
+## Custom fields and passwords
+
+From Top 10 4.7.7, shortcodes and blocks [restrict custom field, password and date column conditions](https://webberzone.com/support/knowledgebase/top-10-shortcodes/). These limits do not apply to PHP code that calls `Top_Ten_Query` or `get_tptn_posts()` directly, so validate any visitor or author input before you pass it in.
+
 ## Post types and statuses
 
 Lists built from shortcode and block attributes pass through the same query, so Top_Ten_Query limits what it returns to content visitors are allowed to see. From Top 10 4.6.1:

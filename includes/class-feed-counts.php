@@ -500,6 +500,7 @@ class Feed_Counts {
 		$log_table   = Database::get_log_table();
 		$full_table  = Database::get_table( false );
 		$daily_table = Database::get_table( true );
+		$feed_sum    = Database::table_has_column( $log_table, 'weight' ) ? 'SUM(weight)' : 'COUNT(*)';
 
 		/**
 		 * Filters the number of visits log IDs processed per backfill query.
@@ -535,7 +536,7 @@ class Feed_Counts {
 					$wpdb->prepare(
 						"UPDATE {$full_table} t
 						 INNER JOIN (
-							SELECT postnumber, blog_id, COUNT(*) AS feed
+							SELECT postnumber, blog_id, {$feed_sum} AS feed
 							FROM   {$log_table}
 							WHERE  id > %d AND id <= %d AND source = 1
 							GROUP  BY postnumber, blog_id
@@ -550,7 +551,7 @@ class Feed_Counts {
 					$wpdb->prepare(
 						"UPDATE {$daily_table} d
 						 INNER JOIN (
-							SELECT postnumber, blog_id, DATE_FORMAT(visited_at, '%%Y-%%m-%%d %%H:00:00') AS dp_date, COUNT(*) AS feed
+							SELECT postnumber, blog_id, DATE_FORMAT(visited_at, '%%Y-%%m-%%d %%H:00:00') AS dp_date, {$feed_sum} AS feed
 							FROM   {$log_table}
 							WHERE  id > %d AND id <= %d AND source = 1
 							GROUP  BY postnumber, blog_id, DATE_FORMAT(visited_at, '%%Y-%%m-%%d %%H:00:00')

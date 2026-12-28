@@ -34,11 +34,15 @@ The tracker can be set in the Top 10 > Settings > Counter/Tracker. Scroll down t
 - **Query Variable-Based Tracker:** Records visits using query variables appended to URLs. Simple and straightforward implementation, and should work with most sites.
 - **Ajaxurl-Based Tracker:** Leverages the built-in `admin-ajax.php` file to process tracking requests. A good alternative to the Query Variable-based tracker.
 - **Fast Tracker (Pro only):** A lightweight standalone PHP endpoint (`fast-tracker-js.php`) that handles tracking requests with a minimal WordPress bootstrap: no themes, widgets, or most plugins are loaded. This significantly reduces server overhead per tracked visit. If your hosting or a security plugin blocks access to the file, whitelist `/wp-content/plugins/top-10-pro/includes/pro/fast-tracker-js.php`.
-- **High-traffic Tracker (Pro only):** Bypasses WordPress entirely. Tracking requests are handled by `high-traffic-tracker-js.php`, which reads a pre-generated config file (`top-10-fast-config.php`) containing hardcoded database credentials. To keep it out of reach of the web, Top 10 never saves it inside the WordPress directory or the document root: it goes next to `wp-config.php` when that sits outside the web root, otherwise one or two levels above it. You must generate this config file from **Top 10 > Settings** before the tracker will work, and regenerate it whenever your database credentials, table prefix, **Tracking method** or **Do not track bots** setting changes.
+- **High-traffic Tracker (Pro only):** Bypasses WordPress entirely. Tracking requests are handled by `high-traffic-tracker-js.php`, which reads a pre-generated config file (`top-10-fast-config.php`) containing hardcoded database credentials. To keep it out of reach of the web, Top 10 never saves it inside the WordPress directory or the document root: it goes next to `wp-config.php` when that sits outside the web root, otherwise one or two levels above it. You must generate this config file from **Top 10 > Settings** before the tracker will work, and regenerate it whenever your database credentials, table prefix, **Tracking method**, **Do not track bots** or **Track site-wide views** setting changes.
+
+After upgrading to Top 10 Pro 4.8.0, clear any full-page and CDN caches on your multisite network. Cached pages generated before the upgrade can lack the site information needed by the Fast and High-traffic trackers, so their views may not be counted until the pages are refreshed.
+
+Top 10 Pro can sample browser views with the Query, AJAX, and REST trackers when Pro entitlement is active and weighted storage is verified. Sampling is off by default. The browser draws once after the usual eligibility checks. A selected view sends the existing tracker request and is weighted to estimate the total. A skipped view sends no tracking request. Fast and High-traffic trackers and other non-browser views record every eligible view. Sampling is paused while unique visitor tracking is enabled, so unique visitor counts remain exact. Purge page and CDN caches after enabling sampling, changing its rate, or turning it off. See [Counter/Tracker settings](https://webberzone.com/support/knowledgebase/top-10-settings-counter-tracker-options/#sample-recorded-views-pro-only) for the available rates and details.
 
 ## Read tracker responses
 
-In Top 10 Pro 4.7.2, the **Fast Tracker** and **High-traffic Tracker** return distinct HTTP status codes for tracking outcomes.
+From Top 10 4.8.0, Query Variable, Ajaxurl and REST use the same response codes as the Pro Fast and High-traffic trackers.
 
 | Status | What it means |
 | --- | --- |
@@ -47,10 +51,10 @@ In Top 10 Pro 4.7.2, the **Fast Tracker** and **High-traffic Tracker** return di
 | `204` | The tracker skipped the request, for example because it was a prefetch. |
 | `400` | Required tracking parameters were missing or invalid. |
 | `403` | The tracker refused the request because it detected a bot. |
-| `405` | The endpoint expects a POST request. |
+| `405` | The request method is not supported. Query Variable accepts GET and POST; REST and Ajaxurl accept POST. |
 | `500` | The tracker could not complete the operation. Some requested counts may already have been written. |
 
-With **Debug mode** off, the **REST API**, **Query Variable**, and **Ajaxurl** trackers can return `204` for both processed and skipped web tracking requests. For these trackers, that status alone cannot confirm a write.
+In versions before 4.8.0, the regular web trackers could return `204` for both processed and skipped visits. RSS tracking still returns a GIF for an accepted feed pixel request. If a tracker returns `500`, do not retry automatically: some counters may already have been written.
 
 In your browser's developer tools, open **Network**, load a post, and inspect the tracker request. If you use a CDN, compare its edge and origin statuses. An edge `403` with no origin response means the request was blocked before it reached the tracker. An origin `403` comes from your server. Check the origin logs if another server rule could have returned it.
 
@@ -62,7 +66,11 @@ Understanding the full tracking flow helps you diagnose issues and explains why 
 
 ### Step 1: A visit is recorded
 
-When a visitor loads a post, the tracker JavaScript fires a request to the configured tracker endpoint. With Funnel tracking, whichever tracker type you choose, each visit inserts one row into the **visits funnel table** (`wp_top_ten_visits_funnel`). Each row stores the post ID, blog ID, timestamp, traffic source (web or RSS feed), and which counters to update (overall, daily, or both).
+By default, when a visitor loads a post, the tracker JavaScript sends a request to the configured tracker endpoint.
+
+From Top 10 4.8.0, you can turn on [**Count a view only after engagement**](https://webberzone.com/support/knowledgebase/top-10-settings-counter-tracker-options/). The script then waits for a trusted pointer, touch, keyboard or wheel interaction, or for the page to stay visible for the configured time, before it sends the request. A visit that ends before either happens, or a browser that reports itself as automated, sends no request. This does not apply to feed views.
+
+With Funnel tracking, each accepted tracker request inserts one row into the **visits funnel table** (`wp_top_ten_visits_funnel`). When sampling is active, this is one row for each selected browser view; the row carries the weight used to estimate the total. Skipped browser views send no request and create no row. Unsampled views, including feed views, are recorded at weight 1. Each row stores the post ID, blog ID, timestamp, traffic source (web or RSS feed), which counters to update (overall, daily, or both), and its weight.
 
 > [!NOTE]
 > ⓘ Since v4.4.3, the tracker script is served as `top-10.js` (`top-10.min.js`) instead of `top-10-tracker.js`: the old filename tripped ad-blocker rules that match "tracker". If you or a security plugin had whitelisted the old filename, update that rule to the new name.
@@ -73,9 +81,9 @@ Writing a single row to the funnel is fast and lightweight: it does not touch th
 
 A WordPress cron job ([`tptn_aggregation_cron_hook`](https://webberzone.dev/top-10/hooks/tptn_aggregation_cron_hook/)) runs every two minutes by default and processes the funnel. In a single database transaction it:
 
-1. **Copies** funnel rows to the **visits log table** (`wp_top_ten_visits_log`): a raw audit trail of every visit.
-2. **Aggregates** funnel rows into the **daily count table** (`wp_top_ten_daily`): one row per post per hour, incremented by the number of funnel rows in that hour.
-3. **Aggregates** funnel rows into the **overall count table** (`wp_top_ten`): one row per post, running total.
+1. **Copies** funnel rows to the **visits log table** (`wp_top_ten_visits_log`), including each row's weight. The log records accepted views and their weights; sampled browser views are represented by weighted rows, not individual rows for every visit.
+2. **Aggregates** funnel rows into the **daily count table** (`wp_top_ten_daily`): one row per post per hour, with the hour's weighted view total.
+3. **Aggregates** funnel rows into the **overall count table** (`wp_top_ten`): one row per post, with the weighted running total.
 4. **Deletes** the processed funnel rows.
 
 All four steps run inside one transaction. If anything fails the transaction rolls back cleanly and the next cron run retries the same rows: there is no risk of double-counting.
@@ -89,7 +97,7 @@ A separate maintenance cron ([`tptn_cron_hook`](https://webberzone.dev/top-10/ho
 - **`wp_top_ten_daily`**: retains data for 180 days by default (controlled by `TOP_TEN_STORE_DATA` / [`tptn_maintenance_days`](https://webberzone.dev/top-10/hooks/tptn_maintenance_days/) filter).
 - **`wp_top_ten_visits_log`**: retains data for 30 days by default (controlled by `TOP_TEN_LOG_STORE_DATA` / [`tptn_log_retention_days`](https://webberzone.dev/top-10/hooks/tptn_log_retention_days/) filter).
 
-The log uses a shorter window because it stores one raw row per visit and grows proportionally to traffic. Once aggregation has run, those rows are already reflected in the count tables and serve only as an audit trail. See [Maintenance options](https://webberzone.com/support/knowledgebase/top-10-maintenance-options/) for how to adjust either retention period.
+The log uses a shorter window because it stores one row per accepted tracker request, including its weight, and grows with the volume of recorded requests. Sampling reduces the number of browser-view rows, while feed and other unsampled views are still recorded individually. Once aggregation has run, the weighted rows are reflected in the count tables and serve as an audit trail. See [Maintenance options](https://webberzone.com/support/knowledgebase/top-10-maintenance-options/) for how to adjust either retention period.
 
 ### Legacy tracking
 
@@ -120,16 +128,16 @@ If you supply a schedule name that is not registered, WordPress will fall back t
 
 ### Syncing the funnel manually
 
-If you need counts to update immediately (for example after importing data or testing) you can drain the funnel without waiting for the next cron run. Go to **Top 10 > Tools** and click **Sync Funnel Now**. This runs the same aggregation the cron would run, instantly moving all buffered visits into the count tables.
+If you need counts to update immediately (for example after importing data or testing) you can drain the funnel without waiting for the next cron run. Go to **Top 10 > Tools** and click **Sync Funnel Now**. This runs the same aggregation the cron would run, instantly aggregating all buffered rows with their stored weights into the count tables.
 
 ### The four database tables at a glance
 
 | Table | Purpose |
 | --- | --- |
 | `wp_top_ten` | Running total of all-time views per post |
-| `wp_top_ten_daily` | Hourly view counts per post (powers the dashboard chart and custom-period popular posts lists) |
-| `wp_top_ten_visits_funnel` | Hot buffer: raw incoming visits waiting to be aggregated (normally empty between cron runs) |
-| `wp_top_ten_visits_log` | Cold archive: every individual visit, retained for the configured number of days |
+| `wp_top_ten_daily` | Hourly weighted view totals per post (powers the dashboard chart and custom-period popular posts lists) |
+| `wp_top_ten_visits_funnel` | Hot buffer: accepted tracker requests waiting to be aggregated (normally empty between cron runs) |
+| `wp_top_ten_visits_log` | Archive of accepted tracker requests and their weights, retained for the configured number of days |
 
 ## Choosing the Right Tracking Method
 
