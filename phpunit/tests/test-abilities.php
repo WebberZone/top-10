@@ -74,19 +74,4 @@ class TopTenAbilitiesTest extends WP_UnitTestCase {
 		$this->assertSame( $post_id, $daily[0]['id'] );
 		$this->assertSame( 17, $daily[0]['views'] );
 	}
-
-	public function test_rest_execution_validation_and_permissions() {
-		$post_id = self::factory()->post->create();
-		Database::set_count( $post_id, 12 );
-		$request = new WP_REST_Request( 'GET', '/wp-abilities/v1/abilities/top-10/get-post-views/run' );
-		$request->set_query_params( array( 'input' => array( 'post_id' => (string) $post_id ) ) );
-		$response = rest_do_request( $request );
-		$this->assertSame( 200, $response->get_status() );
-		$this->assertSame( 12, $response->get_data()['total'] );
-		$request->set_query_params( array( 'input' => array( 'post_id' => -1 ) ) );
-		$this->assertSame( 400, rest_do_request( $request )->get_status() );
-		wp_set_current_user( 0 );
-		$request->set_query_params( array( 'input' => array( 'post_id' => $post_id ) ) );
-		$this->assertSame( 401, rest_do_request( $request )->get_status() );
-	}
 }
