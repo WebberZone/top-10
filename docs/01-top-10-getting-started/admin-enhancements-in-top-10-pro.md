@@ -33,7 +33,7 @@ Gain more granular control over which posts are featured as popular with the new
 
 ### Unique Visitors Column and Reports
 
-With **Count unique visitors** enabled, the **Page views in admin** columns gain a sortable **Unique Visitors** column. The Top 10 statistics screen adds **Total unique visitors** and **Unique visitors in period** columns, and dashboard lists show the visitor count after the views. Figures for periods that were only partly measured are marked "(partial)". See [Unique visitors in Top 10 Pro](https://webberzone.com/support/knowledgebase/unique-visitors-in-top-10/).
+With **Count unique visitors** enabled, the admin columns added by **Display admin columns** gain a sortable **Unique Visitors** column. The Top 10 statistics screen adds **Total unique visitors** and **Unique visitors in period** columns, and dashboard lists show the visitor count after the views. Figures for periods that were only partly measured are marked "(partial)". See [Unique visitors in Top 10 Pro](https://webberzone.com/support/knowledgebase/unique-visitors-in-top-10/).
 
 ### External Referrers
 

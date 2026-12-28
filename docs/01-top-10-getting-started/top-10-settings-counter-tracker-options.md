@@ -12,7 +12,9 @@ featured_image: "https://webberzone.com/wp-content/uploads/2016/12/Top-10-Counte
 
 [toc]
 
-The **Counter and Tracker options** is the second tab in the Top 10 settings page and allows you to tweak the counter and tracker.
+The **Counter and Tracker options** is the third tab in the Top 10 settings page and allows you to tweak the counter and tracker.
+
+The settings for the view columns in the Posts and Pages screens, **Display admin columns** and **Show views to non-admins**, are on the [General tab](https://webberzone.com/support/knowledgebase/top-10-settings-general-options/).
 
 ## Counter settings
 
@@ -131,17 +133,9 @@ Turn on posts for Admins, Editors or Authors of their own posts. If the current
 
 Uncheck to stop tracking logged in users. Only logged out visitors will be tracked if this is disabled. Unchecking this will override the above setting.
 
-### Page views in admin
-
-Adds three columns called Total Views, Custom period Views and Views to All Posts and All Pages. The middle column label is dynamic: it shows **Daily Views** when the custom period is set to 1 day, or **Custom (N days) Views** when the range is longer. You can selectively disable these by pulling down the Screen Options from the top right of the respective screens.
-
-### Show views to non-admins
-
-If you disable this then non-admins won't see the above columns or browse the Popular Posts screen under the Top 10 admin menu.
-
 ### Do not track bots
 
-Enable this to exclude requests Top 10 identifies as bots. Detection uses the browser identification sent with the request and can miss bots that imitate a browser. In 4.7.2, the Fast and High-traffic trackers return `403` when the bot filter rejects a tracking request. See [Trackers in Top 10](https://webberzone.com/support/knowledgebase/trackers-in-top-10/#read-tracker-responses).
+Enable this to exclude requests Top 10 identifies as bots. Detection uses the browser identification sent with the request and can miss bots that imitate a browser. The trackers return `403` when the bot filter rejects a tracking request. The Fast and High-traffic trackers do this from 4.7.2, and the REST API, Query variable and Ajaxurl trackers from 4.8.0. See [Trackers in Top 10](https://webberzone.com/support/knowledgebase/trackers-in-top-10/#read-tracker-responses).
 
 ### Debug mode
 
