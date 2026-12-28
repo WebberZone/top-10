@@ -32,7 +32,7 @@ This options allows you to only show posts that have been published within the a
 
 e.g. 365 days will only show posts published in the last year in the popular posts lists. Enter 0 for no restriction.
 
-This setting is different from the Custom Period Range under the [General tab](https://webberzone.com/support/knowledgebase/top-10-settings-general-options/).
+This setting is different from **Default custom period range** under [Counter/Tracker](https://webberzone.com/support/knowledgebase/top-10-settings-counter-tracker-options/).
 
 ## Post types to include
 
@@ -105,6 +105,14 @@ Similar to the excerpt, display the post author in the list. Will be displayed 
 ## Show number of views
 
 Display the number of views alongside the post title. It is displayed in brackets. You can remove the brackets using a <a href="https://gist.github.com/ajaydsouza/9f04c26814414a57fab4" target="_blank" rel="noopener noreferrer">filter function</a> in your theme's functions.php.
+
+## Show WP-PostRatings rating
+
+Display each post's rating from the [WP-PostRatings](https://wordpress.org/plugins/wp-postratings/) plugin in the list. The setting takes effect only when WP-PostRatings is active. Available from Top 10 4.4.0.
+
+- **Do not display** (default)
+- **Star rating**: uses the **Ratings Voted Text** template from the WP-PostRatings settings.
+- **Average score**: the average rating as a number, for example 4.25.
 
 ## Limit post title length (in characters)
 

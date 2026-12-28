@@ -42,12 +42,14 @@ Visitor counts begin when the setting is first active. Views recorded earlier ha
 | Partial | Some of the period was not measured. The figure is shown with "(partial)" and is a lower bound. |
 | Unavailable | The period was not measured. No figure is shown. |
 
+From Top 10 Pro 4.8.0, hover over "(partial)" in the admin columns, dashboard widgets or statistics screen to see when unique visitor counting started and why the count may be incomplete.
+
 Turning off **Count unique visitors** or deactivating Top 10 Pro pauses counting and marks that day as incomplete, so the gap shows as partial in reports.
 
 ## Where unique visitors appear
 
 - **Popular post lists, widgets, blocks and queries:** sort by unique visitors instead of views. In the **Popular Posts** widget, use **Order posts by**. In the [Popular Posts blocks](https://webberzone.com/support/knowledgebase/popular-posts-blocks/), choose **Unique visitors** under **Order by**. In `Top_Ten_Query`, pass `orderby => 'visitors'`.
-- **Posts and Pages screens:** a sortable **Unique Visitors** column is added when **Page views in admin** is enabled.
+- **Posts and Pages screens:** a sortable **Unique Visitors** column is added when **Display admin columns** is enabled.
 - **Top 10 dashboard widgets:** each row shows the visitor count after the views, for example "1,240 views · 310 visitors".
 - **Statistics screen:** the **Total unique visitors** and **Unique visitors in period** columns can be sorted.
 - **WP-CLI:** `wp top10 popular --orderby=visitors` and a **Visitors** column. See [WP-CLI commands in Top 10 Pro](https://webberzone.com/support/knowledgebase/top-10-cli-commands/).
