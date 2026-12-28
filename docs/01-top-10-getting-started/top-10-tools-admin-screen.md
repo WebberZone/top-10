@@ -6,14 +6,17 @@ sections: ["01-top-10-getting-started"]
 tags: [settings, tools-page, top-10, top-10-settings]
 status: publish
 order: 0
+toc: true
 featured_image: "https://webberzone.com/wp-content/uploads/2024/09/Tools.webp"
 ---
 
 The Tools screen in [Top 10](https://webberzone.com/plugins/top-10/) offers a set of buttons to help you maintain various features of the plugin.
 
-![Top 10 - Tools screen](https://webberzone.com/wp-content/uploads/2024/09/Top-10-Tools-screen-1-986x1024.webp)
+[toc]
 
 ### Database Status
+
+![Top 10 Status panel showing database tables and the Maintenance cron and Aggregation cron rows](https://webberzone.com/wp-content/uploads/2026/11/clipboard.jpeg)
 
 Displays the current state of all four Top 10 database tables along with the installed and expected database version numbers.
 
@@ -26,11 +29,23 @@ Displays the current state of all four Top 10 database tables along with the ins
 
 Each table row shows whether the table is installed, its estimated number of entries, and its estimated size. If a required table is missing a **Recreate tables** link appears to repair it. On a multisite network, these figures are network-wide totals across all sites and are labeled accordingly.
 
+### Check and Fix Cron Schedules
+
+In the **Status** panel, check the **Maintenance cron** and **Aggregation cron** rows. The aggregation job moves buffered Funnel visits into the count tables. Maintenance is a separate job and can be unscheduled if maintenance is turned off.
+
+![Fix Cron Schedules button on the Top 10 Tools screen](https://webberzone.com/wp-content/uploads/2026/11/clipboard-5.jpeg)
+
+If a job you expect to run is marked **Not scheduled**, click **Fix Cron Schedules** and check the two status rows again. **Scheduled** means WordPress has a schedule for the job, not that it has run. If the schedule is present but counts are still stalled, check **Tools → Site Health** for scheduled-event or loopback warnings.
+
 ### Clear Cache
+
+![Clear cache button on the Top 10 Tools screen](https://webberzone.com/wp-content/uploads/2026/11/clipboard-1.jpeg)
 
 Clears the Top 10 cache. This is also done automatically when you save the settings page. You can find a similar button at the bottom of the settings page if you are using Top 10 Pro.
 
 ### Sync Funnel Now
+
+![Sync Funnel Now button on the Top 10 Tools screen](https://webberzone.com/wp-content/uploads/2026/11/clipboard-2.jpeg)
 
 Drains the visits funnel table into the count tables immediately, without waiting for the next scheduled cron run.
 
@@ -52,9 +67,13 @@ Deletes and reinitializes the primary key in the database tables. If you encount
 
 ### Reset Database
 
+![Reset database panel with separate buttons for overall and daily counts](https://webberzone.com/wp-content/uploads/2026/11/clipboard-3.jpeg)
+
 Resets the Top 10 tables. For multisite installs, it resets the popular posts for the current site. On the Network Admin screen, it resets the popular posts across all sites. **This action cannot be reversed. Back up your database before proceeding.** Review the scope in the confirmation dialog, then select the reset action to continue or **Cancel** to leave without resetting counts.
 
 ### Reduce Daily Table Size *(Pro only)*
+
+![Top 10 Pro Reduce Daily Table Size panel with the default of 14 days](https://webberzone.com/wp-content/uploads/2026/11/clipboard-4.jpeg)
 
 Combines hourly records in the daily table that are older than a chosen number of days (default 14) into a single daily record per post. This reduces the size of `wp_top_ten_daily` without changing overall view counts or recent hourly data. On the Network Admin Tools screen, the button reads **Reduce Daily Table Size Across Network** and runs for every active site.
 
