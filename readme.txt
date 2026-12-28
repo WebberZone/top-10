@@ -155,6 +155,9 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 = 4.8.0 =
 
+Release date: 29 December 2026
+Release post: https://webberzone.com/announcements/top-10-v4-8/
+
 **Added**
 
 * Opt in under Counter/Tracker to count post views after a trusted interaction or three cumulative visible seconds, helping filter some automated and very short visits.
