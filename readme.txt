@@ -153,6 +153,26 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 == Changelog ==
 
+= 4.9.0 =
+
+**Added**
+
+* [Pro] Referrers screen drill-down from websites to referring pages and destination posts.
+* [Pro] Button to empty the current site's referrer log, keeping view counts.
+* [Pro] Search, sort and delete records on the Referrers screen.
+* [Pro] Last seen and page count columns on the Referrers screen.
+* [Pro] Top 10 navigation banner on the Referrers screen.
+
+**Changed**
+
+* [Pro] Referrer tracking recorded page URLs without query strings, instead of only domains.
+
+**Fixed**
+
+* [Pro] Disabled referrer tracking could retain a referrer when recording views through the Query, AJAX, or REST tracker.
+* Pressing Enter in the setup wizard went back to the previous step.
+* [Pro] Unique visitor counts for posts published after counting started could be marked as partial.
+
 = 4.8.0 =
 
 Release date: 29 December 2026
