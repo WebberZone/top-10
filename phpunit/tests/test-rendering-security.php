@@ -202,14 +202,20 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 	}
 
 	public function test_post_count_preserves_text_and_restricts_svg_references() {
-		$block = (object) array( 'context' => array( 'postId' => $this->post_id ) );
+		$render = function ( array $attributes ) {
+			$block = new WP_Block(
+				parse_blocks( '<!-- wp:top-10/post-count ' . serialize_block_attributes( $attributes ) . ' /-->' )[0],
+				array( 'postId' => $this->post_id )
+			);
+			return $block->render();
+		};
 		$text  = '<a title=" xlink:href=">one"two" autofocus onfocus="alert(1)" data-marker="text">end</a>';
 		foreach ( array( 'textAdvanced', 'textBefore', 'textAfter', 'svgCode' ) as $field ) {
 			$attributes = array(
 				'advancedMode' => 'textAdvanced' === $field,
 				$field         => $text,
 			);
-			$html       = \WebberZone\Top_Ten\Frontend\Blocks\Blocks::render_block_post_count( $attributes, '', $block );
+			$html       = $render( $attributes );
 			$tags       = new WP_HTML_Tag_Processor( $html );
 			$this->assertTrue( $tags->next_tag( 'a' ), $field );
 			$this->assertNull( $tags->get_attribute( 'autofocus' ), $field );
@@ -219,7 +225,7 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 		}
 
 		$svg  = '<svg><use xlink:href="#icon"/><image xlink:href="https://example.org/image.svg"/></svg>';
-		$html = \WebberZone\Top_Ten\Frontend\Blocks\Blocks::render_block_post_count( array( 'svgCode' => $svg ), '', $block );
+		$html = $render( array( 'svgCode' => $svg ) );
 		$tags = new WP_HTML_Tag_Processor( $html );
 		$this->assertTrue( $tags->next_tag( 'use' ) );
 		$this->assertSame( '#icon', $tags->get_attribute( 'xlink:href' ) );
