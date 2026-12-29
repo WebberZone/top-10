@@ -157,6 +157,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 **Fixed**
 
+* [Pro] Disabled referrer tracking could retain a referrer when recording views through the Query, AJAX, or REST tracker.
 * Pressing Enter in the setup wizard went back to the previous step.
 
 = 4.8.0 =
