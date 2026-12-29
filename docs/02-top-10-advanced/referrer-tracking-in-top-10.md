@@ -34,7 +34,7 @@ Visits with no referrer, such as direct visits and links from sources that hide 
 
 ## Where to see your referral traffic
 
-- **Referrers screen:** the **Referrers** item in the Top 10 admin menu lists up to 100 top referring websites with their views. Click a website to see its pages, the posts each page sent visitors to and the views for each. You can search both lists, sort them by address or views, and delete single or selected rows. Search covers the referring address, and on a website's list the destination post title. Set the number of rows per page under **Screen Options**. It is visible to users with the `manage_options` capability.
+- **Referrers screen:** the **Referrers** item in the Top 10 admin menu lists up to 100 top referring websites with their views. Click a website to see its pages, the posts each page sent visitors to and the views for each. The website list also shows how many referring pages each website has, and both lists show the date each one last sent a visitor. You can search both lists, sort them by any column, and delete single or selected rows. Search covers the referring address, and on a website's list the destination post title. The lists show 50 rows per page, which you can change under **Screen Options**, up to 100. It is visible to users with the `manage_options` capability.
 - **Statistics screen:** an **External referrers** panel below the table shows the top 20 websites for the date range selected in the statistics filter. It is visible to users with the `manage_options` capability.
 - **Post editor:** the Top 10 metabox shows up to 10 top external referrers for that post, to users who can edit it.
 
