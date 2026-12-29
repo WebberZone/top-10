@@ -255,21 +255,19 @@ class Dashboard_Widgets {
 	 * @param array $result  Statistics row.
 	 * @param int   $blog_id Site ID.
 	 * @param bool  $daily   Whether the row covers today's period.
-	 * @param array $coverage_cache Coverage statuses for this dashboard list.
+	 * @param array $coverage_gaps Incomplete visitor days for each site in this dashboard list.
 	 * @return string Visitor suffix, or empty when unmeasured.
 	 */
-	private static function format_visitor_count( $result, $blog_id, $daily, &$coverage_cache ) {
+	private static function format_visitor_count( $result, $blog_id, $daily, &$coverage_gaps ) {
 		$visitor_key = $daily ? 'daily_visitors' : 'total_visitors';
 		if ( ! isset( $result[ $visitor_key ] ) || ! class_exists( 'WebberZone\\Top_Ten\\Pro\\Unique_Visitors' ) ) {
 			return '';
 		}
 
 		$today = $daily ? current_time( 'Y-m-d' ) : null;
-		$key   = $blog_id . ':' . (string) $today;
-		if ( ! isset( $coverage_cache[ $key ] ) ) {
-			$coverage_cache[ $key ] = \WebberZone\Top_Ten\Pro\Unique_Visitors::get_coverage_status( $blog_id, $today, $today, 0 );
-		}
-		$coverage = $coverage_cache[ $key ];
+		// Rows that are not published posts keep site-wide coverage.
+		$published = ! empty( $result['post_date'] ) && 'publish' === ( $result['post_status'] ?? 'publish' ) ? $result['post_date'] : null;
+		$coverage  = \WebberZone\Top_Ten\Pro\Unique_Visitors::get_coverage_status( $blog_id, $today, $today, 0, $published, $coverage_gaps );
 		if ( 'unavailable' === $coverage ) {
 			return '';
 		}
@@ -342,8 +340,8 @@ class Dashboard_Widgets {
 		$output = '<div id="tptn_popular_posts' . ( $daily ? '_daily' : '' ) . '">';
 
 		if ( $results ) {
-			$visitor_coverage = array();
-			$output          .= '<ul>';
+			$coverage_gaps = array();
+			$output       .= '<ul>';
 			foreach ( $results as $result ) {
 				if ( ! absint( $result[ $visits ] ) ) {
 					continue;
@@ -374,7 +372,7 @@ class Dashboard_Widgets {
 						$output .= '<li><a href="' . get_blog_permalink( $result['blog_id'], $result['ID'] ) . '">' . esc_html( $post->post_title ) . '</a>';
 					}
 					$output .= ' (' . Helpers::number_format_i18n( $result[ $visits ] ) . ')';
-					$output .= self::format_visitor_count( $result, (int) $result['blog_id'], $daily, $visitor_coverage );
+					$output .= self::format_visitor_count( $result, (int) $result['blog_id'], $daily, $coverage_gaps );
 					$output .= ' <span class="tptn-blog-name">- ' . esc_html( $blog_details->blogname ) . '</span>';
 					$output .= '</li>';
 				} else {
@@ -389,7 +387,7 @@ class Dashboard_Widgets {
 						$output .= '<li><a href="' . get_permalink( $result['ID'] ) . '">' . get_the_title( $result['ID'] ) . '</a>';
 					}
 					$output .= ' (' . Helpers::number_format_i18n( $result[ $visits ] ) . ')';
-					$output .= self::format_visitor_count( $result, get_current_blog_id(), $daily, $visitor_coverage );
+					$output .= self::format_visitor_count( $result, get_current_blog_id(), $daily, $coverage_gaps );
 					$output .= '</li>';
 				}
 			}

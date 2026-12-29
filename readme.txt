@@ -153,6 +153,12 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 == Changelog ==
 
+= 4.8.1 =
+
+**Fixed**
+
+* Pressing Enter in the setup wizard went back to the previous step.
+
 = 4.8.0 =
 
 Release date: 29 December 2026
