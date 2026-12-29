@@ -32,9 +32,15 @@ Many sites send only their domain. Top 10 counts these visits as the homepage of
 
 Visits with no referrer, such as direct visits and links from sources that hide the referrer, are not recorded as a source.
 
+## Why search terms are not shown
+
+Google, Bing, DuckDuckGo and most other search engines send only their domain, such as `https://www.google.com/`, when a visitor clicks a result. The words the visitor searched for are not part of the referrer, so Top 10 cannot record or display them.
+
+For a visit from a search engine, Top 10 shows the engine and the post the visitor reached. To see which searches lead to your site, use [Google Search Console](https://search.google.com/search-console) or [Bing Webmaster Tools](https://www.bing.com/webmasters). They report totals for searches and pages, not the term behind an individual visit.
+
 ## Where to see your referral traffic
 
-- **Referrers screen:** the **Referrers** item in the Top 10 admin menu lists up to 100 top referring websites with their views. Click a website to see its pages, the posts each page sent visitors to and the views for each. The website list also shows how many referring pages each website has, and both lists show the date each one last sent a visitor. You can search both lists, sort them by any column, and delete single or selected rows. Search covers the referring address, and on a website's list the destination post title. The lists show 50 rows per page, which you can change under **Screen Options**, up to 100. It is visible to users with the `manage_options` capability.
+- **Referrers screen:** the **Referrers** item in the Top 10 admin menu lists your referring websites with their views. Click a website to see its pages, the posts each page sent visitors to and the views for each. The website list also shows how many referring pages each website has, and both lists show the date each one last sent a visitor. You can search both lists, sort them by any column, and delete single or selected rows. Search covers the referring address, and on a website's list the destination post title. The lists show 50 rows per page, which you can change under **Screen Options**, up to 100. It is visible to users with the `manage_options` capability.
 - **Statistics screen:** an **External referrers** panel below the table shows the top 20 websites for the date range selected in the statistics filter. It is visible to users with the `manage_options` capability.
 - **Post editor:** the Top 10 metabox shows up to 10 top external referrers for that post, to users who can edit it.
 
