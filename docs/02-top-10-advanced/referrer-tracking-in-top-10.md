@@ -34,7 +34,7 @@ Visits with no referrer, such as direct visits and links from sources that hide 
 
 ## Where to see your referral traffic
 
-- **Referrers screen:** the **Referrers** item in the Top 10 admin menu lists up to 100 top referring websites with their views. Click a website to see its pages, the posts each page sent visitors to and the views for each. This list shows up to 500 rows. It is visible to users with the `manage_options` capability.
+- **Referrers screen:** the **Referrers** item in the Top 10 admin menu lists up to 100 top referring websites with their views. Click a website to see its pages, the posts each page sent visitors to and the views for each. You can search both lists, sort them by address or views, and delete single or selected rows. Search covers the referring address, and on a website's list the destination post title. Set the number of rows per page under **Screen Options**. It is visible to users with the `manage_options` capability.
 - **Statistics screen:** an **External referrers** panel below the table shows the top 20 websites for the date range selected in the statistics filter. It is visible to users with the `manage_options` capability.
 - **Post editor:** the Top 10 metabox shows up to 10 top external referrers for that post, to users who can edit it.
 
@@ -50,7 +50,7 @@ Top 10 does not use tracking cookies and does not store IP addresses or user age
 
 ## Removing the data
 
-Turning the setting off stops new referrers from being recorded and keeps the counts already stored until retention removes them. To delete them sooner, click **Empty referrer log** on the **Referrers** screen. This affects the current site only and does not change view counts. Uninstalling Top 10 removes the referrer tables only when **Delete counter data on uninstall** is enabled.
+Turning the setting off stops new referrers from being recorded and keeps the counts already stored until retention removes them. To delete them sooner, delete rows on the **Referrers** screen, or click **Empty referrer log** above the list to delete them all. This affects the current site only and does not change view counts. Uninstalling Top 10 removes the referrer tables only when **Delete counter data on uninstall** is enabled.
 
 ## See also
 
