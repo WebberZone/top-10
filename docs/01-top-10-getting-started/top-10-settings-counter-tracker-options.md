@@ -119,7 +119,7 @@ Counts each visitor once per post per day, without cookies. Only a daily salted 
 
 ### Track external referrers *(Pro only)*
 
-Stores daily counts by external host for each post. Referrer paths, query strings and credentials are discarded. Disabled by default. Counts are kept for the visits log retention period. See [Referrer tracking in Top 10 Pro](https://webberzone.com/support/knowledgebase/referrer-tracking-in-top-10/).
+Stores daily counts by external referring page for each post. Query strings, fragments and credentials are discarded. Disabled by default. Counts are kept for the visits log retention period. See [How to track referrers in WordPress using Top 10 Pro](https://webberzone.com/support/knowledgebase/referrer-tracking-in-top-10/).
 
 ### Load tracker on all pages
 

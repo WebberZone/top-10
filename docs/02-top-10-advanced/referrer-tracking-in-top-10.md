@@ -1,6 +1,6 @@
 ---
 slug: referrer-tracking-in-top-10
-title: "Referrer tracking in Top 10 Pro"
+title: "How to track referrers in WordPress using Top 10 Pro"
 products: [top-10]
 sections: ["02-top-10-advanced"]
 tags: [pro, referrers, statistics, top-10]
@@ -11,44 +11,46 @@ toc: true
 
 [toc]
 
-[Top 10 Pro](https://webberzone.com/plugins/top-10/pro/) 4.7.0 can record which external sites send visitors to each post. Use it to see which sites, search engines and social networks drive your views.
+To see where your visitors come from, you can track referrers in WordPress with [Top 10 Pro](https://webberzone.com/plugins/top-10/pro/). It records which external websites and pages send traffic to each post, and keeps the data in your own database. Use it to find the sites, search engines and social networks that drive your views.
 
-## Turn on referrer tracking
+## How to turn on referrer tracking in WordPress
 
-**Track external referrers** is a Pro setting in [Counter and tracker options](https://webberzone.com/support/knowledgebase/top-10-settings-counter-tracker-options/). It is off by default and needs an active Top 10 Pro license.
+**Track external referrers** is a Pro setting in [Counter and tracker options](https://webberzone.com/support/knowledgebase/top-10-settings-counter-tracker-options/). It is off by default and needs an active Top 10 Pro license. See [How to turn referrer tracking on or off](turn-referrer-tracking-on-or-off-in-top-10.md).
 
 It works with both **Funnel** and **Legacy** tracking methods. Top 10 only records referrers for views that it counts, so your tracker, user group and bot settings still apply.
 
-## What is stored
+## What referrer data is stored
 
-Top 10 stores a daily count of views for each post and external source. Each source is reduced to its scheme and host, for example `https://news.example.com`. Paths, query strings, fragments and credentials are discarded before anything is saved.
+Top 10 stores a daily count of views for each post and referring page, for example `https://news.example.com/reviews/top-10`. Query strings, fragments, credentials and port numbers are discarded before anything is saved. Versions before 4.9.0 stored only the scheme and host, and records made by those versions stay that way.
 
-- A leading `www.` is removed, so `www.example.com` and `example.com` are one source.
+Many sites send only their domain. Top 10 counts these visits as the homepage of that site. It also stores only the domain for `android-app` and `ios-app` sources and for addresses longer than 320 characters.
+
+- A leading `www.` is removed, so `www.example.com` and `example.com` are one website.
 - Referrers from your own site are ignored.
 - Only `http`, `https`, `android-app` and `ios-app` sources are recorded.
-- Invalid or oversized values are ignored.
+- Invalid values, and values longer than 512 characters, are ignored.
 
 Visits with no referrer, such as direct visits and links from sources that hide the referrer, are not recorded as a source.
 
-## Where referrers appear
+## Where to see your referral traffic
 
-- **Referrers screen:** the **Referrers** item in the Top 10 admin menu lists up to 100 top external hosts for the site, with their views. It is visible to users with the `manage_options` capability.
-- **Statistics screen:** an **External referrers** panel below the table shows the top 20 hosts for the date range selected in the statistics filter. It is visible to users with the `manage_options` capability.
+- **Referrers screen:** the **Referrers** item in the Top 10 admin menu lists up to 100 top referring websites with their views. Click a website to see its pages, the posts each page sent visitors to and the views for each. This list shows up to 500 rows. It is visible to users with the `manage_options` capability.
+- **Statistics screen:** an **External referrers** panel below the table shows the top 20 websites for the date range selected in the statistics filter. It is visible to users with the `manage_options` capability.
 - **Post editor:** the Top 10 metabox shows up to 10 top external referrers for that post, to users who can edit it.
 
 ## Retention
 
-Referrer counts are kept for the **Visits log retention period** set in [Maintenance options](https://webberzone.com/support/knowledgebase/top-10-maintenance-options/). The default is 30 days. The scheduled maintenance job removes older rows and any host that no longer has counts. Each screen notes that it shows referrers recorded within that period.
+Referrer counts are kept for the **Visits log retention period** set in [Maintenance options](https://webberzone.com/support/knowledgebase/top-10-maintenance-options/). The default is 30 days. The scheduled maintenance job removes older rows and any source that no longer has counts. Each screen notes that it shows referrers recorded within that period.
 
 Use the `tptn_log_retention_days` filter to change the period in code.
 
 ## Privacy
 
-Top 10 does not use tracking cookies and does not store IP addresses or user agents for referrer tracking. The stored data is limited to the external host, the post, the site and the date. Review your site's privacy information for the features you enable. This description does not determine your site's legal obligations.
+Top 10 does not use tracking cookies and does not store IP addresses or user agents for referrer tracking. The stored data is limited to the referring page address, the post, the site and the date. A page path can contain personal information, such as a username. Review your site's privacy information for the features you enable. This description does not determine your site's legal obligations.
 
 ## Removing the data
 
-Turning the setting off stops new referrers from being recorded and keeps the counts already stored until retention removes them. Uninstalling Top 10 removes the referrer tables only when **Delete counter data on uninstall** is enabled.
+Turning the setting off stops new referrers from being recorded and keeps the counts already stored until retention removes them. To delete them sooner, click **Empty referrer log** on the **Referrers** screen. This affects the current site only and does not change view counts. Uninstalling Top 10 removes the referrer tables only when **Delete counter data on uninstall** is enabled.
 
 ## See also
 
