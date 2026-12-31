@@ -80,7 +80,7 @@ Top 10 is free to use and packed with features right out of the box. The Pro upg
 | WP-CLI commands (counts, DB, cache, settings, cron, popular, status) | ❌ | ✅ |
 | **Support** |  |  |
 | Community forum | ✅ | ✅ |
-| Priority email support | ❌ | ✅ |
+| Direct email support | ❌ | ✅ |
 
 ---
 
@@ -93,6 +93,6 @@ All paid plans include the same Pro features. The difference is the number of si
 | All Pro features | ✅ | ✅ | ✅ |
 | Number of sites | 1 site | 5 to unlimited | Unlimited |
 | Use on client sites | ❌ | ❌ | ✅ |
-| Priority email support | ✅ | ✅ | ✅ |
+| Email support | Direct | Direct | Priority |
 
 [Upgrade to Top 10 Pro →](https://webberzone.com/plugins/top-10/pro/)
