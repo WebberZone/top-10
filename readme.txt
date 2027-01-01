@@ -170,6 +170,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 **Fixed**
 
 * [Pro] Disabled referrer tracking could retain a referrer when recording views through the Query, AJAX, or REST tracker.
+* WP-Cron reschedule errors for Top 10 cron jobs could be cleared before an admin notice appeared when only a one-off catch-up event was scheduled.
 * Pressing Enter in the setup wizard went back to the previous step.
 * [Pro] Unique visitor counts for posts published after counting started could be marked as partial.
 * Invalid entries in the Top 10 metabox could overwrite saved view counts or post settings.

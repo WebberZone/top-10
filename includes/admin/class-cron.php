@@ -248,6 +248,8 @@ class Cron {
 
 		$this->aggregation_cron_was_missing      = $was_missing;
 		$this->aggregation_cron_interval_changed = ! $was_missing;
+
+		self::clear_reschedule_error( 'tptn_aggregation_cron_hook' );
 	}
 
 	/**
@@ -394,11 +396,37 @@ class Cron {
 	}
 
 	/**
+	 * Whether a tracked hook has the recurring schedule this plugin expects.
+	 *
+	 * Do not use wp_next_scheduled() alone for aggregation: a one-off catch-up event
+	 * (schedule false) can satisfy it while the recurring job is still missing.
+	 *
+	 * @since 4.9.0
+	 *
+	 * @param string $hook Hook name.
+	 * @return bool
+	 */
+	private static function is_tracked_hook_properly_scheduled( $hook ) {
+		if ( 'tptn_aggregation_cron_hook' === $hook ) {
+			/** This filter is documented in includes/admin/class-cron.php */
+			$interval = (string) apply_filters( 'tptn_aggregation_cron_interval', 'two_minutes' );
+
+			return self::has_aggregation_schedule( $interval );
+		}
+
+		if ( 'tptn_cron_hook' === $hook ) {
+			return wp_next_scheduled( $hook ) && wp_get_schedule( $hook );
+		}
+
+		return (bool) wp_next_scheduled( $hook );
+	}
+
+	/**
 	 * Retrieve the last recorded cron scheduling error for a hook, if any.
 	 *
 	 * Core reports a reschedule failure when update_option( 'cron' ) is a no-op —
 	 * e.g. a concurrent cron run already saved the identical schedule. If the hook
-	 * has a valid next occurrence the recorded error is stale: clear and ignore it.
+	 * has a valid recurring schedule the recorded error is stale: clear and ignore it.
 	 *
 	 * @since 4.4.0
 	 *
@@ -406,18 +434,38 @@ class Cron {
 	 * @return array{code: string, message: string, time: int}|false Error data, or false if none recorded.
 	 */
 	public static function get_reschedule_error( $hook ) {
+		if ( ! in_array( $hook, self::TRACKED_HOOKS, true ) ) {
+			return false;
+		}
+
 		$error = get_transient( self::RESCHEDULE_ERROR_TRANSIENT_PREFIX . $hook );
 
 		if ( ! is_array( $error ) ) {
 			return false;
 		}
 
-		if ( wp_next_scheduled( $hook ) ) {
+		if ( self::is_tracked_hook_properly_scheduled( $hook ) ) {
 			delete_transient( self::RESCHEDULE_ERROR_TRANSIENT_PREFIX . $hook );
+
 			return false;
 		}
 
 		return $error;
+	}
+
+	/**
+	 * Clear the recorded cron scheduling error for one tracked hook.
+	 *
+	 * @since 4.9.0
+	 *
+	 * @param string $hook Hook name.
+	 */
+	public static function clear_reschedule_error( $hook ) {
+		if ( ! in_array( $hook, self::TRACKED_HOOKS, true ) ) {
+			return;
+		}
+
+		delete_transient( self::RESCHEDULE_ERROR_TRANSIENT_PREFIX . $hook );
 	}
 
 	/**
@@ -427,7 +475,7 @@ class Cron {
 	 */
 	public static function clear_reschedule_errors() {
 		foreach ( self::TRACKED_HOOKS as $hook ) {
-			delete_transient( self::RESCHEDULE_ERROR_TRANSIENT_PREFIX . $hook );
+			self::clear_reschedule_error( $hook );
 		}
 	}
 }
