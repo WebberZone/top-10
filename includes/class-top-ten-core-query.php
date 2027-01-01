@@ -424,8 +424,9 @@ class Top_Ten_Core_Query extends \WP_Query {
 
 		$generated_date_query = null;
 
-		$date_query = Helpers::sanitize_date_query( $args['date_query'] ?? null );
-		if ( ! $date_query ) {
+		if ( ! empty( $args['date_query'] ) && is_array( $args['date_query'] ) ) {
+			$date_query = $args['date_query'];
+		} else {
 			// Create date_query from how_old parameter.
 			$date_query           = array(
 				array(

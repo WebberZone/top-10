@@ -189,7 +189,7 @@ class Blocks {
 			),
 			true
 		);
-		unset( $supported['post_status'], $supported['post_type'], $supported['post_password'], $supported['search_columns'] );
+		unset( $supported['post_type'], $supported['post_password'], $supported['search_columns'] );
 		$arguments = array_replace( $defaults, array_intersect_key( array_filter( $attributes, 'is_scalar' ), $supported ) );
 
 		if ( isset( $attributes['other_attributes'] ) && is_string( $attributes['other_attributes'] ) ) {
