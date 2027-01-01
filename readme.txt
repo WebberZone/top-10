@@ -172,6 +172,7 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 * [Pro] Disabled referrer tracking could retain a referrer when recording views through the Query, AJAX, or REST tracker.
 * Pressing Enter in the setup wizard went back to the previous step.
 * [Pro] Unique visitor counts for posts published after counting started could be marked as partial.
+* Invalid entries in the Top 10 metabox could overwrite saved view counts or post settings.
 
 = 4.8.0 =
 
