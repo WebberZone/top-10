@@ -723,6 +723,9 @@ class Helpers {
 
 		// Matching on a password would let a list confirm a guess; a falsy has_password only hides protected posts.
 		unset( $args['post_password'] );
+		if ( 'publish' !== ( $args['post_status'] ?? null ) ) {
+			unset( $args['post_status'] );
+		}
 		if ( ! empty( $args['has_password'] ) ) {
 			unset( $args['has_password'] );
 		}
@@ -735,23 +738,22 @@ class Helpers {
 		}
 
 		if ( isset( $args['date_query'] ) ) {
-			$args['date_query'] = self::sanitize_date_query( $args['date_query'], false );
+			$args['date_query'] = self::sanitize_date_query( $args['date_query'] );
 		}
 
 		return $args;
 	}
 
 	/**
-	 * Validate date clauses before handing them to WordPress.
+	 * Validate content-authored date clauses before handing them to WordPress.
 	 *
 	 * @param mixed  $query Date query.
-	 * @param bool   $trusted Whether the arguments were supplied by PHP.
 	 * @param int    $depth Current nesting depth.
 	 * @param string $inherited_compare Parent comparison.
 	 * @return array Valid clauses and groups.
 	 */
-	public static function sanitize_date_query( $query, bool $trusted = true, int $depth = 0, string $inherited_compare = '=' ): array {
-		if ( ! is_array( $query ) || ( ! $trusted && $depth >= 10 ) ) {
+	private static function sanitize_date_query( $query, int $depth = 0, string $inherited_compare = '=' ): array {
+		if ( ! is_array( $query ) || $depth >= 10 ) {
 			return array();
 		}
 
@@ -812,10 +814,8 @@ class Helpers {
 				$clean[ $key ] = strtoupper( $value );
 			} elseif ( 'compare' === $key && in_array( $compare, $operators, true ) && is_string( $value ) ) {
 				$clean[ $key ] = $compare;
-			} elseif ( 'column' === $key && $trusted && is_string( $value ) ) {
-				$clean[ $key ] = $value;
-			} elseif ( ( ( is_int( $key ) && $key >= 0 ) || ( $trusted && ! in_array( $key, array_merge( $parts, array( 'before', 'after', 'inclusive', 'relation', 'compare', 'column' ) ), true ) ) ) && is_array( $value ) ) {
-				$child = self::sanitize_date_query( $value, $trusted, $depth + 1, $compare );
+			} elseif ( is_int( $key ) && $key >= 0 && is_array( $value ) ) {
+				$child = self::sanitize_date_query( $value, $depth + 1, $compare );
 				if ( $child ) {
 					$clean[ $key ] = $child;
 				}

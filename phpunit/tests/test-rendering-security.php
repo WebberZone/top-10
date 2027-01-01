@@ -94,17 +94,33 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 				array(
 					'thumb_size' => array( 120, 90 ),
 					'limit'      => 3,
+					'post_status' => 'publish',
 					'date_query' => array( array( 'year' => 2024 ) ),
 				)
 			);
+			$block_args = $captured;
+			$this->render_popular_block( array( 'post_status' => array( 'publish' ) ) );
 		} finally {
 			remove_filter( 'tptn_block_options', $filter );
 		}
 
 		$this->assert_safe_html( $html );
-		$this->assertSame( tptn_get_settings_with_defaults()['thumb_size'], $captured['thumb_size'] );
-		$this->assertSame( '3', $captured['limit'] );
-		$this->assertArrayNotHasKey( 'date_query', $captured );
+		$this->assertSame( tptn_get_settings_with_defaults()['thumb_size'], $block_args['thumb_size'] );
+		$this->assertSame( '3', $block_args['limit'] );
+		$this->assertArrayNotHasKey( 'date_query', $block_args );
+		$this->assertArrayNotHasKey( 'post_status', $captured );
+		$query = new \WebberZone\Top_Ten\Top_Ten_Core_Query( $block_args );
+		$this->assertSame( array( 'publish' ), $query->query_args['post_status'] );
+
+		add_filter( 'shortcode_atts_top-10', $filter );
+		try {
+			$html = do_shortcode( '[tptn_list post_status="publish" cache="0"]' );
+		} finally {
+			remove_filter( 'shortcode_atts_top-10', $filter );
+		}
+		$this->assert_safe_html( $html );
+		$query = new \WebberZone\Top_Ten\Top_Ten_Core_Query( $captured );
+		$this->assertSame( array( 'publish' ), $query->query_args['post_status'] );
 	}
 
 	public function test_locked_posts_do_not_expose_body_images() {
