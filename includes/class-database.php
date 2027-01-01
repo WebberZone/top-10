@@ -1113,7 +1113,8 @@ class Database {
 			return self::update_counts_direct( $post_id, $blog_id, $activate_counter, $source, $is_unique, null, null, $weight );
 		}
 
-		return self::append_to_funnel( $post_id, $blog_id, $activate_counter, $source, $is_unique, null, null, $referrer_host, $weight );
+		// Only the Pro handler may store an enabled, normalized referrer.
+		return self::append_to_funnel( $post_id, $blog_id, $activate_counter, $source, $is_unique, null, null, '', $weight );
 	}
 
 	/**

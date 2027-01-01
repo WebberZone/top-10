@@ -40,11 +40,19 @@ class Statistics_Table extends \WP_List_Table {
 	public $network_wide;
 
 	/**
-	 * Visitor coverage for each site and reporting interval in this table.
+	 * Visitor coverage for each site, reporting interval and publish date in this table.
 	 *
 	 * @var array<string,string>
 	 */
 	private $visitor_coverage = array();
+
+	/**
+	 * Incomplete visitor days for each site in this table.
+	 *
+	 * @since 4.8.1
+	 * @var array
+	 */
+	private $coverage_gaps = array();
 
 	/**
 	 * Class constructor.
@@ -306,6 +314,33 @@ class Statistics_Table extends \WP_List_Table {
 		}
 		unset( $result );
 
+		if ( $visitor_schema ) {
+			// One query per site for the publish dates that scope visitor coverage.
+			$publish_dates = array();
+			foreach ( array_unique( array_column( $results, 'blog_id' ) ) as $blog_id ) {
+				// Counts can outlive a deleted site, whose posts table is gone.
+				if ( is_multisite() && ! get_site( (int) $blog_id ) ) {
+					continue;
+				}
+				$ids         = wp_list_pluck( wp_list_filter( $results, array( 'blog_id' => $blog_id ) ), 'ID' );
+				$posts_table = $wpdb->get_blog_prefix( (int) $blog_id ) . 'posts';
+				$posts       = $wpdb->get_results(
+					$wpdb->prepare(
+						"SELECT ID, post_date FROM %i WHERE post_status = 'publish' AND ID IN (" . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+						array_merge( array( $posts_table ), array_values( $ids ) )
+					),
+					ARRAY_A
+				);
+				foreach ( $posts as $post ) {
+					$publish_dates[ $blog_id . ':' . $post['ID'] ] = $post['post_date'];
+				}
+			}
+			foreach ( $results as &$result ) {
+				$result['post_date'] = $publish_dates[ $result['blog_id'] . ':' . $result['ID'] ] ?? '';
+			}
+			unset( $result );
+		}
+
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		return $results;
 	}
@@ -371,6 +406,7 @@ class Statistics_Table extends \WP_List_Table {
 		$fields[] = "{$wpdb->posts}.post_title as title";
 		$fields[] = "{$wpdb->posts}.post_type";
 		$fields[] = "{$wpdb->posts}.post_date";
+		$fields[] = "{$wpdb->posts}.post_status";
 		$fields[] = "{$wpdb->posts}.post_author";
 
 		$fields[] = 'ttt.postnumber as ID';
@@ -730,7 +766,7 @@ class Statistics_Table extends \WP_List_Table {
 		if ( null === $item['total_visitors'] ) {
 			return '—';
 		}
-		$coverage = $this->get_visitor_coverage( (int) $item['blog_id'] );
+		$coverage = $this->get_visitor_coverage( (int) $item['blog_id'], null, null, $this->get_published_at( $item ) );
 		if ( 'unavailable' === $coverage ) {
 			return '—';
 		}
@@ -752,7 +788,7 @@ class Statistics_Table extends \WP_List_Table {
 			return '—';
 		}
 		$range    = $this->get_current_filter_dates();
-		$coverage = $this->get_visitor_coverage( (int) ( $item['blog_id'] ?? get_current_blog_id() ), $range['from'], $range['to'] );
+		$coverage = $this->get_visitor_coverage( (int) ( $item['blog_id'] ?? get_current_blog_id() ), $range['from'], $range['to'], $this->get_published_at( $item ) );
 		if ( 'unavailable' === $coverage ) {
 			return '—';
 		}
@@ -764,17 +800,29 @@ class Statistics_Table extends \WP_List_Table {
 	}
 
 	/**
-	 * Get coverage once per site and interval for measured visitor counts.
+	 * Get the publish time that scopes a row's visitor coverage.
+	 *
+	 * @since 4.8.1
+	 * @param array $item Current item.
+	 * @return string Publish time, or empty when the row is not a published post.
+	 */
+	private function get_published_at( $item ) {
+		return 'publish' === ( $item['post_status'] ?? 'publish' ) ? (string) ( $item['post_date'] ?? '' ) : '';
+	}
+
+	/**
+	 * Get coverage once per site, interval and publish date for measured visitor counts.
 	 *
 	 * @param int         $blog_id Site ID.
 	 * @param string|null $from_date Inclusive start or null for lifetime totals.
 	 * @param string|null $to_date Inclusive end or null for the current time.
+	 * @param string      $published_at Publish time of the row's post, empty for site-wide rows.
 	 * @return string Coverage status.
 	 */
-	private function get_visitor_coverage( $blog_id, $from_date = null, $to_date = null ) {
-		$key = implode( ':', array( $blog_id, $from_date ?? '', $to_date ?? '' ) );
+	private function get_visitor_coverage( $blog_id, $from_date = null, $to_date = null, $published_at = '' ) {
+		$key = implode( ':', array( $blog_id, $from_date ?? '', $to_date ?? '', $published_at ) );
 		if ( ! isset( $this->visitor_coverage[ $key ] ) ) {
-			$this->visitor_coverage[ $key ] = class_exists( 'WebberZone\\Top_Ten\\Pro\\Unique_Visitors' ) ? \WebberZone\Top_Ten\Pro\Unique_Visitors::get_coverage_status( $blog_id, $from_date, $to_date, 0 ) : 'unavailable';
+			$this->visitor_coverage[ $key ] = class_exists( 'WebberZone\\Top_Ten\\Pro\\Unique_Visitors' ) ? \WebberZone\Top_Ten\Pro\Unique_Visitors::get_coverage_status( $blog_id, $from_date, $to_date, 0, '' === $published_at ? null : $published_at, $this->coverage_gaps ) : 'unavailable';
 		}
 		return $this->visitor_coverage[ $key ];
 	}

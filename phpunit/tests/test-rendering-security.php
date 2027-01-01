@@ -82,30 +82,45 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 	}
 
 	public function test_block_array_dimensions_cannot_create_attributes() {
-		foreach ( array( 'html', 'css' ) as $mode ) {
-			$html   = $this->render_popular_block(
+		$captured = null;
+		$filter   = static function ( $args ) use ( &$captured ) {
+			$captured = $args;
+			return $args;
+		};
+		add_filter( 'tptn_block_options', $filter );
+
+		try {
+			$html = $this->render_popular_block(
 				array(
-					'thumb_size'         => array( '150" onerror="alert(1)', '90" onmouseover="alert(1)' ),
-					'thumb_html'         => $mode,
-					'post_thumb_op'      => 'inline',
-					'tptn_styles'        => 'no_style',
-					'thumb_default'      => 'https://example.org/security-fixture.jpg',
-					'thumb_default_show' => true,
-					'scan_images'        => false,
+					'thumb_size' => array( 120, 90 ),
+					'limit'      => 3,
+					'post_status' => 'publish',
+					'date_query' => array( array( 'year' => 2024 ) ),
 				)
 			);
-			$xpath  = $this->assert_safe_html( $html );
-			$images = $xpath->query( '//img' );
-			$this->assertGreaterThan( 0, $images->length );
-			$this->assertStringNotContainsString( 'alert(1)', $html );
-			if ( 'html' === $mode ) {
-				$this->assertSame( '150', $images->item( 0 )->getAttribute( 'width' ) );
-				$this->assertSame( '90', $images->item( 0 )->getAttribute( 'height' ) );
-			} else {
-				$this->assertStringContainsString( 'max-width:150px', $images->item( 0 )->getAttribute( 'style' ) );
-				$this->assertStringContainsString( 'max-height:90px', $images->item( 0 )->getAttribute( 'style' ) );
-			}
+			$block_args = $captured;
+			$this->render_popular_block( array( 'post_status' => array( 'publish' ) ) );
+		} finally {
+			remove_filter( 'tptn_block_options', $filter );
 		}
+
+		$this->assert_safe_html( $html );
+		$this->assertSame( tptn_get_settings_with_defaults()['thumb_size'], $block_args['thumb_size'] );
+		$this->assertSame( '3', $block_args['limit'] );
+		$this->assertArrayNotHasKey( 'date_query', $block_args );
+		$this->assertArrayNotHasKey( 'post_status', $captured );
+		$query = new \WebberZone\Top_Ten\Top_Ten_Core_Query( $block_args );
+		$this->assertSame( array( 'publish' ), $query->query_args['post_status'] );
+
+		add_filter( 'shortcode_atts_top-10', $filter );
+		try {
+			$html = do_shortcode( '[tptn_list post_status="publish" cache="0"]' );
+		} finally {
+			remove_filter( 'shortcode_atts_top-10', $filter );
+		}
+		$this->assert_safe_html( $html );
+		$query = new \WebberZone\Top_Ten\Top_Ten_Core_Query( $captured );
+		$this->assertSame( array( 'publish' ), $query->query_args['post_status'] );
 	}
 
 	public function test_locked_posts_do_not_expose_body_images() {

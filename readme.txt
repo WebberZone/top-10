@@ -2,7 +2,7 @@
 Tags: popular posts, post views, page views, most viewed posts, popular posts widget
 Contributors: webberzone, ajay
 Donate link: https://webberzone.com/go/donate-wz
-Stable tag: 4.8.0
+Stable tag: 4.8.1
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -152,6 +152,17 @@ No. Top 10 tracks page views and displays popular posts. It is not designed to r
 Report security bugs through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/top-10). The Patchstack team helps validate, triage and handle any security vulnerabilities.
 
 == Changelog ==
+
+= 4.8.1 =
+
+**Security**
+
+* Hardened validation of popular posts query options.
+
+**Fixed**
+
+* [Pro] Disabled referrer tracking could retain a referrer when recording views through the Query, AJAX, or REST tracker.
+* Pressing Enter in the setup wizard went back to the previous step.
 
 = 4.8.0 =
 

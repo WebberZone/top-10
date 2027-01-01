@@ -424,9 +424,7 @@ class Top_Ten_Core_Query extends \WP_Query {
 
 		$generated_date_query = null;
 
-		// Set date_query.
 		if ( ! empty( $args['date_query'] ) && is_array( $args['date_query'] ) ) {
-			// If date_query is already provided, use it as-is.
 			$date_query = $args['date_query'];
 		} else {
 			// Create date_query from how_old parameter.
