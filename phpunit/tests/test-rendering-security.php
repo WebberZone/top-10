@@ -82,30 +82,29 @@ class Test_Top_Ten_Rendering_Security extends WP_UnitTestCase {
 	}
 
 	public function test_block_array_dimensions_cannot_create_attributes() {
-		foreach ( array( 'html', 'css' ) as $mode ) {
-			$html   = $this->render_popular_block(
+		$captured = null;
+		$filter   = static function ( $args ) use ( &$captured ) {
+			$captured = $args;
+			return $args;
+		};
+		add_filter( 'tptn_block_options', $filter );
+
+		try {
+			$html = $this->render_popular_block(
 				array(
-					'thumb_size'         => array( '150" onerror="alert(1)', '90" onmouseover="alert(1)' ),
-					'thumb_html'         => $mode,
-					'post_thumb_op'      => 'inline',
-					'tptn_styles'        => 'no_style',
-					'thumb_default'      => 'https://example.org/security-fixture.jpg',
-					'thumb_default_show' => true,
-					'scan_images'        => false,
+					'thumb_size' => array( 120, 90 ),
+					'limit'      => 3,
+					'date_query' => array( array( 'year' => 2024 ) ),
 				)
 			);
-			$xpath  = $this->assert_safe_html( $html );
-			$images = $xpath->query( '//img' );
-			$this->assertGreaterThan( 0, $images->length );
-			$this->assertStringNotContainsString( 'alert(1)', $html );
-			if ( 'html' === $mode ) {
-				$this->assertSame( '150', $images->item( 0 )->getAttribute( 'width' ) );
-				$this->assertSame( '90', $images->item( 0 )->getAttribute( 'height' ) );
-			} else {
-				$this->assertStringContainsString( 'max-width:150px', $images->item( 0 )->getAttribute( 'style' ) );
-				$this->assertStringContainsString( 'max-height:90px', $images->item( 0 )->getAttribute( 'style' ) );
-			}
+		} finally {
+			remove_filter( 'tptn_block_options', $filter );
 		}
+
+		$this->assert_safe_html( $html );
+		$this->assertSame( tptn_get_settings_with_defaults()['thumb_size'], $captured['thumb_size'] );
+		$this->assertSame( '3', $captured['limit'] );
+		$this->assertArrayNotHasKey( 'date_query', $captured );
 	}
 
 	public function test_locked_posts_do_not_expose_body_images() {

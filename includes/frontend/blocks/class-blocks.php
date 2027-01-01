@@ -10,6 +10,7 @@ namespace WebberZone\Top_Ten\Frontend\Blocks;
 use WebberZone\Top_Ten\Admin\Settings;
 use WebberZone\Top_Ten\Counter;
 use WebberZone\Top_Ten\Frontend\Styles_Handler;
+use WebberZone\Top_Ten\Util\Helpers;
 use WebberZone\Top_Ten\Util\Hook_Registry;
 
 if ( ! defined( 'WPINC' ) ) {
@@ -136,14 +137,29 @@ class Blocks {
 			)
 		);
 
-		$arguments = wp_parse_args( $attributes, $defaults );
+		$supported = Helpers::get_wp_query_arguments() + array_fill_keys(
+			array(
+				'daily', 'daily_range', 'hour_range', 'daily_midnight', 'how_old', 'limit', 'offset',
+				'blog_id', 'post_types', 'include_cat_ids', 'include_post_ids', 'exclude_post_ids',
+				'exclude_cat_slugs', 'exclude_categories', 'exclude_terms_include_parents', 'exclude_current_post',
+				'strict_limit', 'heading', 'title', 'title_daily', 'title_length', 'extra_class', 'tptn_styles',
+				'show_excerpt', 'excerpt_length', 'show_author', 'show_date', 'disp_list_count', 'show_ratings',
+				'link_new_window', 'link_nofollow', 'blank_output', 'blank_output_text', 'before_list',
+				'after_list', 'before_list_item', 'after_list_item', 'post_thumb_op', 'thumb_size',
+				'thumb_html', 'thumb_meta', 'thumb_crop', 'scan_images', 'thumb_default_show', 'thumb_default',
+				'cache', 'cache_time',
+			),
+			true
+		);
+		unset( $supported['post_status'], $supported['post_type'], $supported['post_password'], $supported['search_columns'] );
+		$arguments = array_replace( $defaults, array_intersect_key( array_filter( $attributes, 'is_scalar' ), $supported ) );
 
-		if ( isset( $attributes['other_attributes'] ) ) {
-			// Saving without unfiltered_html turns each & into &amp;, which would hide every parameter after the first.
-			$arguments = wp_parse_args( is_string( $attributes['other_attributes'] ) ? str_replace( '&amp;', '&', $attributes['other_attributes'] ) : $attributes['other_attributes'], $arguments );
+		if ( isset( $attributes['other_attributes'] ) && is_string( $attributes['other_attributes'] ) ) {
+			$overrides = wp_parse_args( str_replace( '&amp;', '&', $attributes['other_attributes'] ) );
+			$arguments = array_replace( $arguments, array_intersect_key( array_filter( $overrides, 'is_scalar' ), $supported ) );
 		}
 
-		$arguments = \WebberZone\Top_Ten\Util\Helpers::sanitize_content_args( $arguments );
+		$arguments = Helpers::sanitize_content_args( $arguments );
 
 		/**
 		 * Filters arguments passed to get_tptn for the block.
