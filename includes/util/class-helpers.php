@@ -734,29 +734,106 @@ class Helpers {
 			$args['meta_query'] = self::sanitize_content_meta_query( $args['meta_query'] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 		}
 
-		// A date query column can name any table field, including the post password.
 		if ( isset( $args['date_query'] ) ) {
-			$args['date_query'] = self::remove_date_query_columns( $args['date_query'] );
+			$args['date_query'] = self::sanitize_date_query( $args['date_query'], false );
 		}
 
 		return $args;
 	}
 
 	/**
-	 * Drop column names from a date query and its nested clauses.
+	 * Validate date clauses before handing them to WordPress.
 	 *
-	 * @since 4.7.7
-	 *
-	 * @param mixed $date_query Date query.
-	 * @return mixed Date query comparing the default column only.
+	 * @param mixed  $query Date query.
+	 * @param bool   $trusted Whether the arguments were supplied by PHP.
+	 * @param int    $depth Current nesting depth.
+	 * @param string $inherited_compare Parent comparison.
+	 * @return array Valid clauses and groups.
 	 */
-	private static function remove_date_query_columns( $date_query ) {
-		if ( ! is_array( $date_query ) ) {
-			return $date_query;
+	public static function sanitize_date_query( $query, bool $trusted = true, int $depth = 0, string $inherited_compare = '=' ): array {
+		if ( ! is_array( $query ) || ( ! $trusted && $depth >= 10 ) ) {
+			return array();
 		}
-		unset( $date_query['column'] );
 
-		return array_map( array( self::class, 'remove_date_query_columns' ), $date_query );
+		$bounds    = array(
+			'year'          => array( 1, 9999 ),
+			'month'         => array( 1, 12 ),
+			'monthnum'      => array( 1, 12 ),
+			'week'          => array( 0, 53 ),
+			'w'             => array( 0, 53 ),
+			'dayofyear'     => array( 1, 366 ),
+			'day'           => array( 1, 31 ),
+			'dayofweek'     => array( 1, 7 ),
+			'dayofweek_iso' => array( 1, 7 ),
+			'hour'          => array( 0, 23 ),
+			'minute'        => array( 0, 59 ),
+			'second'        => array( 0, 59 ),
+		);
+		$parts     = array_keys( $bounds );
+		$operators = array( '=', '!=', '>', '>=', '<', '<=', 'IN', 'NOT IN', 'BETWEEN', 'NOT BETWEEN' );
+		$compare   = isset( $query['compare'] ) && is_string( $query['compare'] ) ? strtoupper( $query['compare'] ) : $inherited_compare;
+		$compare   = in_array( $compare, $operators, true ) ? $compare : $inherited_compare;
+		$clean     = array();
+
+		foreach ( $query as $key => $value ) {
+			if ( in_array( $key, $parts, true ) ) {
+				$values = is_array( $value ) ? array_values( $value ) : array( $value );
+				$valid  = array_filter(
+					$values,
+					static function ( $part ) use ( $bounds, $key ) {
+						return self::is_date_integer( $part, $bounds[ $key ] );
+					}
+				);
+				$range  = in_array( $compare, array( 'BETWEEN', 'NOT BETWEEN' ), true );
+				$list   = in_array( $compare, array( 'IN', 'NOT IN' ), true );
+				if ( $values && $values === $valid && ( $range ? 2 === count( $values ) : ( $list || ! is_array( $value ) ) ) ) {
+					$clean[ $key ] = is_array( $value ) ? $values : $value;
+				}
+			} elseif ( 'after' === $key || 'before' === $key ) {
+				if ( is_array( $value ) ) {
+					$date = array_intersect_key( $value, array_fill_keys( array( 'year', 'month', 'day', 'hour', 'minute', 'second' ), true ) );
+					foreach ( $date as $part => $number ) {
+						if ( ! self::is_date_integer( $number, $bounds[ $part ] ) ) {
+							continue 2;
+						}
+					}
+					if ( $date && $date === $value && ( ! isset( $date['year'], $date['month'], $date['day'] ) || checkdate( (int) $date['month'], (int) $date['day'], (int) $date['year'] ) ) ) {
+						$clean[ $key ] = $date;
+					}
+				} elseif ( is_string( $value ) && '' !== trim( $value, ' ' ) && ! preg_match( '/[[:cntrl:]]/', $value ) ) {
+					$date = date_parse( $value );
+					if ( 0 === $date['error_count'] && 0 === $date['warning_count'] ) {
+						$clean[ $key ] = $value;
+					}
+				}
+			} elseif ( 'inclusive' === $key && in_array( $value, array( true, false, 0, 1, '0', '1' ), true ) ) {
+				$clean[ $key ] = (bool) $value;
+			} elseif ( 'relation' === $key && is_string( $value ) && in_array( strtoupper( $value ), array( 'AND', 'OR' ), true ) ) {
+				$clean[ $key ] = strtoupper( $value );
+			} elseif ( 'compare' === $key && in_array( $compare, $operators, true ) && is_string( $value ) ) {
+				$clean[ $key ] = $compare;
+			} elseif ( 'column' === $key && $trusted && is_string( $value ) ) {
+				$clean[ $key ] = $value;
+			} elseif ( ( ( is_int( $key ) && $key >= 0 ) || ( $trusted && ! in_array( $key, array_merge( $parts, array( 'before', 'after', 'inclusive', 'relation', 'compare', 'column' ) ), true ) ) ) && is_array( $value ) ) {
+				$child = self::sanitize_date_query( $value, $trusted, $depth + 1, $compare );
+				if ( $child ) {
+					$clean[ $key ] = $child;
+				}
+			}
+		}
+
+		return array_diff_key( $clean, array_fill_keys( array( 'relation', 'compare', 'inclusive', 'column' ), true ) ) ? $clean : array();
+	}
+
+	/**
+	 * Check numeric date components without coercing other value types.
+	 *
+	 * @param mixed $value Date component.
+	 * @param array $bounds Minimum and maximum values.
+	 * @return bool Whether the component is an integer in bounds.
+	 */
+	private static function is_date_integer( $value, array $bounds ): bool {
+		return ( is_int( $value ) || ( is_string( $value ) && ctype_digit( $value ) ) ) && $value >= $bounds[0] && $value <= $bounds[1];
 	}
 
 	/**
