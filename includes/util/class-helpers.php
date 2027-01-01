@@ -759,8 +759,8 @@ class Helpers {
 			'year'          => array( 1, 9999 ),
 			'month'         => array( 1, 12 ),
 			'monthnum'      => array( 1, 12 ),
-			'week'          => array( 0, 53 ),
-			'w'             => array( 0, 53 ),
+			'week'          => array( 1, 53 ),
+			'w'             => array( 1, 53 ),
 			'dayofyear'     => array( 1, 366 ),
 			'day'           => array( 1, 31 ),
 			'dayofweek'     => array( 1, 7 ),
@@ -797,7 +797,7 @@ class Helpers {
 							continue 2;
 						}
 					}
-					if ( $date && $date === $value && ( ! isset( $date['year'], $date['month'], $date['day'] ) || checkdate( (int) $date['month'], (int) $date['day'], (int) $date['year'] ) ) ) {
+					if ( $date && $date === $value && self::is_valid_calendar_date( $date ) ) {
 						$clean[ $key ] = $date;
 					}
 				} elseif ( is_string( $value ) && '' !== trim( $value, ' ' ) && ! preg_match( '/[[:cntrl:]]/', $value ) ) {
@@ -822,7 +822,28 @@ class Helpers {
 			}
 		}
 
-		return array_diff_key( $clean, array_fill_keys( array( 'relation', 'compare', 'inclusive', 'column' ), true ) ) ? $clean : array();
+		return self::is_valid_calendar_date( $clean ) && array_diff_key( $clean, array_fill_keys( array( 'relation', 'compare', 'inclusive', 'column' ), true ) ) ? $clean : array();
+	}
+
+	/**
+	 * Check calendar limits that depend on other components.
+	 *
+	 * @param array $date Date components.
+	 * @return bool Whether the calendar date is valid.
+	 */
+	private static function is_valid_calendar_date( array $date ): bool {
+		$years = (array) ( $date['year'] ?? 2012 );
+		$year  = (int) reset( $years );
+		$month = $date['month'] ?? $date['monthnum'] ?? null;
+		$day   = $date['day'] ?? null;
+		if ( is_numeric( $month ) && is_numeric( $day ) && ! checkdate( (int) $month, (int) $day, is_array( $date['year'] ?? null ) ? 2012 : $year ) ) {
+			return false;
+		}
+
+		$last_day  = new \DateTimeImmutable( sprintf( '%04d-12-31', $year ), new \DateTimeZone( 'UTC' ) );
+		$last_week = $last_day->modify( '-3 days' );
+		return max( (array) ( $date['dayofyear'] ?? 0 ) ) <= 1 + (int) $last_day->format( 'z' )
+			&& max( (array) ( $date['week'] ?? $date['w'] ?? 0 ) ) <= ( isset( $date['year'] ) ? (int) $last_week->format( 'W' ) : 53 );
 	}
 
 	/**
