@@ -155,6 +155,8 @@ Report security bugs through the [Patchstack Vulnerability Disclosure Program](h
 
 = 4.8.1 =
 
+Release date: 1 January 2027
+
 **Security**
 
 * Hardened validation of popular posts query options.
@@ -217,17 +219,23 @@ Release date: 12 December 2026
 
 = 4.7.4 =
 
+Release date: 8 December 2026
+
 **Security**
 
 * Prevented dynamic view counters from fetching arbitrary URLs or rendering returned markup.
 
 = 4.7.3 =
 
+Release date: 6 December 2026
+
 **Fixed**
 
 * Post views could go uncounted on cached pages when WP Rocket delayed the tracker until visitor interaction.
 
 = 4.7.2 =
+
+Release date: 1 December 2026
 
 **Changed**
 
@@ -280,5 +288,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.8.0 =
-Engagement-based view tracking is off by default. Enable it under Counter/Tracker to filter some automated and very short visits.
+= 4.8.1 =
+Security release. Hardens validation of popular posts query options. Update as soon as possible.
