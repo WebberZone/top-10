@@ -181,17 +181,13 @@ class Metabox {
 	 * @param int $post_id Post ID.
 	 */
 	public static function save_meta_box( $post_id ) {
-		global $wpdb;
-
-		$post_meta = array();
-
 		// Bail if we're doing an auto save.
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return;
 		}
 
 		// If our nonce isn't there, or we can't verify it, bail.
-		if ( ! isset( $_POST['tptn_meta_box_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['tptn_meta_box_nonce'] ), 'tptn_meta_box' ) ) {
+		if ( ! isset( $_POST['tptn_meta_box_nonce'] ) || ! is_string( $_POST['tptn_meta_box_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['tptn_meta_box_nonce'] ) ), 'tptn_meta_box' ) ) {
 			return;
 		}
 
@@ -200,11 +196,20 @@ class Metabox {
 			return;
 		}
 
-		// Update the posts view count.
-		if ( isset( $_POST['total_count'] ) && isset( $_POST['total_count_original'] ) ) {
-			$total_count          = intval( $_POST['total_count'] );
-			$total_count_original = intval( $_POST['total_count_original'] );
-			$blog_id              = get_current_blog_id();
+		foreach ( array( 'total_count', 'total_count_original', 'thumb_meta', 'disable_here', 'exclude_this_post' ) as $field ) {
+			if ( array_key_exists( $field, $_POST ) && ! is_string( $_POST[ $field ] ) ) {
+				return;
+			}
+		}
+
+		$total_count          = self::parse_visit_count( wp_unslash( $_POST['total_count'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The parser rejects invalid counts.
+		$total_count_original = self::parse_visit_count( wp_unslash( $_POST['total_count_original'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The parser rejects invalid counts.
+		if ( null === $total_count || null === $total_count_original ) {
+			return;
+		}
+
+		if ( isset( $_POST['total_count'], $_POST['total_count_original'] ) ) {
+			$blog_id = get_current_blog_id();
 
 			if ( 0 === $total_count ) {
 				Counter::delete_count( $post_id, $blog_id );
@@ -213,19 +218,17 @@ class Metabox {
 			}
 		}
 
-		// Update the thumbnail URL.
-		if ( isset( $_POST['thumb_meta'] ) ) {
-			$thumb_meta = empty( $_POST['thumb_meta'] ) ? '' : sanitize_text_field( wp_unslash( $_POST['thumb_meta'] ) );
-		}
-
+		$thumb_meta = sanitize_text_field( wp_unslash( $_POST['thumb_meta'] ?? '' ) );
 		if ( ! empty( $thumb_meta ) ) {
 			update_post_meta( $post_id, \tptn_get_option( 'thumb_meta' ), $thumb_meta );
 		} else {
 			delete_post_meta( $post_id, \tptn_get_option( 'thumb_meta' ) );
 		}
 
-		$post_meta['disable_here']      = isset( $_POST['disable_here'] ) ? 1 : 0;
-		$post_meta['exclude_this_post'] = isset( $_POST['exclude_this_post'] ) ? 1 : 0;
+		$post_meta = array(
+			'disable_here'      => isset( $_POST['disable_here'] ) ? 1 : 0,
+			'exclude_this_post' => isset( $_POST['exclude_this_post'] ) ? 1 : 0,
+		);
 
 		/**
 		 * Filter the Top 10 Post meta variable which contains post-specific settings
@@ -254,6 +257,25 @@ class Metabox {
 		 * @param int $post_id Post ID
 		 */
 		do_action( 'tptn_save_meta_box', $post_id );
+	}
+
+	/**
+	 * Parse a non-negative count from the editor form.
+	 *
+	 * @param string $value Submitted count.
+	 * @return int|null The count, or null for an invalid value.
+	 */
+	private static function parse_visit_count( string $value ): ?int {
+		$value = trim( $value, " \t\r\n" );
+		if ( '' === $value ) {
+			return 0;
+		}
+		if ( ! preg_match( '/^\+?[0-9]+$/D', $value ) ) {
+			return null;
+		}
+		$digits = ltrim( $value, '+0' );
+		$count  = filter_var( '' === $digits ? '0' : $digits, FILTER_VALIDATE_INT );
+		return false === $count ? null : $count;
 	}
 
 	/**
